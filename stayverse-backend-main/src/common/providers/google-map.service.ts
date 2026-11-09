@@ -10,9 +10,19 @@ export class GoogleMapsService {
     constructor(
         private readonly configService: ConfigService,
     ) { }
-    async resolveListingAddress(input: { address?: string; placeId?: string }) {
+    async resolveListingAddress(input: { address?: string; placeId?: string; latitude?: number; longitude?: number }) {
         const address = input.address?.trim();
         const placeId = input.placeId?.trim();
+        const latitude = input.latitude;
+        const longitude = input.longitude;
+        if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+            if (!address) throw new UnprocessableEntityException('Enter an address for the selected map location.');
+            return {
+                address,
+                placeId: placeId || null,
+                location: { type: 'Point', coordinates: [longitude, latitude] },
+            };
+        }
         if (!placeId) {
             if (!address) throw new UnprocessableEntityException('Enter an address or choose a location.');
             // Do not invent coordinates or retain a previous location for a manual address.

@@ -97,7 +97,7 @@ export class ApartmentService {
   }
 
   async getNearbyApartments(longitude: number, latitude: number, query: PaginationQueryDto) {
-    const radiusInMeters = 30000; // 30km
+    const radiusInMeters = 2000; // 2 km booking-nearby results
     const radiusInRadians = radiusInMeters / 6378137; // Earth's radius in meters
 
     const filter = {

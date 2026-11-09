@@ -43,6 +43,24 @@ export class CreateRideDto {
   @IsNotEmpty()
   address?: string;
 
+  @ApiPropertyOptional({ description: 'Nigerian state for the ride listing' })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  state?: string;
+
+  @ApiPropertyOptional({ description: 'Latitude selected from the map' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsLatitude()
+  latitude?: number;
+
+  @ApiPropertyOptional({ description: 'Longitude selected from the map' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsLongitude()
+  longitude?: number;
+
   @ApiProperty({ example: 'car' })
   rideType: string;
 

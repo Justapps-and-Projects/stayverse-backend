@@ -21,6 +21,9 @@ export class Chef {
   @Prop({ required: true })
   address: string;
 
+  @Prop({ type: String, required: false, trim: true })
+  state?: string;
+
   @Prop({ type: String, required: false })
   placeId: string;
 

@@ -24,6 +24,24 @@ export class CreateChefDto {
   @IsNotEmpty()
   address?: string;
 
+  @ApiPropertyOptional({ description: 'Nigerian state for the chef listing' })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  state?: string;
+
+  @ApiPropertyOptional({ description: 'Latitude selected from the map' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsLatitude()
+  latitude?: number;
+
+  @ApiPropertyOptional({ description: 'Longitude selected from the map' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsLongitude()
+  longitude?: number;
+
   @ApiProperty({ description: 'Short bio of the chef', example: 'Award-winning chef with 10 years of experience.' })
   @IsString()
   @IsNotEmpty()

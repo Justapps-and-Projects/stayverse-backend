@@ -550,7 +550,7 @@ export class ChefService {
     const page = Math.max(1, Number(query.page ?? 1));
     const limit = Math.max(1, Number(query.limit ?? 10));
     const skip = (page - 1) * limit;
-    const maxDistance = 30000;
+    const maxDistance = 2000;
 
     const filter = {
       status: ServiceStatus.APPROVED,

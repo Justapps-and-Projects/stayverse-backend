@@ -142,7 +142,7 @@ export class RidesService {
     }
 
     async getNearbyRides(lng: number, lat: number, query: any) {
-        const filter = { location: { $geoWithin: { $centerSphere: [[lng, lat], 10000 / 6378137] } }, status: ServiceStatus.APPROVED };
+        const filter = { location: { $geoWithin: { $centerSphere: [[lng, lat], 2000 / 6378137] } }, status: ServiceStatus.APPROVED };
         const { items: rides, pagination } = await this.paginateAndPopulate(filter, query);
         return { rides, pagination };
     }
