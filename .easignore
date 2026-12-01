@@ -1,0 +1,68 @@
+# When .easignore exists, .gitignore is NOT applied automatically.
+# Keep the EAS upload limited to stayverse-expo sources.
+
+# Entire sibling trees
+/stayverse-user-app-master
+/stayverse-agent-app-master
+/stayverse-admin-main
+/stayverse-backend-main
+/stayverse-web-app
+/stayverse-website-main
+/stayverse-website-main.zip
+/ios-appstore-handoff
+/builds
+/docs
+/scripts
+/apps
+/artifacts
+/README.md
+/start-stayverse.sh
+
+# Local tool caches that must never upload (ENOSPC without these)
+.gradle-home
+.android
+.pnpm-store
+.cursor
+.DS_Store
+
+# Keystores / binaries
+*.jks
+*.ipa
+*.apk
+*.aab
+*.zip
+
+# Dependencies and caches (critical)
+node_modules
+**/node_modules
+**/.pnpm-store
+.expo
+**/.expo
+.turbo
+**/.turbo
+coverage
+**/coverage
+dist
+**/dist
+.next
+**/.next
+.git
+**/.git
+
+# Native build outputs
+**/android/build
+**/android/app/build
+**/ios/Pods
+**/ios/build
+**/.cxx
+**/.gradle
+
+# Tests / tooling noise
+**/__tests__
+**/*.test.ts
+**/*.test.tsx
+**/*.log
+
+# Generated native folders are ignored by Git; let EAS prebuild them from app.config.
+/stayverse-expo/apps/*/android
+/stayverse-expo/apps/*/ios

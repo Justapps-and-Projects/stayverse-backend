@@ -1,5 +1,6 @@
 const path = require("path");
 const fs = require("fs");
+const { readAgentFirebaseConfig } = require("./config/firebase-config");
 
 function loadEnvFile() {
   const appEnv = process.env.APP_ENV || "development";
@@ -38,6 +39,7 @@ function loadEnvFile() {
 }
 
 const appEnv = loadEnvFile();
+const agentFirebase = readAgentFirebaseConfig(__dirname);
 
 /** @type {import('expo/config').ExpoConfig} */
 module.exports = ({ config }) => ({
@@ -45,7 +47,7 @@ module.exports = ({ config }) => ({
   name: "Stayverse Agent",
   slug: "stayverse-agent-app",
   owner: "oyekunlesolomon",
-  version: "2.0.1",
+  version: "2.0.3",
   orientation: "portrait",
   icon: "./assets/icon.png",
   scheme: "stayverse-agent",
@@ -54,13 +56,14 @@ module.exports = ({ config }) => ({
   splash: {
     image: "./assets/splash-icon.png",
     resizeMode: "contain",
-    backgroundColor: "#ffffff",
+    backgroundColor: "#000000",
   },
   ios: {
     supportsTablet: true,
+    usesAppleSignIn: true,
     bundleIdentifier: "com.stayverse.agent.app",
-    buildNumber: "12",
-    googleServicesFile: "./GoogleService-Info.plist",
+    buildNumber: "16",
+    googleServicesFile: agentFirebase.googleServicesFile,
     config: {
       googleMapsApiKey:
         process.env.EXPO_PUBLIC_GOOGLE_MAPS_SDK_KEY ||
@@ -92,7 +95,7 @@ module.exports = ({ config }) => ({
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
     package: "com.stayverse.agent.app",
-    versionCode: 7,
+    versionCode: 51,
     googleServicesFile: "./google-services.json",
     predictiveBackGestureEnabled: false,
     config: {
@@ -116,6 +119,7 @@ module.exports = ({ config }) => ({
     bundler: "metro",
   },
   plugins: [
+    ["expo-splash-screen", { image: "./assets/splash-icon.png", imageWidth: 300, resizeMode: "contain", backgroundColor: "#000000" }],
     [
       "react-native-maps",
       {
@@ -128,6 +132,7 @@ module.exports = ({ config }) => ({
     "expo-secure-store",
     "expo-web-browser",
     "expo-apple-authentication",
+    "@react-native-google-signin/google-signin",
     [
       "expo-local-authentication",
       {
@@ -171,7 +176,7 @@ module.exports = ({ config }) => ({
       {
         ios: {
           useFrameworks: "static",
-          forceStaticLinking: ["RNFBApp", "RNFBMessaging", "RNFBAnalytics"],
+          forceStaticLinking: ["RNFBApp", "RNFBAuth", "RNFBMessaging", "RNFBAnalytics"],
         },
       },
     ],
@@ -185,14 +190,15 @@ module.exports = ({ config }) => ({
     },
     stayverse: {
       APP_ENV: appEnv,
-      APP_TARGET: process.env.EXPO_PUBLIC_APP_TARGET || "agent",
+      APP_TARGET: "agent",
+      GOOGLE_IOS_CLIENT_ID: agentFirebase.iosClientId,
       API_BASE_URL:
         process.env.EXPO_PUBLIC_API_BASE_URL ||
-        "https://stayverse-backend-lzlu.onrender.com",
+        "https://stayverse-backend-v2.onrender.com",
       SOCKET_URL:
         process.env.EXPO_PUBLIC_SOCKET_URL ||
         process.env.EXPO_PUBLIC_API_BASE_URL ||
-        "https://stayverse-backend-lzlu.onrender.com",
+        "https://stayverse-backend-v2.onrender.com",
       GOOGLE_API_KEY: process.env.EXPO_PUBLIC_GOOGLE_API_KEY || "",
       GET_STREAM_KEY: process.env.EXPO_PUBLIC_GET_STREAM_KEY || "",
       SENTRY_DSN: process.env.EXPO_PUBLIC_SENTRY_DSN || "",

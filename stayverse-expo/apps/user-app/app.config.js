@@ -49,7 +49,7 @@ module.exports = ({ config }) => ({
   name: "Stayverse",
   slug: "stayverse-user",
   owner: "oyekunlesolomon",
-  version: "2.0.1",
+  version: "2.0.3",
   orientation: "portrait",
   icon: "./assets/icon.png",
   scheme: "stayverse",
@@ -58,12 +58,12 @@ module.exports = ({ config }) => ({
   splash: {
     image: "./assets/splash-icon.png",
     resizeMode: "contain",
-    backgroundColor: "#ffffff",
+    backgroundColor: "#000000",
   },
   ios: {
     supportsTablet: true,
     bundleIdentifier: "com.stayverse.app",
-    buildNumber: "10",
+    buildNumber: "15",
     googleServicesFile: "./GoogleService-Info.plist",
     config: {
       googleMapsApiKey:
@@ -96,7 +96,7 @@ module.exports = ({ config }) => ({
       monochromeImage: "./assets/android-icon-monochrome.png",
     },
     package: "com.stayversepro.app",
-    versionCode: 6,
+    versionCode: 51,
     googleServicesFile: "./google-services.json",
     predictiveBackGestureEnabled: false,
     config: {
@@ -120,6 +120,7 @@ module.exports = ({ config }) => ({
     bundler: "metro",
   },
   plugins: [
+    ["expo-splash-screen", { image: "./assets/splash-icon.png", imageWidth: 300, resizeMode: "contain", backgroundColor: "#000000" }],
     [
       "react-native-maps",
       {
@@ -192,11 +193,11 @@ module.exports = ({ config }) => ({
       APP_TARGET: process.env.EXPO_PUBLIC_APP_TARGET || "user",
       API_BASE_URL:
         process.env.EXPO_PUBLIC_API_BASE_URL ||
-        "https://stayverse-backend-lzlu.onrender.com",
+        "https://stayverse-backend-v2.onrender.com",
       SOCKET_URL:
         process.env.EXPO_PUBLIC_SOCKET_URL ||
         process.env.EXPO_PUBLIC_API_BASE_URL ||
-        "https://stayverse-backend-lzlu.onrender.com",
+        "https://stayverse-backend-v2.onrender.com",
       GOOGLE_API_KEY: process.env.EXPO_PUBLIC_GOOGLE_API_KEY || "",
       GET_STREAM_KEY: process.env.EXPO_PUBLIC_GET_STREAM_KEY || "",
       SENTRY_DSN: process.env.EXPO_PUBLIC_SENTRY_DSN || "",

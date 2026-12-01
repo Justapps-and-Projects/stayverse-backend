@@ -30,8 +30,8 @@
         "APP_ENV": "production",
         "SENTRY_DISABLE_AUTO_UPLOAD": "true",
         "EXPO_PUBLIC_APP_TARGET": "user",
-        "EXPO_PUBLIC_API_BASE_URL": "https://stayverse-backend-lzlu.onrender.com",
-        "EXPO_PUBLIC_SOCKET_URL": "https://stayverse-backend-lzlu.onrender.com",
+        "EXPO_PUBLIC_API_BASE_URL": "https://stayverse-backend-v2.onrender.com",
+        "EXPO_PUBLIC_SOCKET_URL": "https://stayverse-backend-v2.onrender.com",
         "EXPO_PUBLIC_GOOGLE_API_KEY": "AIzaSyDAR_TXgokn-3zvsLQF-Cl697aAtThbfKU",
         "EXPO_PUBLIC_GOOGLE_MAPS_SDK_KEY": "AIzaSyDAR_TXgokn-3zvsLQF-Cl697aAtThbfKU",
         "EXPO_PUBLIC_GET_STREAM_KEY": "b8dpqx27vz3r",
@@ -43,7 +43,16 @@
       },
       "android": {
         "buildType": "app-bundle"
-      }
+      },
+      "environment": "production"
+    },
+    "production-apk": {
+      "extends": "production",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "environment": "production"
     }
   },
   "submit": {

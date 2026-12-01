@@ -7,3 +7,7 @@
 **/__tests__/
 **/*.test.ts
 **/*.test.tsx
+
+# Generated native folders are ignored by Git; let EAS prebuild them from app.config.
+/apps/*/android
+/apps/*/ios
