@@ -2,6 +2,7 @@ import 'package:stayverse/auth/model/dataSource/network/auth_network_respository
 import 'package:stayverse/auth/model/dataSource/network/auth_network_service.dart';
 import 'package:stayverse/core/brimEngine/brim_engine.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
+import 'package:stayverse/core/config/api_host.dart';
 import 'package:stayverse/core/config/constant.dart';
 import 'package:stayverse/core/config/deviceInfo/app_device_information.dart';
 import 'package:stayverse/core/interceptor/bearer_token_inteceptor.dart';
@@ -108,16 +109,62 @@ BrimStorage get $brimStorage => BrimStorage.instance;
 
 NavigationService get $navigate => locator.get<NavigationService>();
 
-void configureDio(Dio dio) {
-  if (dio.interceptors.isNotEmpty) return;
+bool _dioConfigured = false;
 
-  dio
-    ..interceptors.add(locator<PrettyDioLogger>())
-    ..interceptors.add(locator<ContentTypeInterceptor>())
-    ..interceptors.add(locator<BearerTokenInterceptor>())
-    ..interceptors.add(locator<UserAgentInterceptor>())
-    ..options.baseUrl = Constant.host
-    ..options.receiveTimeout = const Duration(seconds: 30)
-    ..options.connectTimeout = const Duration(seconds: 15)
-    ..options.sendTimeout = const Duration(seconds: 30);
+void configureDio(Dio dio) {
+  final apiHost = resolveApiHost();
+  validateApiHost(apiHost);
+
+  if (!_dioConfigured) {
+    dio.interceptors.addAll([
+      locator<PrettyDioLogger>(),
+      locator<ContentTypeInterceptor>(),
+      locator<BearerTokenInterceptor>(),
+      locator<UserAgentInterceptor>(),
+    ]);
+    _dioConfigured = true;
+  }
+
+  dio.options
+    ..baseUrl = apiHost
+    ..responseType = ResponseType.json
+    ..receiveTimeout = const Duration(seconds: 120)
+    ..connectTimeout = const Duration(seconds: 60)
+    ..sendTimeout = const Duration(seconds: 60)
+    ..validateStatus = (status) => status != null && status < 600;
+}
+
+/// Keeps Dio aligned with [Constant.host] after app boot.
+void syncDioBaseUrl(Dio dio) {
+  final apiHost = resolveApiHost();
+  validateApiHost(apiHost);
+  dio.options.baseUrl = apiHost;
+}
+
+/// Pings the backend to wake Render instances before auth calls.
+Future<void> warmUpBackend() async {
+  final apiHost = resolveApiHost();
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: apiHost,
+      connectTimeout: const Duration(seconds: 60),
+      receiveTimeout: const Duration(seconds: 120),
+      responseType: ResponseType.json,
+    ),
+  );
+
+  for (var attempt = 0; attempt < 3; attempt++) {
+    for (final path in ['/health', '/test-log']) {
+      try {
+        await dio.get(path);
+        return;
+      } catch (_) {
+        // Try the next wake-up route.
+      }
+    }
+
+    if (attempt < 2) {
+      await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+    }
+  }
 }

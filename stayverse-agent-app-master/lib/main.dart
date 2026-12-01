@@ -1,8 +1,11 @@
+import 'package:stayvers_agent/core/brimEngine/optional_startup.dart';
+import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:stayvers_agent/app.dart';
 import 'package:stayvers_agent/core/brimEngine/bootLoaders/brim_boot.dart';
 import 'package:stayvers_agent/core/brimEngine/brim_engine.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
+import 'package:stayvers_agent/core/config/api_host.dart';
 import 'package:stayvers_agent/core/config/appEnviroment/enviroment.dart';
 import 'package:stayvers_agent/core/config/constant.dart';
 import 'package:stayvers_agent/core/config/deviceInfo/app_device_information.dart';
@@ -18,7 +21,10 @@ import 'package:stayvers_agent/shared/app_crash_view.dart';
 Future main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Notifications/analytics failure must not prevent offline onboarding.
+  await runOptionalStartupTask(() async {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  });
 
   ReporterClient? reporterClient;
 
@@ -28,28 +34,30 @@ Future main() async {
   switch (environment) {
     case Environment.dev:
       Logger.level = Level.all;
-
       Constant.host = Env.hostDev;
-
       reporterClient = SenrtyClientReporter(
         SentryClient(SentryOptions(dsn: Env.sentryDns)),
         deviceInformation: deviceInformation,
         environment: environment,
       );
+      break;
 
     case Environment.prod:
       Logger.level = Level.off;
       Constant.host = Env.hostprod;
-
       reporterClient = SenrtyClientReporter(
         SentryClient(SentryOptions(dsn: Env.sentryDns)),
         deviceInformation: deviceInformation,
         environment: environment,
       );
+      break;
 
     case Environment.testing:
     case Environment.mock:
+      break;
   }
+
+  validateApiHost(resolveApiHost());
 
   final ErrorReporter errorReporter = ErrorReporter(client: reporterClient);
 
@@ -58,6 +66,7 @@ Future main() async {
     setupFinished: () => BrimBoot.finished(),
   );
 
+  syncDioBaseUrl(locator.get<Dio>());
   locator.get<BrimDeviceInfo>().installGlobalDeviceInfo(deviceInformation);
 
   

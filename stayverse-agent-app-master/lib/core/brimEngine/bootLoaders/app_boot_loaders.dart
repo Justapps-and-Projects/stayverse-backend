@@ -1,8 +1,11 @@
+import 'package:stayvers_agent/core/brimEngine/optional_startup.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:stayvers_agent/core/brimEngine/bootLoaders/brim_boot_loader.dart';
-import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/config/appEnviroment/enviroment.dart';
-import 'package:stayvers_agent/core/config/evn/env.dart';
+import 'package:stayvers_agent/core/config/dependecies.dart';
 import 'package:stayvers_agent/core/event/brim_resgister.dart';
 import 'package:stayvers_agent/core/event/evenList/load_storage_to_cache.dart';
 import 'package:stayvers_agent/core/service/storage/brim_storage.dart';
@@ -10,7 +13,6 @@ import 'package:stayvers_agent/core/service/streamChat/stream_client_service.dar
 import 'package:stayvers_agent/core/util/app/orientation.dart';
 import 'package:stayvers_agent/core/util/app/platform_info.dart';
 import 'package:stayvers_agent/core/util/map/map_utility.dart';
-import 'package:stayvers_agent/feature/splashScreen/view/page/onboarding.dart';
 
 class AppBootLoaders extends BrimBootLoader {
   @override
@@ -20,23 +22,23 @@ class AppBootLoaders extends BrimBootLoader {
     await eventOn<LoadStorageToCache>();
 
     if (PlatformInfo.isAndroid) {
-      await FlutterDisplayMode.setHighRefreshRate();
+      await runOptionalStartupTask(
+        FlutterDisplayMode.setHighRefreshRate,
+        timeout: const Duration(milliseconds: 500),
+      );
     }
     HandleDeviceOrientation.instance.setDeviceOrientation(Axis.vertical);
 
     MapUtility.instance.loadMapAssest();
 
     StreamClientService.instance.initClient(environment);
+
+    // Backend availability must never gate the first frame or offline onboarding.
+    unawaited(warmUpBackend());
   }
 
   @override
   Future<void> afterBoot() async {
-    navigate();
-  }
-
-  Future<void> navigate() async {
-    final route = BrimStorage.instance.read(Env.screenStorageScreen) ??
-        OnboardingScreen.route;
-    $navigate.clearAllTo(route);
+    // Navigation runs from [SplashScreenPage] after the navigator is mounted.
   }
 }

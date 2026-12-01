@@ -1,75 +1,50 @@
 #!/usr/bin/env bash
+# Flutter release builds only. Expo builds use the app-specific EAS profiles.
 set -euo pipefail
-
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
-
-ROOT="/Users/admin/Desktop/STAYVERSE"
-OUT_DIR="$ROOT/builds"
-DATE_TAG="$(date +%Y%m%d-%H%M)"
-mkdir -p "$OUT_DIR"
-
-log() { echo "[build] $*"; }
-
-pkill -f "GradleDaemon" 2>/dev/null || true
-cd "$ROOT/stayverse-user-app-master/android" && ./gradlew --stop 2>/dev/null || true
-cd "$ROOT/stayverse-agent-app-master/android" && ./gradlew --stop 2>/dev/null || true
-
-build_apk() {
-  local app_dir="$1"
-  local out_name="$2"
-  log "APK: $out_name"
-  cd "$app_dir"
-  flutter pub get
-  flutter build apk --debug
-  local apk_src="$app_dir/build/app/outputs/flutter-apk/app-debug.apk"
-  if [[ ! -f "$apk_src" ]]; then
-    echo "APK not found at $apk_src" >&2
-    exit 1
-  fi
-  cp "$apk_src" "$OUT_DIR/${out_name}-${DATE_TAG}.apk"
-  cp "$apk_src" "$OUT_DIR/${out_name}-latest.apk"
-  log "Saved $OUT_DIR/${out_name}-latest.apk"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+APP="${1:-both}"
+PLATFORM="${2:-android}"
+case "$APP" in user|agent|both) ;; *) echo 'Usage: build-mobile-releases.sh user|agent|both android|ios' >&2; exit 2;; esac
+case "$PLATFORM" in android|ios) ;; *) echo 'Platform must be android or ios' >&2; exit 2;; esac
+if [[ "$PLATFORM" == ios ]]; then
+  xcodebuild -version >/dev/null # Full Xcode is mandatory; never fall back to unsigned/debug output.
+fi
+build_app() {
+  local app="$1"
+  local app_dir="$ROOT/stayverse-${app}-app-master"
+  local out="$ROOT/release-artifacts/stayverse-${app}/$PLATFORM"
+  mkdir -p "$out"
+  (
+    cd "$app_dir"
+    flutter pub get --enforce-lockfile
+    flutter analyze --no-pub
+    flutter test --no-pub
+    if [[ "$PLATFORM" == android ]]; then
+      test -f android/key.properties || { echo 'Missing release signing configuration' >&2; exit 1; }
+      flutter build apk --release --no-pub # Universal: no --split-per-abi or arm64-only flags.
+      flutter build appbundle --release --no-pub
+      cp build/app/outputs/flutter-apk/app-release.apk "$out/stayverse-${app}-release.apk"
+      cp build/app/outputs/bundle/release/app-release.aab "$out/stayverse-${app}-release.aab"
+    else
+      flutter build ipa --release --no-pub --export-method app-store
+      shopt -s nullglob
+      local ipas=(build/ios/ipa/*.ipa)
+      [[ ${#ipas[@]} -eq 1 ]] || { echo 'Expected exactly one signed IPA' >&2; exit 1; }
+      cp "${ipas[0]}" "$out/stayverse-${app}-release.ipa"
+    fi
+  )
+  python3 - "$ROOT" "$out" <<'PY'
+import hashlib,json,subprocess,sys
+from datetime import datetime,timezone
+from pathlib import Path
+root,out=map(Path,sys.argv[1:])
+commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+dirty=bool(subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=root,text=True))
+files=[{'path':str(p),'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in out.iterdir() if p.suffix in ('.apk','.aab','.ipa')]
+(out/'build-provenance.json').write_text(json.dumps({'builtAt':datetime.now(timezone.utc).isoformat(),'sourceCommit':commit,'dirtyWorkingTree':dirty,'deviceValidated':False,'productionReady':False,'artifacts':files},indent=2)+'\n')
+PY
+  echo "Built artifacts in $out. Signing continuity, installation and functional release gates remain separate."
 }
-
-build_ipa() {
-  local app_dir="$1"
-  local out_name="$2"
-  log "IPA: $out_name"
-  cd "$app_dir/ios"
-  pod install || true
-  cd "$app_dir"
-  flutter pub get
-  flutter build ipa --debug --export-method debugging || flutter build ios --debug --no-codesign
-  local ipa_src
-  ipa_src="$(find "$app_dir/build/ios/ipa" -name '*.ipa' | head -1)"
-  if [[ -z "$ipa_src" || ! -f "$ipa_src" ]]; then
-    echo "IPA not found under $app_dir/build/ios/ipa" >&2
-    exit 1
-  fi
-  cp "$ipa_src" "$OUT_DIR/${out_name}-${DATE_TAG}.ipa"
-  cp "$ipa_src" "$OUT_DIR/${out_name}-latest.ipa"
-  log "Saved $OUT_DIR/${out_name}-latest.ipa"
-}
-
-log "Output directory: $OUT_DIR"
-build_apk "$ROOT/stayverse-user-app-master" "stayverse-user"
-build_apk "$ROOT/stayverse-agent-app-master" "stayverse-agent"
-build_ipa "$ROOT/stayverse-user-app-master" "stayverse-user"
-build_ipa "$ROOT/stayverse-agent-app-master" "stayverse-agent"
-
-cat > "$OUT_DIR/README.txt" <<EOF
-Stayverse mobile test builds — ${DATE_TAG}
-
-Android (install via file manager or adb install):
-  - stayverse-user-latest.apk
-  - stayverse-agent-latest.apk
-
-iOS (install via Xcode Devices, Apple Configurator, or TestFlight after signing):
-  - stayverse-user-latest.ipa
-  - stayverse-agent-latest.ipa
-
-Folder: $OUT_DIR
-EOF
-
-log "All builds complete."
+if [[ "$APP" == both ]]; then build_app user; build_app agent; else build_app "$APP"; fi

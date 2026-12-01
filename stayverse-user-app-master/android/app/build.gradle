@@ -18,7 +18,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.stayverse.app"
+    namespace = "com.stayversepro.app"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -32,7 +32,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.stayverse.app"
+        applicationId = "com.stayversepro.app"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -49,6 +49,7 @@ android {
 
     buildTypes {
         release {
+            // Never substitute a debug identity for a release signing identity.
             signingConfig = signingConfigs.release
         }
     }

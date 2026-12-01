@@ -6,7 +6,7 @@ import 'package:stayvers_agent/core/exception/app_exceptions.dart';
 import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/app/logger.dart';
 import 'package:stayvers_agent/feature/wallet/model/data/bank_response.dart';
-import 'package:stayvers_agent/feature/wallet/model/data/resolve_account_resoponse.dart';
+import 'package:stayvers_agent/feature/wallet/model/data/resolve_account_response.dart';
 import 'package:stayvers_agent/feature/wallet/model/data/verify_bank_request.dart';
 import 'package:stayvers_agent/feature/wallet/model/data/withdrawal_request.dart';
 import 'package:stayvers_agent/feature/wallet/model/dataSource/wallet_network_service.dart';

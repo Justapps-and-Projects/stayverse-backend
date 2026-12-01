@@ -30,6 +30,16 @@ describe("useAuthStore", () => {
     expect(s.user).toBeNull();
   });
 
+  it("rejects development sessions in release mode", () => {
+    vi.stubGlobal("__DEV__", false);
+    try {
+      expect(() => forceDevLogin()).toThrow("unavailable in release builds");
+      expect(useAuthStore.getState().isAuthenticated).toBe(false);
+    } finally {
+      vi.stubGlobal("__DEV__", true);
+    }
+  });
+
   it("login sets session fields", () => {
     useAuthStore.getState().login({
       accessToken: "tok",

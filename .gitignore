@@ -1,0 +1,20 @@
+
+
+# Private Firebase Admin credential (local only)
+/artifacts/stayverse-82fdd-e0a7924a0c51.json
+
+# Local credentials and build outputs
+**/.env
+**/.env.*
+!**/.env.example
+**/key.properties
+**/credentials.json
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+**/node_modules/
+**/.dart_tool/
+**/build/
+/release-artifacts/

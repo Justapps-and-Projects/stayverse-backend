@@ -12,6 +12,7 @@ const stayverseEnvSchema = z.object({
   API_BASE_URL: z.string().url(),
   /** Optional socket host (defaults to API_BASE_URL) */
   SOCKET_URL: z.string().url().optional(),
+  GOOGLE_IOS_CLIENT_ID: z.string().default(""),
   GOOGLE_API_KEY: z.string().optional().default(""),
   GET_STREAM_KEY: z.string().optional().default(""),
   /** Flutter SENTRY_DNS typo preserved as source name; we expose both */
@@ -22,6 +23,20 @@ const stayverseEnvSchema = z.object({
   SCREEN_STORAGE_KEY: z.string().default("screenStorageScreen.key"),
   SESSION_STORAGE_KEY: z.string().default("session.user.key"),
   RECENT_SEARCH_STORAGE_KEY: z.string().default("recent.search.storage.key"),
+}).superRefine((env, ctx) => {
+  if (env.APP_ENV !== "production") return;
+  for (const key of ["API_BASE_URL", "SOCKET_URL"] as const) {
+    const value = env[key];
+    if (!value) continue;
+    let url: URL;
+    try { url = new URL(value); } catch { continue; }
+    const host = url.hostname.toLowerCase();
+    const isLocal = host === "localhost" || host.endsWith(".localhost") || host === "[::1]" ||
+      /^(?:127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(host);
+    if (url.protocol !== "https:" || isLocal || url.username || url.password) {
+      ctx.addIssue({ code: "custom", path: [key], message: "Production services require a public HTTPS URL without embedded credentials" });
+    }
+  }
 });
 
 export type StayverseEnv = z.infer<typeof stayverseEnvSchema>;
@@ -51,9 +66,10 @@ function readProcessFallback(): Partial<Record<string, string>> {
 const defaults: StayverseEnv = {
   APP_ENV: "development",
   APP_TARGET: "user",
-  API_BASE_URL: "https://stayverse-backend-lzlu.onrender.com",
+  API_BASE_URL: "https://stayverse-backend-v2.onrender.com",
   SOCKET_URL: undefined,
   GOOGLE_API_KEY: "",
+  GOOGLE_IOS_CLIENT_ID: "",
   GET_STREAM_KEY: "",
   SENTRY_DSN: "",
   AUTH_USER_KEY: "auth.user.key",
@@ -70,14 +86,19 @@ export function getEnv(): StayverseEnv {
   if (cached) return cached;
   const merged = {
     ...defaults,
-    ...readProcessFallback(),
-    ...readExtra(),
+    ...definedValues(readProcessFallback()),
+    ...definedValues(readExtra()),
   };
   if (!merged.SOCKET_URL) {
     merged.SOCKET_URL = merged.API_BASE_URL;
   }
   cached = stayverseEnvSchema.parse(merged);
   return cached;
+}
+
+// An absent process variable must not erase a valid built-in or manifest value.
+function definedValues(values: Partial<Record<string, string>>) {
+  return Object.fromEntries(Object.entries(values).filter(([, value]) => value !== undefined));
 }
 
 export function resetEnvCache() {

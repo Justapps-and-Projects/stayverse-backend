@@ -45,11 +45,15 @@ android {
             keyPassword = keystoreProperties['keyPassword']
             storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
             storePassword = keystoreProperties['storePassword']
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
         }
     }
 
     buildTypes {
         release {
+            // Never substitute a debug identity for a release signing identity.
             signingConfig = signingConfigs.release
         }
     }

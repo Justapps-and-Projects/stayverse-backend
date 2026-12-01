@@ -1,7 +1,7 @@
 name: stayverse
 description: "A new Flutter project."
 publish_to: "none"
-version: 1.0.31+31
+version: 1.0.43+43
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -29,7 +29,7 @@ dependencies:
   image_picker: ^1.1.2
   flutter_displaymode: ^0.6.0
 
-       
+
 
   fixed_collections: ^0.5.0-beta
   flutter_datetime_picker_plus: ^2.0.1
@@ -56,7 +56,7 @@ dependencies:
   #Permissions
   permission_handler: ^11.3.1
   camera: ^0.10.6
-  
+
   smooth_page_indicator: ^1.2.0+3
   pin_code_fields: ^8.0.1
   pinput: ^5.0.1
@@ -71,7 +71,7 @@ dependencies:
   rxdart: ^0.28.0
   rate_limiter: ^1.0.0
 
-  stream_chat_flutter: ^9.14.0 
+  stream_chat_flutter: ^9.14.0
   stream_chat_persistence: ^9.14.0
 
   dart_extensions:
@@ -107,7 +107,7 @@ flutter:
 
   uses-material-design: true
 
-  
+
   assets:
     - assets/
     - assets/images/
@@ -123,7 +123,7 @@ flutter:
     - assets/json/
     - .env
 
-    
+
 fonts:
   - family: Neue Montreal
     fonts:

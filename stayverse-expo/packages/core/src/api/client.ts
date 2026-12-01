@@ -15,14 +15,13 @@ type RetriableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 let client: AxiosInstance | null = null;
 let refreshPromise: Promise<boolean> | null = null;
 
-function truncate(value: unknown, max = 500): string {
-  try {
-    const raw = typeof value === "string" ? value : JSON.stringify(value);
-    if (!raw) return "";
-    return raw.length > max ? `${raw.slice(0, max)}…` : raw;
-  } catch {
-    return "[unserializable]";
-  }
+/** Public auth calls must never inherit a stale session token. A 401 from one
+ * of these endpoints describes the attempted sign-in, not the active session.
+ */
+function isPublicAuthRequest(url?: string): boolean {
+  const path = (url ?? "").split("?")[0] ?? "";
+  return /^\/(users|agents)\/(?:login|register|verify-token|send-token|forgot-password|auth\/social)(?:\/|$)/.test(path)
+    || /^\/(users|agents)\/request-forgot-password(?:\/|$)/.test(path);
 }
 
 function logDev(
@@ -78,8 +77,10 @@ function createClient(): AxiosInstance {
 
   instance.interceptors.request.use((config) => {
     const token = useAuthStore.getState().accessToken;
-    if (token) {
+    if (token && !isPublicAuthRequest(config.url)) {
       config.headers.Authorization = `Bearer ${token}`;
+    } else if (config.headers && typeof config.headers === "object") {
+      delete (config.headers as Record<string, unknown>).Authorization;
     }
     // Let axios/RN set multipart boundary when posting FormData.
     if (typeof FormData !== "undefined" && config.data instanceof FormData) {
@@ -91,7 +92,6 @@ function createClient(): AxiosInstance {
     logDev("req", {
       method: config.method?.toUpperCase(),
       url: `${config.baseURL ?? ""}${config.url ?? ""}`,
-      body: truncate(config.data),
     });
     return config;
   });
@@ -105,7 +105,6 @@ function createClient(): AxiosInstance {
         url: response.config.url,
         status: response.status,
         duration,
-        body: truncate(response.data),
       });
 
       // Treat Stayverse envelope non-2xx statusCode as errors when HTTP is 200
@@ -120,7 +119,7 @@ function createClient(): AxiosInstance {
         }
       }
 
-      if (response.status === 401) {
+      if (response.status === 401 && !isPublicAuthRequest(response.config.url)) {
         return handleUnauthorized(instance, response.config as RetriableConfig, response);
       }
 
@@ -132,7 +131,6 @@ function createClient(): AxiosInstance {
             method: response.config.method,
             url: response.config.url,
             status: response.status,
-            body: truncate(response.data, 200),
           },
           "error",
         );
@@ -154,7 +152,6 @@ function createClient(): AxiosInstance {
         url: error.config?.url,
         status: error.response?.status,
         message: error.message,
-        body: truncate(error.response?.data),
       });
 
       addStayverseBreadcrumb(
@@ -169,7 +166,11 @@ function createClient(): AxiosInstance {
         "error",
       );
 
-      if (error.response?.status === 401 && error.config) {
+      if (
+        error.response?.status === 401 &&
+        error.config &&
+        !isPublicAuthRequest(error.config.url)
+      ) {
         return handleUnauthorized(instance, error.config as RetriableConfig, error.response);
       }
 

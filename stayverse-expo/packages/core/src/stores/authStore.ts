@@ -128,6 +128,9 @@ useAuthStore.persist.onFinishHydration(() => {
 
 /** Dev helper — mock session for AuthGate QA */
 export function forceDevLogin(overrides?: Partial<CurrentUser> & { serviceType?: ServiceType }) {
+  if (typeof __DEV__ === "undefined" || !__DEV__) {
+    throw new Error("Development sign-in is unavailable in release builds");
+  }
   const serviceType = overrides?.serviceType ?? null;
   useAuthStore.getState().login({
     accessToken: "dev-access-token",

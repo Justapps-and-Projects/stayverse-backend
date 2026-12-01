@@ -14,8 +14,11 @@ abstract class Env {
   @EnviedField(varName: 'HOST_DEV', obfuscate: true)
   static final String hostDev = _Env.hostDev;
 
-  @EnviedField(varName: 'HOST_PROD', obfuscate: true)
-  static final String hostprod = _Env.hostprod;
+  // Public endpoint: reproducible without committing generated private settings.
+  static const String hostprod = String.fromEnvironment(
+    'STAYVERSE_API_BASE_URL',
+    defaultValue: 'https://stayverse-backend-v2.onrender.com',
+  );
 
   @EnviedField(varName: 'AUTH_USER_KEY', obfuscate: true)
   static final String currentUser = _Env.currentUser;

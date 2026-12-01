@@ -6,7 +6,6 @@ import 'package:stayvers_agent/core/util/app/logger.dart';
 import 'package:stayvers_agent/feature/discover/model/data/booking_status_request.dart';
 
 class _DiscoverPath {
-  static String getMetrics = "/agents/metrics/{agentId}";
   static String getBookings = "/booking/agent";
   static String updateBookingStatus(String? bookingId) =>
       "/booking/$bookingId/status";

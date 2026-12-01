@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
-import 'package:stayverse/core/config/dependecies.dart';
 import 'package:stayverse/core/data/server_respond.dart';
 import 'package:stayverse/feature/inbox/model/data/curated_message.dart';
 import 'package:stayverse/shared/skeleton.dart';
