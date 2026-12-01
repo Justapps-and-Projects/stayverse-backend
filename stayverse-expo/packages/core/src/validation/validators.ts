@@ -3,7 +3,7 @@
  * stayverse-user-app-master/lib/core/util/app/validator.dart
  */
 
-const EMAIL_PATTERN = /^.+@[a-zA-Z]+\.[a-zA-Z]+(\.[a-zA-Z]+)*$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_PATTERN = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{6,}$/;
 const NAME_PATTERN = /^[a-zA-Z ,.\-]+$/;
 const PHONE_PATTERN = /^(?:[+0]9)?[0-9]{10,11}$/;
@@ -15,7 +15,7 @@ function isEmpty(value: unknown): boolean {
 /** Flutter `Validator.validateEmail` */
 export function validateEmail(value: string | null | undefined): string | null {
   if (isEmpty(value)) return "email is required";
-  if (!EMAIL_PATTERN.test(String(value))) return "valid email is required";
+  if (!EMAIL_PATTERN.test(String(value).trim())) return "valid email is required";
   return null;
 }
 
@@ -52,7 +52,7 @@ export function validateConfirmPassword(
   if (validatePassword(password) != null) return null;
   const confirmErr = validatePassword(confirmPassword);
   if (confirmErr != null) return confirmErr;
-  if (String(confirmPassword).trim() !== String(password).trim()) {
+  if (String(confirmPassword) !== String(password)) {
     return "Password does not match";
   }
   return null;
@@ -64,7 +64,7 @@ export function validatePin(
   validLength = 6,
 ): string | null {
   if (isEmpty(value)) return "Must not be empty";
-  if (String(value).length !== validLength) {
+  if (!new RegExp(`^\\d{${validLength}}$`).test(String(value))) {
     return `Otp Code must be ${validLength} digits`;
   }
   return null;
@@ -119,7 +119,12 @@ export function normalizeNigerianPhone(value: string): string {
   return value.startsWith("+") ? value : `+${digits}`;
 }
 
-export const DevTestUserCredentials = {
-  email: "user.demo@stayverse.local",
-  password: "Pass1234!",
+export const DevTestUserCredentials: Readonly<{ email: string; password: string }> = {
+  email: "",
+  password: "",
 } as const;
+
+/** Existing accounts must not be rejected by new-password complexity rules. */
+export function validateLoginPassword(value: string): string | null {
+  return value.length ? null : "Please enter your password";
+}

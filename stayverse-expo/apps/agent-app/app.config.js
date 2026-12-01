@@ -60,9 +60,10 @@ module.exports = ({ config }) => ({
   },
   ios: {
     supportsTablet: true,
+    entitlements: { "aps-environment": "production" },
     usesAppleSignIn: true,
     bundleIdentifier: "com.stayverse.agent.app",
-    buildNumber: "16",
+    buildNumber: "17",
     googleServicesFile: agentFirebase.googleServicesFile,
     config: {
       googleMapsApiKey:

@@ -62,8 +62,9 @@ module.exports = ({ config }) => ({
   },
   ios: {
     supportsTablet: true,
+    entitlements: { "aps-environment": "production" },
     bundleIdentifier: "com.stayverse.app",
-    buildNumber: "15",
+    buildNumber: "16",
     googleServicesFile: "./GoogleService-Info.plist",
     config: {
       googleMapsApiKey:

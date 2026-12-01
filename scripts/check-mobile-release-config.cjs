@@ -23,6 +23,7 @@ for (const [target, packageName] of [['agent', 'com.stayverse.agent.app'], ['use
   assert.ok(nativeVersion > 50, `${target}: must exceed known historical APK version codes`);
   if (hasNative) assert.ok(gradle.includes(`versionName "${config.version}"`), `${target}: Android version name drift`);
   assert.ok(config.plugins.includes('expo-apple-authentication'), `${target}: Apple sign-in missing`);
+  assert.equal(config.ios.entitlements?.['aps-environment'], 'production', `${target}: push entitlement missing`);
   const name = target === 'agent' ? 'StayverseAgent' : 'Stayverse';
   const plistPath = path.join(dir, `ios/${name}/Info.plist`);
   if (fs.existsSync(plistPath)) {
