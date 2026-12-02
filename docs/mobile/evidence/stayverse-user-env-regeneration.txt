@@ -1,0 +1,39 @@
+[INFO] Generating build script...
+[INFO] Generating build script completed, took 10.8s
+
+[INFO] Precompiling build script......
+[INFO] Precompiling build script... completed, took 2m 35s
+
+[INFO] Initializing inputs
+[INFO] Building new asset graph...
+[INFO] Building new asset graph completed, took 16.8s
+
+[INFO] Checking for unexpected pre-existing outputs....
+[INFO] Deleting 1 declared outputs which already existed on disk.
+[INFO] Checking for unexpected pre-existing outputs. completed, took 7ms
+
+[INFO] Running build...
+[INFO] Generating SDK summary...
+[INFO] 11.4s elapsed, 0/3 actions completed.
+[INFO] 14.1s elapsed, 0/3 actions completed.
+[INFO] 19.7s elapsed, 0/3 actions completed.
+[WARNING] No actions completed for 19.7s, waiting on:
+  - json_serializable on lib/core/config/evn/env.dart
+  - envied_generator:envied on lib/core/config/evn/env.dart
+  - source_gen:combining_builder on lib/core/config/evn/env.dart
+
+[INFO] 22.9s elapsed, 0/3 actions completed.
+[INFO] 24.1s elapsed, 0/3 actions completed.
+[INFO] 28.1s elapsed, 0/3 actions completed.
+[INFO] Generating SDK summary completed, took 28.2s
+
+[INFO] 29.6s elapsed, 1/4 actions completed.
+[INFO] 31.6s elapsed, 2/4 actions completed.
+[INFO] 33.0s elapsed, 2/4 actions completed.
+[INFO] Running build completed, took 33.3s
+
+[INFO] Caching finalized dependency graph...
+[INFO] 34.5s elapsed, 6/6 actions completed.
+[INFO] Caching finalized dependency graph completed, took 1.2s
+
+[INFO] Succeeded after 34.6s with 3 outputs (6 actions)

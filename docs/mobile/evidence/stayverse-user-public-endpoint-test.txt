@@ -1,0 +1,3 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/production_environment_test.dart
+00:00 +0: compiled production configuration uses the replacement HTTPS API
+00:01 +1: All tests passed!

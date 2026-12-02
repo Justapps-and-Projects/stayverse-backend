@@ -1,0 +1,10 @@
+Analyzing stayverse-agent-app-master...
+
+   info • Parameter 'message' could be a super parameter. Trying converting 'message' to a super parameter • lib/core/exception/app_exceptions.dart:59:3 • use_super_parameters
+   info • Parameter 'message' could be a super parameter. Trying converting 'message' to a super parameter • lib/core/exception/app_exceptions.dart:63:3 • use_super_parameters
+warning • The value of the field 'getMetrics' isn't used. Try removing the field, or using it • lib/feature/discover/model/dataSource/network/discover_network_repository.dart:9:17 • unused_field
+   info • The import of 'package:stayvers_agent/core/config/dependecies.dart' is unnecessary because all of the used elements are also provided by the import of 'package:stayvers_agent/core/commonLibs/common_libs.dart'. Try removing the import directive • lib/feature/inbox/view/page/inbox_page.dart:3:8 • unnecessary_import
+   info • The import of 'package:stayvers_agent/core/config/dependecies.dart' is unnecessary because all of the used elements are also provided by the import of 'package:stayvers_agent/core/commonLibs/common_libs.dart'. Try removing the import directive • lib/feature/profile/view/page/delete_account_page.dart:8:8 • unnecessary_import
+   info • The file name 'resolve_Account_resoponse.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style • lib/feature/wallet/model/data/resolve_Account_resoponse.dart:1:1 • file_names
+
+6 issues found. (ran in 86.9s)

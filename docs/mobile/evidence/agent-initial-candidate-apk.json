@@ -1,0 +1,21 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/build/app/outputs/flutter-apk/app-release.apk",
+  "size": 97251340,
+  "sha256": "5a173811ff25d5f95b1ce88a0d750b8b605c5f82e3305227f533d346d04bd84d",
+  "package": "com.stayverse.agent.app",
+  "versionCode": 50,
+  "versionName": "1.0.50",
+  "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "unalignedLibraries": [],
+  "failures": [],
+  "structuralStatus": "PASS",
+  "installation": "NOT EXECUTED",
+  "startup": "NOT EXECUTED",
+  "functionalValidation": "NOT EXECUTED",
+  "productionReady": false
+}

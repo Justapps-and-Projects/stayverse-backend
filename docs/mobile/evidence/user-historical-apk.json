@@ -1,0 +1,21 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/builds/stayverse-user-latest.apk",
+  "size": 47033759,
+  "sha256": "986849f1a4798f9e338cb3da923be809ab44f7289412255e850e26f6de9b0f86",
+  "package": "com.stayversepro.app",
+  "versionCode": 42,
+  "versionName": "1.0.42",
+  "certificateSHA256": "bfd67ee0cb593ab46bc4c1951d1f3f294bb9845128764989cdc6f1ae3665530d",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "unalignedLibraries": [],
+  "failures": [],
+  "structuralStatus": "PASS",
+  "installation": "NOT EXECUTED",
+  "startup": "NOT EXECUTED",
+  "functionalValidation": "NOT EXECUTED",
+  "productionReady": false
+}

@@ -1,0 +1,21 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/builds/stayverse-agent-latest.apk",
+  "size": 46329287,
+  "sha256": "25583baf90ce6fbb3fd1e38a38a6c5b6fe48bf4087386fbdf0ab4bfcbf7a500b",
+  "package": "com.stayverse.agent.app",
+  "versionCode": 48,
+  "versionName": "1.0.48",
+  "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "unalignedLibraries": [],
+  "failures": [],
+  "structuralStatus": "PASS",
+  "installation": "NOT EXECUTED",
+  "startup": "NOT EXECUTED",
+  "functionalValidation": "NOT EXECUTED",
+  "productionReady": false
+}

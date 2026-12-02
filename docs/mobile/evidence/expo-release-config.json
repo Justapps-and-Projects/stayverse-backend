@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": "configuration only; signing/device/API validation required separately",
+  "apps": [
+    {
+      "app": "agent",
+      "version": "2.0.3",
+      "androidBuild": 51,
+      "iosBuild": "17",
+      "package": "com.stayverse.agent.app",
+      "nativeAndroidCheck": "compared"
+    },
+    {
+      "app": "user",
+      "version": "2.0.3",
+      "androidBuild": 51,
+      "iosBuild": "16",
+      "package": "com.stayversepro.app",
+      "nativeAndroidCheck": "compared"
+    }
+  ]
+}

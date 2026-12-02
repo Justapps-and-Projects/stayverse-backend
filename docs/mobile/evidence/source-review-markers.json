@@ -1,0 +1,880 @@
+[
+  {
+    "file": "stayverse-expo/apps/agent-app/app/listings/create-ride.tsx",
+    "lines": [
+      129,
+      135,
+      215
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/listings/create-apartment.tsx",
+    "lines": [
+      165,
+      171,
+      246,
+      255,
+      262
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/listings/create-chef.tsx",
+    "lines": [
+      136
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/profile/kyc.tsx",
+    "lines": [
+      83
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/profile/delete.tsx",
+    "lines": [
+      66
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/wallet/withdraw.tsx",
+    "lines": [
+      223,
+      248,
+      287,
+      347
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/(auth)/login.tsx",
+    "lines": [
+      156,
+      168
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/(auth)/signup.tsx",
+    "lines": [
+      210,
+      221,
+      233,
+      244,
+      254,
+      274
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/(auth)/reset-password.tsx",
+    "lines": [
+      108,
+      118,
+      135
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/agent-app/app/(auth)/forgot-password.tsx",
+    "lines": [
+      81
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/booking/review.tsx",
+    "lines": [
+      78
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/search/index.tsx",
+    "lines": [
+      166,
+      244,
+      248,
+      261,
+      322
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/profile/kyc.tsx",
+    "lines": [
+      83
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/profile/delete.tsx",
+    "lines": [
+      66
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/book/[type]/[id].tsx",
+    "lines": [
+      261,
+      272,
+      291,
+      308
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/wallet/withdraw.tsx",
+    "lines": [
+      223,
+      248,
+      287,
+      347
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/dev/components.tsx",
+    "lines": [
+      96,
+      97,
+      100
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/(auth)/login.tsx",
+    "lines": [
+      158,
+      171
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/(auth)/signup.tsx",
+    "lines": [
+      200,
+      211,
+      223,
+      235,
+      246,
+      271
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/(auth)/reset-password.tsx",
+    "lines": [
+      115,
+      126,
+      144
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-expo/apps/user-app/app/(auth)/forgot-password.tsx",
+    "lines": [
+      79
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/main.dart",
+    "lines": [
+      56
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/util/app/validator.dart",
+    "lines": [
+      190,
+      219
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/util/color/color_utils.dart",
+    "lines": [
+      15,
+      17,
+      19
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/config/appEnviroment/enviroment.dart",
+    "lines": [
+      7,
+      27
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/financial/money_service.dart",
+    "lines": [
+      24,
+      29
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/financial/money_service_v2.dart",
+    "lines": [
+      210
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/location/location_service.dart",
+    "lines": [
+      77,
+      90
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/map/route_data.dart",
+    "lines": [
+      42
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/map/driection_route_manager.dart",
+    "lines": [
+      83,
+      111
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/brimPlace/model/data/route_response.dart",
+    "lines": [
+      176,
+      177
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/brimPlace/model/data/route_request.dart",
+    "lines": [
+      179,
+      180
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/service/brimPlace/model/data/reverse_geo_code_response.dart",
+    "lines": [
+      243,
+      244
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/core/data/current_user.dart",
+    "lines": [
+      100
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/shared/stayverse_network_image.dart",
+    "lines": [
+      33,
+      44,
+      71,
+      80
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/shared/shimmer/pending_vertical_shimmer.dart",
+    "lines": [
+      36,
+      50,
+      57,
+      75
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/shared/shimmer/booked_vertical_shimmer.dart",
+    "lines": [
+      34,
+      44,
+      64,
+      82
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/discover/model/data/booking_response.dart",
+    "lines": [
+      374
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/discover/view/component/ride_pending_card.dart",
+    "lines": [
+      112
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/discover/view/component/booked_card_container.dart",
+    "lines": [
+      112
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/discover/view/component/booked_ride_card.dart",
+    "lines": [
+      111
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/discover/view/component/payment_info_card.dart",
+    "lines": [
+      63
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/discover/view/component/active_listing_card.dart",
+    "lines": [
+      97
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/apartmentOwner/controller/apartment_advert_notifier.dart",
+    "lines": [
+      165,
+      166
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/apartmentOwner/model/data/apartment_response.dart",
+    "lines": [
+      80
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/apartmentOwner/model/data/create_apartment_request.dart",
+    "lines": [
+      80,
+      81
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/apartmentOwner/view/page/listed_apartment_details.dart",
+    "lines": [
+      120
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/apartmentOwner/view/page/booked_apartment_details_page.dart",
+    "lines": [
+      136
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/apartmentOwner/view/page/pending_apartment_details.dart",
+    "lines": [
+      131
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/chefOwner/model/data/chef_profile_response.dart",
+    "lines": [
+      166,
+      233
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/chefOwner/view/component/chef_profile_shimmer.dart",
+    "lines": [
+      96,
+      106
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/chefOwner/view/component/build_profile_header.dart",
+    "lines": [
+      289
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/wallet/model/data/transaction_history_response.dart",
+    "lines": [
+      134
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/wallet/view/page/wallet_page.dart",
+    "lines": [
+      84,
+      201
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/wallet/view/page/withdraw_page.dart",
+    "lines": [
+      234
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/controller/ride_advert_controller.dart",
+    "lines": [
+      132,
+      133
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/model/data/proposal_response.dart",
+    "lines": [
+      138
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/model/data/ride_response.dart",
+    "lines": [
+      83
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/model/data/create_ride_request.dart",
+    "lines": [
+      92,
+      93
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/view/page/booked_ride_details_page.dart",
+    "lines": [
+      131
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/view/page/pending_ride_details.dart",
+    "lines": [
+      123
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/carOwner/view/page/listed_ride_details_page.dart",
+    "lines": [
+      117
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/messaging/view/chats.dart",
+    "lines": [
+      292
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-agent-app-master/lib/feature/Reviews/model/data/review_response.dart",
+    "lines": [
+      94
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/main.dart",
+    "lines": [
+      59
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/util/app/validator.dart",
+    "lines": [
+      191,
+      220
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/util/color/color_utils.dart",
+    "lines": [
+      15,
+      17,
+      19
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/config/appEnviroment/enviroment.dart",
+    "lines": [
+      7,
+      27
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/brimChat/src/model/attachment.dart",
+    "lines": [
+      101
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/financial/money_service.dart",
+    "lines": [
+      23,
+      28
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/financial/money_service_v2.dart",
+    "lines": [
+      210
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/location/location_service.dart",
+    "lines": [
+      74,
+      87
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/map/route_data.dart",
+    "lines": [
+      42
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/map/driection_route_manager.dart",
+    "lines": [
+      83,
+      111
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/brimPlace/model/data/route_response.dart",
+    "lines": [
+      176,
+      177
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/brimPlace/model/data/route_request.dart",
+    "lines": [
+      179,
+      180
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/service/brimPlace/model/data/reverse_geo_code_response.dart",
+    "lines": [
+      243,
+      244
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/data/service_location.dart",
+    "lines": [
+      30
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/core/data/current_user.dart",
+    "lines": [
+      84
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/shared/stayverse_network_image.dart",
+    "lines": [
+      33,
+      44,
+      71,
+      80
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/shared/shrimmer/booking_shrimmer.dart",
+    "lines": [
+      57,
+      65,
+      75,
+      98
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/home/model/data/apartment_response.dart",
+    "lines": [
+      204,
+      205,
+      216,
+      224
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/home/model/data/chef_response.dart",
+    "lines": [
+      205,
+      212,
+      217
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/home/model/data/ride_response.dart",
+    "lines": [
+      253,
+      254,
+      267,
+      406
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/home/view/component/top_chef_widget.dart",
+    "lines": [
+      190
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/chat/view/page/chat_page.dart",
+    "lines": [
+      133
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/bookings/model/data/add_a_review_request.dart",
+    "lines": [
+      23
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/bookings/model/data/review_response.dart",
+    "lines": [
+      96
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/bookings/model/data/booking_response.dart",
+    "lines": [
+      199,
+      200
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/search/view/page/car_filter_page.dart",
+    "lines": [
+      135,
+      136,
+      144,
+      145
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/search/view/page/apartment_filter_page.dart",
+    "lines": [
+      135,
+      136,
+      144,
+      145
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/search/view/page/chef_filter_page.dart",
+    "lines": [
+      151,
+      152,
+      160,
+      161
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/carDetails/view/component/ride_pick_up_date_and_time.dart",
+    "lines": [
+      72,
+      83,
+      97,
+      103,
+      120
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/wallet/model/data/transaction_history_response.dart",
+    "lines": [
+      134
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/wallet/view/page/withdrawal_page.dart",
+    "lines": [
+      239
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/wallet/view/page/wallet_page_widget.dart",
+    "lines": [
+      93,
+      216
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  },
+  {
+    "file": "stayverse-user-app-master/lib/feature/messaging/model/data/proposal.dart",
+    "lines": [
+      138
+    ],
+    "status": "REQUIRES_REVIEW",
+    "note": "Text match only; may be legitimate input placeholder or test/dev branch"
+  }
+]

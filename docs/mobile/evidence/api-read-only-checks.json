@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-01",
+  "checks": [
+    {
+      "path": "/health",
+      "httpStatus": 200,
+      "seconds": 1.97
+    },
+    {
+      "path": "/apartment?limit=1&page=1",
+      "httpStatus": 200,
+      "seconds": 1.03
+    },
+    {
+      "path": "/health/storage",
+      "httpStatus": 503
+    }
+  ],
+  "initialHealthRequest": "60-second timeout",
+  "mutationsPerformed": false
+}

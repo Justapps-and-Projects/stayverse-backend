@@ -1,0 +1,62 @@
+[
+  {
+    "id": "e5101101-916d-40bb-83ae-3bc6a0ccfc43",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "15",
+    "buildProfile": "production",
+    "createdAt": "2026-11-15T14:44:02.633Z",
+    "error": ""
+  },
+  {
+    "id": "d3491b1d-28ac-4516-aa6d-54b180cda019",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "14",
+    "buildProfile": "production",
+    "createdAt": "2026-11-10T05:18:12.666Z",
+    "error": ""
+  },
+  {
+    "id": "d7ee9bfa-c24f-46f1-a4bb-5e0ed26bbd37",
+    "status": "FINISHED",
+    "platform": "ANDROID",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "9",
+    "buildProfile": "production-apk",
+    "createdAt": "2026-11-10T05:17:08.611Z",
+    "error": ""
+  },
+  {
+    "id": "f6f55f5e-3d92-4b86-8119-0ff986b26e29",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "appVersion": "2.0.1",
+    "appBuildVersion": "13",
+    "buildProfile": "production",
+    "createdAt": "2026-11-09T08:36:50.785Z",
+    "error": ""
+  },
+  {
+    "id": "34e23fd2-4b9e-414e-a7ee-d0d249c4ff34",
+    "status": "FINISHED",
+    "platform": "ANDROID",
+    "appVersion": "2.0.1",
+    "appBuildVersion": "8",
+    "buildProfile": "production-apk",
+    "createdAt": "2026-11-09T07:09:52.610Z",
+    "error": ""
+  },
+  {
+    "id": "4b697d75-6c07-438d-958f-7a37ab72cb00",
+    "status": "ERRORED",
+    "platform": "IOS",
+    "appVersion": "2.0.1",
+    "appBuildVersion": "13",
+    "buildProfile": "production",
+    "createdAt": "2026-11-09T07:08:11.755Z",
+    "error": "The \"Run fastlane\" step failed because of an error in the Xcode build process. We automatically detected following errors in your Xcode build logs:\n- Provisioning profile \"*[expo] com.stayverse.agent.app AppStore 2026-07-20T19:32:03.970Z\" doesn't include the Sign In with Apple capability. (in target 'StayverseAgent' from project 'StayverseAgent')\n- Provisioning profile \"*[expo] com.stayverse.agent.app AppStore 2026-07-20T19:32:03.970Z\" doesn't include the com.apple.developer.applesignin entitlement. (in target 'StayverseAgent' from project 'StayverseAgent')\nRefer to \"Xcode Logs\" below for additional, more detailed logs."
+  }
+]

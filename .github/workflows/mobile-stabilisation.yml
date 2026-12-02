@@ -1,0 +1,75 @@
+name: Mobile stabilisation gates
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'stayverse-expo/**'
+      - 'stayverse-user-app-master/**'
+      - 'stayverse-agent-app-master/**'
+      - 'stayverse-backend-main/**'
+      - 'scripts/check-mobile-release-config.cjs'
+      - '.github/workflows/mobile-stabilisation.yml'
+permissions:
+  contents: read
+jobs:
+  expo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: stayverse-expo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: stayverse-expo/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: node ../scripts/check-mobile-release-config.cjs
+      - run: pnpm --filter @stayverse/agent-app typecheck
+      - run: pnpm --filter @stayverse/user-app typecheck
+      - run: pnpm test
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [stayverse-user-app-master, stayverse-agent-app-master]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.2'
+          channel: stable
+          cache: true
+      # Tests use generated public app configuration and synthetic transport data.
+      # No production credentials, signing files, builds or store submissions.
+      - run: touch .env
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: stayverse-backend-main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: stayverse-backend-main/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -- --runInBand nin-verification.spec.ts dojah.service.spec.ts otp.service.spec.ts

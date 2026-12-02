@@ -1,0 +1,52 @@
+[
+  {
+    "id": "c58a6219-584a-4fa6-9491-06a5cd657321",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "14",
+    "buildProfile": "production",
+    "createdAt": "2026-11-15T14:45:11.418Z",
+    "error": ""
+  },
+  {
+    "id": "d6e45256-67f6-4268-8ea8-6ca5ec05cc8b",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "13",
+    "buildProfile": "production",
+    "createdAt": "2026-11-10T06:11:57.453Z",
+    "error": ""
+  },
+  {
+    "id": "fc9f83dc-1854-4df5-b11b-3afda4143f18",
+    "status": "FINISHED",
+    "platform": "ANDROID",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "10",
+    "buildProfile": "production-apk",
+    "createdAt": "2026-11-10T06:10:24.380Z",
+    "error": ""
+  },
+  {
+    "id": "0d578f22-00d9-46df-8ca3-57d2e769cc30",
+    "status": "FINISHED",
+    "platform": "IOS",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "12",
+    "buildProfile": "production",
+    "createdAt": "2026-11-10T05:20:19.028Z",
+    "error": ""
+  },
+  {
+    "id": "62c3575d-d400-4df4-a159-bdb163e01a2c",
+    "status": "FINISHED",
+    "platform": "ANDROID",
+    "appVersion": "2.0.2",
+    "appBuildVersion": "9",
+    "buildProfile": "production-apk",
+    "createdAt": "2026-11-10T05:19:14.976Z",
+    "error": ""
+  }
+]

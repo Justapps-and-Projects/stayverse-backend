@@ -1,0 +1,18 @@
+
+> stay-verse@0.0.1 test
+> jest --runInBand otp.service.spec.ts nin-verification.spec.ts dojah.service.spec.ts
+
+PASS src/common/providers/otp.service.spec.ts (10.902 s)
+[Nest] 7638  - 12/02/2026, 7:37:55 AM    WARN [OtpService] Email delivery failed; verification cannot proceed.
+[Nest] 7638  - 12/02/2026, 7:37:55 AM    WARN [OtpService] Email delivery failed; verification cannot proceed.
+[Nest] 7638  - 12/02/2026, 7:37:55 AM    WARN [OtpService] Email delivery failed; verification cannot proceed.
+[Nest] 7638  - 12/02/2026, 7:37:55 AM    WARN [OtpService] Email delivery failed; verification cannot proceed.
+[Nest] 7638  - 12/02/2026, 7:37:55 AM    WARN [OtpService] Email delivery failed; verification cannot proceed.
+PASS src/common/providers/dojah.service.spec.ts
+PASS src/common/providers/nin-verification.spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        12.161 s, estimated 22 s
+Ran all test suites matching /otp.service.spec.ts|nin-verification.spec.ts|dojah.service.spec.ts/i.

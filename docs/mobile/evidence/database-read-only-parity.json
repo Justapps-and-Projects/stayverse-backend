@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-01",
+  "mode": "read-only",
+  "mutations": 0,
+  "errorType": "TimeoutError",
+  "status": "BLOCKED"
+}

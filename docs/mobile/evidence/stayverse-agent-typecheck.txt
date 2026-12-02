@@ -1,0 +1,3 @@
+
+> @stayverse/agent-app@2.0.1 typecheck /Users/admin/Desktop/STAYVERSE/stayverse-expo/apps/agent-app
+> tsc --noEmit

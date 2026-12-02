@@ -1,0 +1,17 @@
+[
+  {
+    "artifact": "release-artifacts/stayverse-user/ios/stayverse-user-expo-2.0.3-15.ipa",
+    "formerDevLiteralFieldsFound": [
+      "expo_email",
+      "expo_password",
+      "flutter_email",
+      "flutter_password"
+    ],
+    "scope": "Exact UTF-8 byte scan only; not a full secret/decompilation audit"
+  },
+  {
+    "artifact": "stayverse-user-app-master/build/app/outputs/flutter-apk/app-release.apk",
+    "formerDevLiteralFieldsFound": [],
+    "scope": "Exact UTF-8 byte scan only; not a full secret/decompilation audit"
+  }
+]

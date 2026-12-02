@@ -1,0 +1,6 @@
+Analyzing stayverse-user-app-master...
+
+   info • The import of 'package:stayverse/core/config/dependecies.dart' is unnecessary because all of the used elements are also provided by the import of 'package:stayverse/core/commonLibs/common_libs.dart'. Try removing the import directive • lib/feature/inbox/view/page/inbox_page.dart:3:8 • unnecessary_import
+warning • Unused import: 'package:stayverse/core/interceptor/user_agent_inteceport.dart'. Try removing the import directive • test/login_interceptor_test.dart:11:8 • unused_import
+
+2 issues found. (ran in 93.2s)

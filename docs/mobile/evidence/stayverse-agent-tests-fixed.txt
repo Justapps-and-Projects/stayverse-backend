@@ -1,0 +1,6 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart
+00:00 +0: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional service success is reported
+00:00 +1: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional plugin failure does not propagate into startup
+00:00 +2: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: a hung optional service releases startup at its deadline
+00:06 +3: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/widget_test.dart: apartment amenities include Lift and Swimming Pool
+00:07 +4: All tests passed!

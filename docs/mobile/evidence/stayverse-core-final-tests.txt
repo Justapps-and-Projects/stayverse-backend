@@ -1,0 +1,197 @@
+
+ RUN  v3.2.7 /Users/admin/Desktop/STAYVERSE/stayverse-expo/packages/core
+
+stdout | src/api/client.test.ts > api client > attaches Bearer token on requests
+[api:req] { method: 'GET', url: 'https://api.example.com/x' }
+
+stdout | src/api/client.test.ts > api client > does not attach or expire a stale session during login
+[api:req] { method: 'POST', url: 'https://api.example.com/users/login' }
+
+stdout | src/api/client.test.ts > api client > does not attach or expire a stale session during login
+[api:res] { method: 'POST', url: '/users/login', status: 401, duration: 1 }
+
+stdout | src/api/client.test.ts > api client > strips Content-Type for FormData bodies
+[api:req] { method: 'POST', url: 'https://api.example.com/kyc' }
+
+stdout | src/api/client.test.ts > api client > logs out when 401 refresh fails
+[api:res] { method: 'GET', url: '/secure', status: 401, duration: undefined }
+
+ ✓ src/api/client.test.ts (4 tests) 1636ms
+   ✓ api client > attaches Bearer token on requests  1461ms
+ ✓ src/validation/validators.test.ts (27 tests) 798ms
+   ✓ validateMoney (Flutter parity) > rejects out-of-range amounts  623ms
+stderr | src/hooks/useCatalogQueries.test.ts
+[mmkv] native unavailable, using memory backend Error: Cannot find module '/Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV' imported from /Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/index.js
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:596:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:160:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:480:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:470:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV'
+}
+
+ ✓ src/hooks/useCatalogQueries.test.ts (3 tests) 2594ms
+   ✓ catalog hooks > useProfileQuery loads profile  1869ms
+   ✓ catalog hooks > useBookingsQuery loads pages when authenticated  423ms
+ ✓ src/hooks/useHealthQuery.test.ts (1 test) 1641ms
+   ✓ useHealthQuery > loads mocked health payload  1635ms
+ ✓ src/hooks/useLoginMutation.test.ts (2 tests) 1792ms
+   ✓ useLoginMutation > sets session on verified login  1347ms
+stderr | src/stores/onboardingStore.test.ts
+[mmkv] native unavailable, using memory backend Error: Cannot find module '/Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV' imported from /Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/index.js
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:596:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:160:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:480:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:470:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV'
+}
+
+ ✓ src/stores/onboardingStore.test.ts (2 tests) 362ms
+   ✓ useOnboardingStore > tracks onboarding flags and completeOnboarding  334ms
+stdout | src/realtime/socket.test.ts > realtime socket > connects user namespaces /ws and /ws/chat with Bearer + role query
+[socket] connecting main /ws
+[socket] connecting chat /ws/chat
+[socket] main connected sock-1
+[socket] chat connected sock-1
+
+stdout | src/realtime/socket.test.ts > realtime socket > disconnects and clears sockets
+[socket] disconnect main
+[socket] disconnect chat
+
+stdout | src/realtime/socket.test.ts > realtime socket > disconnects and clears sockets
+[socket] connecting main /ws
+[socket] connecting chat /ws/chat
+[socket] main connected sock-1
+[socket] chat connected sock-1
+[socket] disconnect main
+[socket] disconnect chat
+
+stdout | src/realtime/socket.test.ts > realtime socket > bindSocketLifecycle connects on login and disconnects on logout
+[socket] connecting main /ws
+[socket] connecting chat /ws/chat
+[socket] main connected sock-1
+[socket] chat connected sock-1
+[socket] disconnect main
+[socket] disconnect chat
+
+stdout | src/realtime/socket.test.ts > realtime socket > bridges chat events into React Query cache
+[socket] connecting main /ws
+[socket] connecting chat /ws/chat
+[socket] main connected sock-1
+[socket] chat connected sock-1
+
+stdout | src/realtime/socket.test.ts > realtime socket > socketEmit uses Flutter main event name
+[socket] disconnect main
+[socket] disconnect chat
+
+stdout | src/realtime/socket.test.ts > realtime socket > socketEmit uses Flutter main event name
+[socket] connecting main /ws
+[socket] connecting chat /ws/chat
+[socket] main connected sock-1
+[socket] chat connected sock-1
+
+stdout | src/realtime/socket.test.ts > realtime socket > socketListen.onChatMessageNew registers Flutter event
+[socket] disconnect main
+[socket] disconnect chat
+
+stdout | src/realtime/socket.test.ts > realtime socket > socketListen.onChatMessageNew registers Flutter event
+[socket] connecting main /ws
+[socket] connecting chat /ws/chat
+[socket] main connected sock-1
+[socket] chat connected sock-1
+
+ ✓ src/realtime/socket.test.ts (7 tests) 512ms
+ ✓ src/stores/chatUiStore.test.ts (1 test) 152ms
+ ✓ src/stores/selfieStore.test.ts (1 test) 20ms
+ ✓ src/location/location.test.ts (3 tests) 35ms
+stderr | src/storage/mmkv.test.ts > mmkv storage > round-trips strings and json
+[mmkv] native unavailable, using memory backend Error: Cannot find module '/Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV' imported from /Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/index.js
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:596:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:160:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:480:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:470:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV'
+}
+
+ ✓ src/storage/mmkv.test.ts (2 tests) 130ms
+ ✓ src/api/endpoints/catalog.test.ts (9 tests) 109ms
+ ✓ src/config/env.test.ts (7 tests) 215ms
+ ✓ src/api/endpoints/auth.test.ts (5 tests) 49ms
+ ✓ src/stores/bookingSelectionStore.test.ts (1 test) 20ms
+stderr | src/stores/searchStore.test.ts
+[mmkv] native unavailable, using memory backend Error: Cannot find module '/Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV' imported from /Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/index.js
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:596:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:160:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:480:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:470:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV'
+}
+
+ ✓ src/stores/searchStore.test.ts (2 tests) 23ms
+ ✓ src/stores/favouritesUiStore.test.ts (1 test) 11ms
+ ✓ src/stores/authStore.test.ts (5 tests) 47ms
+ ✓ src/stores/bookingFormStore.test.ts (3 tests) 74ms
+ ✓ src/stores/mapStore.test.ts (1 test) 80ms
+ ✓ src/api/endpoints/notifications.test.ts (1 test) 63ms
+ ✓ src/stores/chefFormStore.test.ts (1 test) 208ms
+ ✓ src/stores/bookingsUiStore.test.ts (1 test) 13ms
+ ✓ src/notifications/routes.test.ts (5 tests) 34ms
+stderr | src/stores/persist.rehydrate.test.ts
+[mmkv] native unavailable, using memory backend Error: Cannot find module '/Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV' imported from /Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/index.js
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:861:10)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:596:27)
+    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:160:33)
+    at ModuleJobSync.link (node:internal/modules/esm/module_job:480:17)
+    at new ModuleJobSync (node:internal/modules/esm/module_job:470:26) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/admin/Desktop/STAYVERSE/stayverse-expo/node_modules/react-native-mmkv/lib/createMMKV/createMMKV'
+}
+
+ ✓ src/stores/persist.rehydrate.test.ts (2 tests) 138ms
+ ✓ src/stores/walletUiStore.test.ts (1 test) 28ms
+ ✓ src/api/errors.test.ts (2 tests) 35ms
+ ✓ src/stores/dashboardStore.test.ts (1 test) 58ms
+ ✓ src/stores/apartmentAdvertStore.test.ts (1 test) 76ms
+ ✓ src/chat/streamClient.test.ts (2 tests) 31ms
+ ✓ src/stores/homeStore.test.ts (1 test) 45ms
+ ✓ src/media/imagePicker.test.ts (3 tests) 60ms
+ ✓ src/stores/profileUiStore.test.ts (1 test) 207ms
+ ✓ src/sentry/sentry.test.ts (1 test) 106ms
+ ✓ src/stores/rideAdvertStore.test.ts (1 test) 125ms
+
+ Test Files  35 passed (35)
+      Tests  111 passed (111)
+   Start at  08:54:34
+   Duration  333.10s (transform 7.31s, setup 7.88s, collect 58.48s, tests 11.53s, environment 392.57s, prepare 68.54s)

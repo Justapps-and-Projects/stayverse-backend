@@ -1,0 +1,26 @@
+
+ RUN  v3.2.7 /Users/admin/Desktop/STAYVERSE/stayverse-expo/packages/core
+
+ ✓ src/stores/authStore.test.ts (5 tests) 10ms
+ ✓ src/config/env.test.ts (2 tests) 21ms
+stdout | src/api/client.test.ts > api client > attaches Bearer token on requests
+[api:req] { method: 'GET', url: 'https://api.example.com/x' }
+
+stdout | src/api/client.test.ts > api client > does not attach or expire a stale session during login
+[api:req] { method: 'POST', url: 'https://api.example.com/users/login' }
+
+stdout | src/api/client.test.ts > api client > does not attach or expire a stale session during login
+[api:res] { method: 'POST', url: '/users/login', status: 401, duration: 1 }
+
+stdout | src/api/client.test.ts > api client > strips Content-Type for FormData bodies
+[api:req] { method: 'POST', url: 'https://api.example.com/kyc' }
+
+stdout | src/api/client.test.ts > api client > logs out when 401 refresh fails
+[api:res] { method: 'GET', url: '/secure', status: 401, duration: undefined }
+
+ ✓ src/api/client.test.ts (4 tests) 290ms
+
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Start at  08:42:33
+   Duration  5.70s (transform 374ms, setup 267ms, collect 276ms, tests 322ms, environment 7.84s, prepare 1.41s)

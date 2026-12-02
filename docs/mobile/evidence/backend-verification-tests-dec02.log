@@ -1,0 +1,12 @@
+
+> stay-verse@0.0.1 test
+> jest --runInBand nin-verification.spec.ts dojah.service.spec.ts
+
+PASS src/common/providers/dojah.service.spec.ts (21.282 s)
+PASS src/common/providers/nin-verification.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        22.345 s
+Ran all test suites matching /nin-verification.spec.ts|dojah.service.spec.ts/i.

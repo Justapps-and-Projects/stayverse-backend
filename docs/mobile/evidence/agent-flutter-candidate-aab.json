@@ -1,0 +1,19 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.51-51.aab",
+  "size": 92603641,
+  "sha256": "050a8870ba9c1a8b39d495dfc0a21f5f04f8c914c36c8fc03434b64d92d138c0",
+  "zipIntegrity": true,
+  "jarSignatureVerified": true,
+  "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+  "matchesHistoricalAPKCertificate": true,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "version": "1.0.51",
+  "build": 51,
+  "versionEvidence": "companion APK and build configuration; bundle manifest not independently decoded",
+  "playProcessing": "NOT EXECUTED",
+  "productionReady": false
+}

@@ -1,0 +1,7 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/production_environment_test.dart
+00:00 +0: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/production_environment_test.dart: compiled production configuration uses the replacement HTTPS API
+00:02 +1: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional service success is reported
+00:02 +2: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional plugin failure does not propagate into startup
+00:02 +3: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: a hung optional service releases startup at its deadline
+00:08 +4: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/widget_test.dart: apartment amenities include Lift and Swimming Pool
+00:09 +5: All tests passed!

@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/production_environment_test.dart
+00:00 +0: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/production_environment_test.dart: compiled production configuration uses the replacement HTTPS API
+00:02 +1: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart: optional service success is reported
+00:02 +2: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart: optional plugin failure does not propagate into startup
+00:02 +3: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart: a hung optional service releases startup at its deadline
+00:10 +4: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/login_interceptor_test.dart: login uses the backend contract and preserves password bytes
+00:10 +5: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/login_interceptor_test.dart: invalid credentials propagate as 401 without retrying authentication
+00:10 +6: All tests passed!

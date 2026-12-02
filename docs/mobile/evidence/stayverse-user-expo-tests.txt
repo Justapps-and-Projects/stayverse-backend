@@ -1,0 +1,11 @@
+PASS __tests__/integration.test.ts (9.539 s)
+  user-app integration
+    ✓ login success sets session on auth store (15 ms)
+    ✓ bookings list selection populates detail store (1 ms)
+    ✓ wallet add-funds validation blocks invalid amounts (123 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        20.176 s
+Ran all test suites.

@@ -1,0 +1,32 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/artifacts/quarantine/stayverse-user-expo-2.0.3-15.ipa",
+  "size": 46199229,
+  "sha256": "f1bb8bd057150bb61047abdb8562554cb32c6c66a03080742edf612afbf82533",
+  "bundle": "com.stayverse.app",
+  "version": "2.0.3",
+  "build": "15",
+  "minOS": "16.4",
+  "zipIntegrity": "PASS",
+  "profileDecoded": true,
+  "profileExpiry": "2027-07-20 19:14:56",
+  "team": [
+    "BB75QMZ88G"
+  ],
+  "applicationIdentifier": "BB75QMZ88G.com.stayverse.app",
+  "getTaskAllow": false,
+  "appleSignIn": [
+    "Default"
+  ],
+  "pushEnvironment": null,
+  "deviceBound": false,
+  "cloudBuild": "06d5ad4e-8d3d-47ad-96f8-bbebb4aa17f9",
+  "cloudStatus": "FINISHED",
+  "testflightProcessing": "NOT EXECUTED",
+  "physicalInstallation": "NOT EXECUTED",
+  "productionReady": false,
+  "codesignVerifyExit": 0,
+  "codesignStatus": "PASS",
+  "codesignDiagnostic": "",
+  "disposition": "QUARANTINED \u2014 superseded, do not distribute",
+  "reason": "Missing APNs entitlement; former development credential literals detected in bundle"
+}

@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-02",
+  "productionReady": false,
+  "sourceBranch": "fix/mobile-stabilisation-release-readiness",
+  "sourceCheckpoint": "e919629fcfcb7fbc449f2174d2693028c671bfaa",
+  "sourceState": "Candidates were built from dirty working trees. The checkpoint preserves mobile source, but is not the exact immutable input commit for every binary. A clean CI/store build is still required.",
+  "artifacts": [
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.51-51.aab",
+      "size": 92603641,
+      "sha256": "050a8870ba9c1a8b39d495dfc0a21f5f04f8c914c36c8fc03434b64d92d138c0",
+      "zipIntegrity": true,
+      "jarSignatureVerified": true,
+      "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+      "matchesHistoricalAPKCertificate": true,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "version": "1.0.51",
+      "build": 51,
+      "versionEvidence": "companion APK and build configuration; bundle manifest not independently decoded",
+      "playProcessing": "NOT EXECUTED",
+      "productionReady": false
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.51-51.apk",
+      "size": 97251339,
+      "sha256": "6c57ca18b1decabfe917e070d30c246f0ccf4a427cee54b5e7a3d919b0ddb3c8",
+      "package": "com.stayverse.agent.app",
+      "versionCode": 51,
+      "versionName": "1.0.51",
+      "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [],
+      "structuralStatus": "PASS",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-expo-2.0.3-51.apk",
+      "size": 168080814,
+      "sha256": "3b7a6ed61996a1df6a9c5d97b897b699730f89e7a6266bcc017f0127d0dd1422",
+      "package": "com.stayversepro.app",
+      "versionCode": 51,
+      "versionName": "2.0.3",
+      "certificateSHA256": "15333e2b91c730b3519827e5de355199981cae0733c33f79d03a3439e7bdf6fb",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [
+        "signing continuity could not be established"
+      ],
+      "structuralStatus": "FAIL",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.43-43.aab",
+      "size": 93728226,
+      "sha256": "0e57c4c0efa99845fca3767bfda4fffce997e7f8cc2a5ad70f861213b1bf8cc6",
+      "zipIntegrity": true,
+      "jarSignatureVerified": true,
+      "certificateSHA256": "bfd67ee0cb593ab46bc4c1951d1f3f294bb9845128764989cdc6f1ae3665530d",
+      "matchesHistoricalAPKCertificate": true,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "version": "1.0.43",
+      "build": 43,
+      "versionEvidence": "companion APK and build configuration; bundle manifest not independently decoded",
+      "playProcessing": "NOT EXECUTED",
+      "productionReady": false
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.43-43.apk",
+      "size": 97824441,
+      "sha256": "ba6a0834e692832b604ac08eefbbdd7f68b7be1d2879a29d644269af19b612bd",
+      "package": "com.stayversepro.app",
+      "versionCode": 43,
+      "versionName": "1.0.43",
+      "certificateSHA256": "bfd67ee0cb593ab46bc4c1951d1f3f294bb9845128764989cdc6f1ae3665530d",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [],
+      "structuralStatus": "PASS",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false
+    }
+  ],
+  "cloudBuilds": [
+    {
+      "app": "user",
+      "id": "c2b59a38-a145-41f1-887a-1237a22238e7",
+      "status": "IN_PROGRESS",
+      "platform": "ANDROID",
+      "appVersion": "2.0.3",
+      "appBuildVersion": "51",
+      "gitCommitHash": "1fcfe554674f2ade944013eb6df8eee6bded3144",
+      "createdAt": "2026-12-02T06:13:26.086Z",
+      "updatedAt": "2026-12-02T06:13:36.799Z"
+    },
+    {
+      "app": "user",
+      "id": "61ecce3f-c3bb-403f-9981-b88098d79f06",
+      "status": "FINISHED",
+      "platform": "ANDROID",
+      "appVersion": "2.0.3",
+      "appBuildVersion": "51",
+      "gitCommitHash": "1fcfe554674f2ade944013eb6df8eee6bded3144",
+      "createdAt": "2026-12-01T09:51:15.486Z",
+      "updatedAt": "2026-12-01T13:20:50.617Z"
+    },
+    {
+      "app": "agent",
+      "id": "f0be24b6-43a3-46cd-bdfa-f7c1efba505c",
+      "status": "IN_PROGRESS",
+      "platform": "ANDROID",
+      "appVersion": "2.0.3",
+      "appBuildVersion": "51",
+      "gitCommitHash": "1fcfe554674f2ade944013eb6df8eee6bded3144",
+      "createdAt": "2026-12-02T06:14:09.682Z",
+      "updatedAt": "2026-12-02T06:14:16.176Z"
+    },
+    {
+      "app": "agent",
+      "id": "0c318543-5170-4f4d-aa7b-3b20b2488d6b",
+      "status": "IN_PROGRESS",
+      "platform": "ANDROID",
+      "appVersion": "2.0.3",
+      "appBuildVersion": "51",
+      "gitCommitHash": "1fcfe554674f2ade944013eb6df8eee6bded3144",
+      "createdAt": "2026-12-02T06:12:35.078Z",
+      "updatedAt": "2026-12-02T06:12:41.405Z"
+    }
+  ]
+}
