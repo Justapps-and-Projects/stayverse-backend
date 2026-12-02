@@ -1,6 +1,6 @@
+import { StayverseLoader } from "./StayverseLoader";
 import React from "react";
 import {
-  ActivityIndicator,
   Pressable,
   StyleSheet,
   Text as RNText,
@@ -96,7 +96,7 @@ export function Button({
         ]}
       >
         {loading ? (
-          <ActivityIndicator color={textColor} />
+          <StayverseLoader size={28} />
         ) : (
           <RNText
             style={[styles.label, { color: textColor }]}

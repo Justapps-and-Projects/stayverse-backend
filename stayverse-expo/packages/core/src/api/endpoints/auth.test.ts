@@ -15,7 +15,7 @@ vi.mock("../../config/env", () => ({
   }),
 }));
 
-import { forgotPassword, login, requestForgotPassword } from "./auth";
+import { forgotPassword, login, mapCurrentUser, requestForgotPassword } from "./auth";
 
 describe("auth login", () => {
   beforeEach(() => {
@@ -82,6 +82,27 @@ describe("auth login", () => {
     });
     expect(result.accessToken).toBe("tok");
     expect(result.user.email).toBe("a@b.com");
+  });
+
+  it("maps the populated account in an agent profile response", () => {
+    const user = mapCurrentUser({
+      _id: "agent-1",
+      serviceType: "apartment",
+      user: {
+        _id: "user-1",
+        email: "agent@example.com",
+        firstname: "Ada",
+        lastname: "Okafor",
+      },
+    });
+
+    expect(user).toMatchObject({
+      id: "user-1",
+      agentId: "agent-1",
+      email: "agent@example.com",
+      name: "Ada Okafor",
+      serviceType: "apartment",
+    });
   });
 
   it("throws on error envelope", async () => {

@@ -7,6 +7,7 @@ import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
 import 'package:stayvers_agent/core/extension/media_type_extension.dart';
 import 'package:stayvers_agent/core/service/date_time_service.dart';
+import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/style/app_colors.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/controller/preview_amenities_controller.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/view/ui_state/image_picker_ui_state.dart';
@@ -20,10 +21,8 @@ import 'package:stayvers_agent/shared/skeleton.dart';
 import '../../../discover/model/data/confirmation_page_args.dart';
 import '../../controller/apartment_advert_notifier.dart';
 import '../../controller/create_apartment_controller.dart';
-import '../../model/data/create_apartment_request.dart';
 import '../component/apartment_info_container.dart';
 import '../component/preview_amenity_widget.dart';
-import '../ui_state/apartment_advert_state.dart';
 
 class NewAdvertPreviewPage extends ConsumerStatefulWidget {
   static const route = '/NewAdvertPreviewPage';
@@ -36,6 +35,7 @@ class NewAdvertPreviewPage extends ConsumerStatefulWidget {
 
 class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
   final PageController _pageController = PageController();
+  bool _isSubmitting = false;
 
   @override
   void initState() {
@@ -56,7 +56,7 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
         : 'N/A';
 
     return BrimSkeleton(
-      isBusy: ref.watch(apartmentController).isBusy,
+      isBusy: _isSubmitting || ref.watch(apartmentController).isBusy,
       appBar: AppBar(
         leading: const AppBackButton(),
         centerTitle: true,
@@ -266,9 +266,7 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
                 color: AppColors.white,
               ),
               bgColor: AppColors.black,
-              onPressed: () {
-                _submit(context, ref);
-              },
+              onPressed: _isSubmitting ? null : _submit,
             ),
             17.sbH,
           ],
@@ -276,52 +274,62 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
       ),
     );
   }
-}
 
-void _submit(BuildContext context, WidgetRef ref) async {
-  // Create the request object from the form data
-  final formData = ref.read(createApartmentAdvert);
-  final controller = ref.read(apartmentController.notifier);
+  Future<void> _submit() async {
+    if (_isSubmitting) return;
 
-  Future<CreateApartmentRequest> processImagesForUpload(
-      ApartmentAdvertState formData) async {
-    // Create the base request
-    final request = formData.toCreateApartmentRequest();
+    ref.read(createApartmentAdvert.notifier).updateStateFromControllers();
+    final formData = ref.read(createApartmentAdvert);
 
-    // Process images
-    List<MultipartFile> processedImages = [];
-
-    for (ImageFile image in formData.apartmentImages ?? []) {
-      if (File(image.path).existsSync()) {
-        final extension = image.name.split('.').last.toLowerCase();
-
-        // Determine content type based on file extension
-        final contentType = getContentTypeFromExtension(extension);
-
-        processedImages.add(await MultipartFile.fromFile(image.path,
-            filename: image.name, contentType: contentType));
-      }
+    if ((formData.location ?? '').trim().isEmpty) {
+      BrimToast.showHint('Please enter an apartment location.');
+      return;
     }
 
-    // Return updated request with processed images
-    return request.copyWith(apartmentImages: processedImages);
-  }
+    setState(() => _isSubmitting = true);
+    try {
+      final request = formData.toCreateApartmentRequest();
+      final processedImages = <MultipartFile>[];
 
-  final processedRequest = await processImagesForUpload(formData);
+      for (final image in formData.apartmentImages ?? <ImageFile>[]) {
+        final imageFile = File(image.path);
+        if (!imageFile.existsSync()) continue;
 
-  // Submit to backend
-  final proceed = await controller.createApartment(processedRequest);
-  if (proceed) {
-    ref.read(createApartmentAdvert.notifier).resetAllFormData(ref);
-    $navigate.toWithParameters(
-      ConfirmationPage.route,
-      args: ConfirmationPageArgs(
-        message:
-            'Your Post is under review, we’ll let you know when it goes live',
-        onContinue: () {
-          $navigate.clearAllTo(DashBoardPage.route);
-        },
-      ),
-    );
+        final extension = image.name.split('.').last.toLowerCase();
+        processedImages.add(
+          await MultipartFile.fromFile(
+            image.path,
+            filename: image.name,
+            contentType: getContentTypeFromExtension(extension),
+          ),
+        );
+      }
+
+      if (processedImages.length < 2) {
+        BrimToast.showHint('Please add at least two valid apartment images.');
+        return;
+      }
+
+      final proceed = await ref
+          .read(apartmentController.notifier)
+          .createApartment(request.copyWith(apartmentImages: processedImages));
+      if (!proceed || !mounted) return;
+
+      ref.read(createApartmentAdvert.notifier).resetAllFormData(ref);
+      $navigate.toWithParameters(
+        ConfirmationPage.route,
+        args: ConfirmationPageArgs(
+          message:
+              'Your apartment listing has been submitted for admin approval.',
+          onContinue: () => $navigate.clearAllTo(DashBoardPage.route),
+        ),
+      );
+    } catch (_) {
+      BrimToast.showError(
+        'Unable to post this apartment. Please check your connection and try again.',
+      );
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 }

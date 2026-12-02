@@ -29,7 +29,16 @@ class VerifyCodeController extends StateNotifier<VerifyUiState>
         return false;
       }
 
-      BrimToast.showSuccess('Email sent successfully');
+      final data = serverResponse?.data;
+      if (data is Map) {
+        final otp = data['otp']?.toString();
+        if (otp != null && otp.length == 6) {
+          BrimToast.showSuccess('Verification code ready. Enter it below.');
+          return true;
+        }
+      }
+
+      BrimToast.showSuccess('Verification code sent to your email.');
       return true;
     } on BrimAppException catch (error) {
       BrimToast.showError(error.toString());

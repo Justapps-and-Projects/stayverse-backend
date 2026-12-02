@@ -42,6 +42,7 @@ class HomeController extends StateNotifier<HomeUiState>
     ]);
   }
 
+  Future<void> getNewlyListedApartment() async {
     state = state.copyWith(isLoadingNewlyListedApartments: true);
 
     try {

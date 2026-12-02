@@ -62,6 +62,21 @@ class Validator {
     return null;
   }
 
+  /// Formats local Nigerian numbers to E.164 (+234...) for the API.
+  static String normalizeNigerianPhone(String value) {
+    final digits = value.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('234')) {
+      return '+$digits';
+    }
+    if (digits.startsWith('0') && digits.length == 11) {
+      return '+234${digits.substring(1)}';
+    }
+    if (digits.length == 10) {
+      return '+234$digits';
+    }
+    return value.startsWith('+') ? value : '+$digits';
+  }
+
   static String? validateLoginField(value) {
     if (isEmpty(value)) {
       return 'This field is required';

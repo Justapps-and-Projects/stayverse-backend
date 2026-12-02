@@ -2,6 +2,7 @@
  * Shared core package — API clients, stores, hooks, types, utils.
  */
 export const APP_NAME = "Stayverse" as const;
+export { getEnv } from "./config/env";
 
 export type AppTarget = "user" | "agent";
 
@@ -177,6 +178,7 @@ export {
   validateName,
   validateNin,
   validatePassword,
+  validateLoginPassword,
   validatePhoneNumber,
   validatePin,
 } from "./validation/validators";

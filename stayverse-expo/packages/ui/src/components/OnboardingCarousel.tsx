@@ -88,14 +88,15 @@ export function OnboardingCarousel({
   const onScroll = useCallback(
     (e: NativeSyntheticEvent<NativeScrollEvent>) => {
       const x = e.nativeEvent.contentOffset.x;
-      const idx = Math.round(x / width);
+      const idx = Math.max(0, Math.min(slides.length - 1, Math.round(x / width)));
       if (idx !== page) setPage(idx);
     },
-    [page, width],
+    [page, width, slides.length],
   );
 
   const goNext = useCallback(() => {
     if (!isLast) {
+      setPage(page + 1);
       scrollRef.current?.scrollTo({ x: (page + 1) * width, animated: true });
       return;
     }

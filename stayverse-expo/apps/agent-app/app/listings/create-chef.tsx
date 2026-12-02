@@ -46,6 +46,8 @@ export default function CreateChefScreen() {
   const [price, setPrice] = useState("");
   const [address, setAddress] = useState("");
   const [placeId, setPlaceId] = useState<string | null>(null);
+  const [state, setState] = useState("");
+  const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [specialties, setSpecialties] = useState<string[]>([]);
   const [cover, setCover] = useState<PickedImage | null>(null);
   const [profile, setProfile] = useState<PickedImage | null>(null);
@@ -88,6 +90,10 @@ export default function CreateChefScreen() {
       showToast({ type: "error", title: "Enter your address" });
       return;
     }
+    if (!state.trim()) {
+      showToast({ type: "error", title: "Enter the state for this chef profile" });
+      return;
+    }
 
     try {
       const [profilePhoto, coverPhoto] = await Promise.all([
@@ -102,6 +108,9 @@ export default function CreateChefScreen() {
         pricingPerHour: Number(price) || 0,
         address: address.trim(),
         placeId,
+        state: state.trim(),
+        latitude: location?.latitude,
+        longitude: location?.longitude,
         coverPhoto,
         profilePicture: profilePhoto,
       });
@@ -142,9 +151,12 @@ export default function CreateChefScreen() {
         />
         <ListingAddressField
           address={address}
-          onChange={(text, selectedPlaceId) => {
+          state={state}
+          onStateChange={setState}
+          onChange={(text, selectedPlaceId, coords) => {
             setAddress(text);
             setPlaceId(selectedPlaceId);
+            setLocation(coords ?? null);
           }}
         />
         <Text style={[styles.label, { color: colors.foreground }]}>

@@ -99,8 +99,8 @@ class ApartmentAdvert extends ConsumerWidget {
             SizedBox(
               width: 160,
               child: CustomTextField(
-                semanticLabel: 'No. Bathrooms',
-                title: 'No. of bathrooms',
+                semanticLabel: 'No. Bedrooms',
+                title: 'No. of bedrooms',
                 keyboardType: TextInputType.number,
                 controller: notifier.numberOfBathroomsController,
               ),
@@ -218,13 +218,24 @@ void _submit(WidgetRef ref) {
   final isAmenitiesValid = selectedAmenities.length >= 3;
   final isImagesValid = selectedImages.length >= 2;
 
+  final apartmentName = notifier.apartmentNameController.text.trim();
+  final details = notifier.detailsController.text.trim();
   final location = notifier.locationController.text.trim();
+  final bedrooms = int.tryParse(notifier.numberOfBathroomsController.text);
+  final price = double.tryParse(
+    notifier.priceController.text.replaceAll(RegExp(r'[^0-9.]'), ''),
+  );
   final checkInTime = timeState.checkInTime;
   final checkOutTime = timeState.checkOutTime;
 
-  // Location validation
-  if (location.isEmpty) {
-    BrimToast.showHint('Please enter your apartment location.');
+  if (apartmentName.isEmpty || details.isEmpty || location.isEmpty) {
+    BrimToast.showHint(
+        'Please add the apartment name, description, and location.');
+    return;
+  }
+
+  if (bedrooms == null || bedrooms < 0 || price == null || price <= 0) {
+    BrimToast.showHint('Please enter a valid number of bedrooms and price.');
     return;
   }
 

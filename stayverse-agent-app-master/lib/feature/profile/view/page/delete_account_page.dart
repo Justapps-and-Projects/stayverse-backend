@@ -5,6 +5,9 @@ import 'package:stayvers_agent/core/service/appSession/session.dart';
 import 'package:stayvers_agent/core/util/app/validator.dart';
 import 'package:stayvers_agent/core/util/style/app_style.dart';
 import 'package:stayvers_agent/core/util/textField/app_text_field.dart';
+import 'package:stayvers_agent/core/data/server_error_catch.dart';
+import 'package:stayvers_agent/core/service/toast_service.dart';
+import 'package:stayvers_agent/feature/profile/model/dataSource/network/profile_network_service.dart';
 import 'package:stayvers_agent/shared/buttons.dart';
 import 'package:stayvers_agent/shared/skeleton.dart';
 
@@ -17,10 +20,12 @@ class DeleteAccountPage extends ConsumerStatefulWidget {
   ConsumerState<DeleteAccountPage> createState() => _ProfileState();
 }
 
-class _ProfileState extends ConsumerState<DeleteAccountPage> {
+class _ProfileState extends ConsumerState<DeleteAccountPage>
+    with CheckForServerError {
   final _formKey = GlobalKey<FormState>();
 
   final _passwordController = TextEditingController();
+  bool _isDeleting = false;
 
   @override
   void initState() {
@@ -37,6 +42,7 @@ class _ProfileState extends ConsumerState<DeleteAccountPage> {
   @override
   Widget build(BuildContext context) {
     return BrimSkeleton(
+      isBusy: _isDeleting,
       backgroundColor: AppColors.white,
       bodyPadding: const EdgeInsets.symmetric(horizontal: 16),
       appBar: AppBar(
@@ -97,8 +103,18 @@ class _ProfileState extends ConsumerState<DeleteAccountPage> {
   _submit() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-
-      _logOut();
+      setState(() => _isDeleting = true);
+      try {
+        final response = await locator<ProfileNetworkService>()
+            .deleteAccount(_passwordController.text.trim());
+        if (errorOccured(response)) return;
+        BrimToast.showSuccess('Account deleted successfully');
+        await _logOut();
+      } catch (error) {
+        BrimToast.showError(error.toString());
+      } finally {
+        if (mounted) setState(() => _isDeleting = false);
+      }
     }
   }
 

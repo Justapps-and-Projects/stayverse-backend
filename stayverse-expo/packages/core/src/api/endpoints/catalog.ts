@@ -621,6 +621,9 @@ export type CreateChefProfileInput = {
   pricingPerHour: number;
   address?: string;
   placeId?: string | null;
+  state?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   coverPhoto?: { uri: string; mimeType?: string | null; fileName?: string | null } | null;
   profilePicture?: { uri: string; mimeType?: string | null; fileName?: string | null } | null;
 };
@@ -636,6 +639,9 @@ export async function createChefProfile(
   form.append("pricingPerHour", String(input.pricingPerHour));
   if (input.address) form.append("address", input.address);
   if (input.placeId) form.append("placeId", input.placeId);
+  if (input.state) form.append("state", input.state);
+  if (input.latitude != null) form.append("latitude", String(input.latitude));
+  if (input.longitude != null) form.append("longitude", String(input.longitude));
   input.culinarySpecialties.forEach((name, i) => {
     form.append(`culinarySpecialties[${i}]`, name);
   });
@@ -885,10 +891,14 @@ export async function submitRideBooking(
   }
 }
 export type CreateApartmentListingInput = {
+  video?: { uri: string; mimeType?: string | null; fileName?: string | null };
   apartmentName: string;
   details: string;
   address: string;
   placeId?: string | null;
+  state?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   apartmentType: string;
   numberOfBedrooms: number;
   amenities: string[];
@@ -906,6 +916,9 @@ export type CreateRideListingInput = {
   rideDescription: string;
   address: string;
   placeId?: string | null;
+  state?: string;
+  latitude?: number | null;
+  longitude?: number | null;
   rideType: string;
   features: string[];
   pricePerHour: number;
@@ -943,6 +956,9 @@ export async function createApartmentListing(
   form.append("details", input.details);
   form.append("address", input.address);
   if (input.placeId) form.append("placeId", input.placeId);
+  if (input.state) form.append("state", input.state);
+  if (input.latitude != null) form.append("latitude", String(input.latitude));
+  if (input.longitude != null) form.append("longitude", String(input.longitude));
   form.append("apartmentType", input.apartmentType.toLowerCase());
   form.append("numberOfBedrooms", String(input.numberOfBedrooms));
   form.append("pricePerDay", String(input.pricePerDay));
@@ -955,8 +971,11 @@ export async function createApartmentListing(
     form.append(`amenities[${i}]`, name);
   });
   appendListingImages(form, "apartmentImages", input.images);
+  if (input.video) {
+    form.append("apartmentVideo", { uri: input.video.uri, type: input.video.mimeType ?? "video/mp4", name: input.video.fileName ?? "apartment.mp4" } as unknown as Blob);
+  }
 
-  const res = await getApiClient().post("/apartment", form);
+  const res = await getApiClient().post("/apartment", form, { timeout: input.video ? 180_000 : 60_000 });
   const envelope = parseServerResponse(res.data);
   if (!envelope.isSuccess) {
     throw new ApiError({
@@ -976,6 +995,9 @@ export async function createRideListing(
   form.append("rideDescription", input.rideDescription);
   form.append("address", input.address);
   if (input.placeId) form.append("placeId", input.placeId);
+  if (input.state) form.append("state", input.state);
+  if (input.latitude != null) form.append("latitude", String(input.latitude));
+  if (input.longitude != null) form.append("longitude", String(input.longitude));
   form.append("rideType", input.rideType.toLowerCase());
   form.append("pricePerHour", String(input.pricePerHour));
   form.append("cautionFee", String(input.cautionFee));

@@ -14,12 +14,12 @@ class AmenitiesSelection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-      final apartmentAmenities = mode == ProviderMode.create
-            ? createApartmentAmenities
-            : editApartmentAmenities;
+    final apartmentAmenities = mode == ProviderMode.create
+        ? createApartmentAmenities
+        : editApartmentAmenities;
     final apartmentAdvert = mode == ProviderMode.create
-            ? createApartmentAdvert
-            : editApartmentAdvert;
+        ? createApartmentAdvert
+        : editApartmentAdvert;
     final amenities = ref.watch(apartmentAmenities);
     final selectedAmenities = amenities.where((a) => a.isSelected).toList();
     final apartmentState = ref.watch(apartmentAdvert);
@@ -80,7 +80,7 @@ class AmenitiesSelection extends ConsumerWidget {
                     return ActionChip(
                       label: amenity.name.txt12(
                         fontWeight: FontWeight.w500,
-                        color: AppColors.primaryyellow,
+                        color: AppColors.black,
                       ),
                       side: const BorderSide(
                         color: AppColors.yellowC9,

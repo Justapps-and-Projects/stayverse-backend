@@ -50,6 +50,36 @@ class BrimPlace {
     }
   }
 
+  static Future<Result?> geocodeAddress(String address) async {
+    if (isEmpty(address)) return null;
+
+    try {
+      Response response = await Dio().get(
+        _BrimPlaceApis.geocodeApi,
+        queryParameters: {
+          'address': address.trim(),
+          'key': Env.gooleApiKey,
+          'region': 'ng',
+        },
+        options: Options(headers: {
+          "Content-Type": "application/json",
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final geo = dataToModel<ReverseGeoResponse>(data: response.data);
+        if (geo.results != null && geo.results!.isNotEmpty) {
+          return geo.results!.first;
+        }
+      }
+
+      return null;
+    } catch (e) {
+      _log.i(e.toString());
+      return null;
+    }
+  }
+
   static Future<ReverseGeoResponse?> getAddress(
     LatLng? coordinates,
   ) async {

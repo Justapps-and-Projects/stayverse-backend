@@ -1,6 +1,6 @@
+import { LoadingSpinner as ActivityIndicator } from "@stayverse/ui";
 import { useMemo } from "react";
 import {
-  ActivityIndicator,
   ScrollView,
   StyleSheet,
   View,

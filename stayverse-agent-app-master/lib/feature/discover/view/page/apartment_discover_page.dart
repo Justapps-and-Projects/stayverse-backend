@@ -62,16 +62,16 @@ class _ApartmentDiscoverPageState extends ConsumerState<ApartmentDiscoverPage>
   }
 
   Future<void> _loadBookingsForTab(int index) async {
-    final bookingController = ref.read(bookingController.notifier);
+    final bookingsNotifier = ref.read(bookingController.notifier);
     switch (index) {
       case 0:
-        await bookingController.getBookings(BookingStatus.pending);
+        await bookingsNotifier.getBookings(BookingStatus.pending);
         break;
       case 1:
-        await bookingController.getBookings(BookingStatus.accepted);
+        await bookingsNotifier.getBookings(BookingStatus.accepted);
         break;
       case 2:
-        await bookingController.getBookings(BookingStatus.completed);
+        await bookingsNotifier.getBookings(BookingStatus.completed);
         break;
     }
   }

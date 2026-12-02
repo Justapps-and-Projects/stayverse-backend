@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:stayvers_agent/core/config/dependecies.dart';
 import 'package:stayvers_agent/core/data/server_respond.dart';
 import 'package:stayvers_agent/core/data/typedefs.dart';
 import 'package:stayvers_agent/core/util/app/logger.dart';
@@ -18,10 +19,11 @@ class RideNetworkRespository {
   final Dio dio;
 
   Future<ServerResponse?> createRide(CreateRideRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = buildRideFormData(request);
 
     final result = await dio.post<DynamicMap>(
-        "${dio.options.baseUrl}${_RidePath.createride}",
+        _RidePath.createride,
         data: formData,
         options: Options(contentType: "multipart/form-data"),
         );
@@ -30,10 +32,11 @@ class RideNetworkRespository {
   }
 
   Future<ServerResponse?> editRide(String rideId, CreateRideRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = buildRideFormData(request);
 
     final result = await dio.put<DynamicMap>(
-        "${dio.options.baseUrl}${_RidePath.updateRide(rideId)}",
+        _RidePath.updateRide(rideId),
         data: formData,
         options: Options(contentType: "multipart/form-data"),
         );

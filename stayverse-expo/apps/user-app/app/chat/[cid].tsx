@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  ActivityIndicator,
   Pressable,
   StyleSheet,
   View,
@@ -21,7 +20,7 @@ import {
   ProposalMessageCard,
   useStreamUiStore,
 } from "@stayverse/core";
-import { Text, spacing, useTheme } from "@stayverse/ui";
+import { LoadingSpinner, Text, spacing, useTheme } from "@stayverse/ui";
 
 function CustomMessageContent(props: MessageContentProps) {
   const { message } = useMessageContext();
@@ -115,7 +114,7 @@ export default function ChatChannelScreen() {
 
       {!ready || (!channel && !error) ? (
         <View style={styles.center}>
-          <ActivityIndicator color="#FBC036" />
+          <LoadingSpinner />
         </View>
       ) : error ? (
         <View style={styles.center}>

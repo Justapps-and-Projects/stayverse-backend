@@ -10,8 +10,7 @@ class ContentTypeInterceptor extends InterceptorsWrapper {
   final log = BrimLogger.load(ContentTypeInterceptor);
 
   @override
-  void onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     options.headers[Headers.contentTypeHeader] = Headers.jsonContentType;
 
     if (options.data is FormData) {
@@ -19,9 +18,6 @@ class ContentTypeInterceptor extends InterceptorsWrapper {
           Headers.multipartFormDataContentType;
     }
 
-    return super.onRequest(
-      options,
-      handler,
-    );
+    handler.next(options);
   }
 }

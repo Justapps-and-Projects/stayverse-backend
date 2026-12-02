@@ -16,25 +16,24 @@ class CustomTextField extends ConsumerWidget {
   final ValueChanged<String>? onChanged;
   final EdgeInsetsGeometry? contentPadding;
 
-  const CustomTextField({
-    super.key,
-    required this.semanticLabel,
-    this.title,
-    this.hintTxt,
-    this.initialValue = '',
-    this.keyboardType,
-    this.inputFormatters,
-    this.onChanged,
-    this.contentPadding,
-    this.titleColor, 
-    this.controller
-  });
+  const CustomTextField(
+      {super.key,
+      required this.semanticLabel,
+      this.title,
+      this.hintTxt,
+      this.initialValue = '',
+      this.keyboardType,
+      this.inputFormatters,
+      this.onChanged,
+      this.contentPadding,
+      this.titleColor,
+      this.controller});
 
- @override
+  @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textValue = ref.watch(textFieldProvider(semanticLabel));
     final notifier = ref.read(textFieldProvider(semanticLabel).notifier);
-    
+
     final OutlineInputBorder borders = OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
       borderSide: BorderSide(
@@ -62,7 +61,7 @@ class CustomTextField extends ConsumerWidget {
         TextFormField(
           controller: controller,
           style: $styles.text.title1.copyWith(
-              color: AppColors.primaryyellow,
+              color: AppColors.black,
               fontSize: 14.sp,
               fontWeight: FontWeight.w600),
           keyboardType: keyboardType,
@@ -70,7 +69,8 @@ class CustomTextField extends ConsumerWidget {
           decoration: InputDecoration(
             hintText: hintTxt ?? '',
             filled: true,
-            fillColor: textValue.isEmpty ? AppColors.greyF7 : AppColors.yellowD7,
+            fillColor:
+                textValue.isEmpty ? AppColors.greyF7 : AppColors.yellowD7,
             border: borders,
             enabledBorder: borders,
             focusedBorder: borders,

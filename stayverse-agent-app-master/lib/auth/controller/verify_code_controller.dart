@@ -29,7 +29,7 @@ class VerifyCodeController extends StateNotifier<VerifyUiState>
         return false;
       }
 
-      BrimToast.showSuccess('Email sent successfully');
+      BrimToast.showSuccess('Verification code sent to your email.');
       return true;
     } on BrimAppException catch (error) {
       BrimToast.showError(error.toString());

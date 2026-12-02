@@ -10,6 +10,7 @@ class _ProfilePath {
   static const String getListedRides = "/ride/owner";
   static const String verifyKyc = "/agents/kyc";
   static const String uploadProfile = "/agents/profile-picture";
+  static const String deleteAccount = "/agents/me";
 }
 
 class ProfileNetworkRepository {
@@ -70,6 +71,14 @@ class ProfileNetworkRepository {
       data: formData,
     );
 
+    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+  }
+
+  Future<ServerResponse?> deleteAccount(String password) async {
+    final result = await dio.delete<DynamicMap>(
+      "${dio.options.baseUrl}${_ProfilePath.deleteAccount}",
+      data: {"password": password},
+    );
     return result.data == null ? null : ServerResponse.fromJson(result.data!);
   }
 }

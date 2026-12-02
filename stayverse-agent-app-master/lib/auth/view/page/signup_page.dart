@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/auth/controller/create_account_controller.dart';
+import 'package:stayvers_agent/auth/controller/verify_code_controller.dart';
+import 'package:stayvers_agent/auth/model/data/login_request.dart';
 import 'package:stayvers_agent/auth/model/data/register_request.dart';
 import 'package:stayvers_agent/auth/model/data/verify_code_data.dart';
 import 'package:stayvers_agent/auth/view/page/login_page.dart';
@@ -10,8 +12,10 @@ import 'package:stayvers_agent/core/data/enum/enums.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
 import 'package:stayvers_agent/core/util/app/helper.dart';
 import 'package:stayvers_agent/core/util/app/validator.dart';
+import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/style/app_colors.dart';
 import 'package:stayvers_agent/core/util/textField/app_text_field.dart';
+import 'package:stayvers_agent/feature/dashBoard/view/page/dashboard_page.dart';
 import 'package:stayvers_agent/feature/splashScreen/view/component/privacy_and_policy_sheet.dart';
 import 'package:stayvers_agent/feature/splashScreen/view/component/terms_and_conditions_sheet.dart';
 import 'package:stayvers_agent/shared/app_back_button.dart';
@@ -245,27 +249,46 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
   }
 
   void _submit() async {
-    if (_formKey.currentState!.validate()) {
-      final registerUserRequest = RegisterUserRequest(
-          email: _emailController.text.trim(),
-          password: _passwordController.text.trim(),
-          lastname: _lastNameController.text.trim(),
-          firstname: _firstNameController.text.trim(),
-          phoneNumber: _phoneNumberController.text.trim(),
-          serviceType: widget.accountType?.id);
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      BrimToast.showError('Please complete all required fields correctly.');
+      return;
+    }
+    final registerUserRequest = RegisterUserRequest(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+        lastname: _lastNameController.text.trim(),
+        firstname: _firstNameController.text.trim(),
+        phoneNumber: Validator.normalizeNigerianPhone(
+            _phoneNumberController.text.trim()),
+        serviceType: widget.accountType?.id);
 
-      closKeyPad(context);
-      final proceed = await ref
-          .read(signUpController.notifier)
-          .createAccount(registerUserRequest);
+    closKeyPad(context);
+    final result = await ref
+        .read(signUpController.notifier)
+        .createAccount(registerUserRequest);
 
-      if (proceed) {
-        $navigate.toWithParameters(VerifyCodePage.route,
-            args: VerificationCodeData(
-              email: _emailController.text.trim(),
-              password: _passwordController.text.trim(),
-            ));
+    if (result.success) {
+      final email = _emailController.text.trim();
+      final password = _passwordController.text.trim();
+      final loginRequest = LoginRequest(email: email, password: password);
+
+      if (result.otp != null && result.otp!.length == 6) {
+        final verified = await ref
+            .read(verifyCodeController.notifier)
+            .verifyToken(loginRequest: loginRequest, otp: result.otp!);
+        if (verified && mounted) {
+          $navigate.clearAllTo(DashBoardPage.route);
+          return;
+        }
       }
+
+      if (!mounted) return;
+      $navigate.toWithParameters(VerifyCodePage.route,
+          args: VerificationCodeData(
+            email: email,
+            password: password,
+            initialOtp: result.otp,
+          ));
     }
   }
 }

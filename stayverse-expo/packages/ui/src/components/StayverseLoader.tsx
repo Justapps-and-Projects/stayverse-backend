@@ -1,53 +1,22 @@
-import React, { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
-import { palette } from "../theme/tokens";
-import { StayverseMark } from "./StayverseMark";
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Image } from "expo-image";
+import { brandLoaderLargeGif, brandLoaderSmallGif, brandLoaderPoster } from "@stayverse/assets";
+import { useReducedBrandMotion } from "./useReducedBrandMotion";
 
 export type StayverseLoaderProps = {
-  /** Gold for user app, black for agent app */
+  /** Retained for existing callers; the supplied gold artwork keeps its original colors. */
   color?: string;
   size?: number;
   style?: StyleProp<ViewStyle>;
 };
-
-/** Rotating Stayverse "S" loading indicator (Flutter splash/overlay parity). */
-export function StayverseLoader({
-  color = palette.primary,
-  size = 56,
-  style,
-}: StayverseLoaderProps) {
-  const spin = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.timing(spin, {
-        toValue: 1,
-        duration: 1400,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      }),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [spin]);
-
-  const rotate = spin.interpolate({
-    inputRange: [0, 1],
-    outputRange: ["0deg", "360deg"],
-  });
-
+export function StayverseLoader({ size = 64, style }: StayverseLoaderProps) {
+  const reducedMotion = useReducedBrandMotion();
   return (
-    <View style={[styles.wrap, style]}>
-      <Animated.View style={{ transform: [{ rotate }] }}>
-        <StayverseMark size={size} color={color} />
-      </Animated.View>
+    <View accessibilityRole="progressbar" accessibilityLabel="Loading" style={[styles.wrap, style]}>
+      <Image source={reducedMotion ? brandLoaderPoster : size > 64 ? brandLoaderLargeGif : brandLoaderSmallGif}
+        contentFit="contain" autoplay={!reducedMotion}
+        style={{ width: size, height: size, borderRadius: Math.min(16, size / 4), backgroundColor: "#000000" }} />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
+const styles = StyleSheet.create({ wrap: { alignItems: "center", justifyContent: "center" } });

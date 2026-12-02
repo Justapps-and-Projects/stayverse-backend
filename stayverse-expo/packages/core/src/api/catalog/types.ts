@@ -28,6 +28,8 @@ export type ListingDetails = ListingSummary & {
   address: string | null;
   images: string[];
   amenities: string[];
+  videoUrl?: string;
+  videoDurationSeconds?: number;
   rules: string | null;
   averageRating: number | null;
   isFavourite: boolean;

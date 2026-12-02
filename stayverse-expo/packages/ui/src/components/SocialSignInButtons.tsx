@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { fontFamily, palette } from "../theme/tokens";
 import { Text } from "../theme/Text";
@@ -22,21 +22,23 @@ export function SocialSignInButtons({
         accessibilityLabel="Sign in with Google"
         disabled={disabled}
         onPress={onGooglePress}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+        accessibilityState={{ disabled: !!disabled }}
+        style={({ pressed }) => [styles.button, (pressed || disabled) && styles.pressed]}
       >
         <GoogleMark />
         <Text style={styles.label}>Sign in with Google</Text>
       </Pressable>
-      <Pressable
+      {Platform.OS === "ios" && <Pressable
         accessibilityRole="button"
         accessibilityLabel="Sign in with Apple"
         disabled={disabled}
         onPress={onApplePress}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+        accessibilityState={{ disabled: !!disabled }}
+        style={({ pressed }) => [styles.button, (pressed || disabled) && styles.pressed]}
       >
         <AppleMark />
         <Text style={styles.label}>Sign in with Apple</Text>
-      </Pressable>
+      </Pressable>}
     </View>
   );
 }
@@ -78,6 +80,8 @@ function AppleMark() {
 const styles = StyleSheet.create({
   stack: {
     gap: 14,
+    maxWidth: 400,
+    alignSelf: "center",
     width: "100%",
   },
   button: {
@@ -96,7 +100,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: fontFamily.medium,
-    fontSize: 13,
+    fontSize: 15,
     color: "#1E1E1E",
   },
 });

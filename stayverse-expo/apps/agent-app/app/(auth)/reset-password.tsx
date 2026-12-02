@@ -14,14 +14,11 @@ import {
   isApiError,
   useForgotPasswordMutation,
   validatePassword,
+  validateConfirmPassword,
   validatePin,
 } from "@stayverse/core";
 import { Button, Text, TextField, showToast, spacing, useTheme } from "@stayverse/ui";
 
-/**
- * Flutter agent `ResetPasswordPage` — confirm field validates as password only
- * (no match check; Flutter parity).
- */
 export default function ResetPasswordScreen() {
   const { colors } = useTheme();
   const { height } = useWindowDimensions();
@@ -44,7 +41,7 @@ export default function ResetPasswordScreen() {
     () => ({
       otp: touched.otp ? validatePin(otp) : null,
       password: touched.password ? validatePassword(password) : null,
-      confirm: touched.confirm ? validatePassword(confirm) : null,
+      confirm: touched.confirm ? validateConfirmPassword(confirm, password) : null,
     }),
     [touched, otp, password, confirm],
   );
@@ -52,7 +49,7 @@ export default function ResetPasswordScreen() {
   const submit = useCallback(() => {
     Keyboard.dismiss();
     setTouched({ otp: true, password: true, confirm: true });
-    if (validatePin(otp) || validatePassword(password) || validatePassword(confirm)) {
+    if (validatePin(otp) || validatePassword(password) || validateConfirmPassword(confirm, password)) {
       return;
     }
     if (!email) {
@@ -64,7 +61,7 @@ export default function ResetPasswordScreen() {
       {
         email,
         otp: otp.trim(),
-        password: password.trim(),
+        password,
       },
       {
         onSuccess: () => {

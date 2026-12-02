@@ -70,7 +70,10 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="inbox"
         options={{
-          title: "Inbox",
+          title: "Message",
+          tabBarLabel: "Inbox",
+          headerTitleAlign: "center",
+          headerTitleStyle: { fontFamily: "NeueMontreal-Medium", fontSize: 22 },
           tabBarIcon: ({ color, size }) => (
             <AppIcon name="inbox" size={size} color={String(color)} />
           ),

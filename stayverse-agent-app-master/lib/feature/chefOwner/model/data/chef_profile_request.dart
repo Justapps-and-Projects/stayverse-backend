@@ -44,17 +44,32 @@ class ChefProfileRequest {
 
 }
 Future<FormData> buildChefProfileFormData(ChefProfileRequest request) async {
-  return FormData.fromMap({
-    if (request.fullName != null) 'fullName': request.fullName,
-    if (request.placeId != null) 'placeId': request.placeId,
-    if (request.bio != null) 'bio': request.bio,
-    if (request.about != null) 'about': request.about,
-    if (request.culinarySpecialties != null)
-      'culinarySpecialties': request.culinarySpecialties,
-    if (request.pricingPerHour != null) 'pricingPerHour': request.pricingPerHour,
-    if (request.profilePicture != null && request.profilePicture!.isNotEmpty)
-      'profilePicture': request.profilePicture,
-    if (request.coverPhoto != null && request.coverPhoto!.isNotEmpty)
-      'coverPhoto': request.coverPhoto,
-  });
+  final formData = FormData();
+
+  void addField(String key, dynamic value) {
+    if (value == null) return;
+    final text = value.toString().trim();
+    if (text.isEmpty) return;
+    formData.fields.add(MapEntry(key, text));
+  }
+
+  addField('fullName', request.fullName);
+  addField('placeId', request.placeId);
+  addField('bio', request.bio);
+  addField('about', request.about);
+  addField('pricingPerHour', request.pricingPerHour);
+
+  for (final specialty in request.culinarySpecialties ?? const <String>[]) {
+    formData.fields.add(MapEntry('culinarySpecialties', specialty));
+  }
+
+  for (final file in request.profilePicture ?? const <MultipartFile>[]) {
+    formData.files.add(MapEntry('profilePicture', file));
+  }
+
+  for (final file in request.coverPhoto ?? const <MultipartFile>[]) {
+    formData.files.add(MapEntry('coverPhoto', file));
+  }
+
+  return formData;
 }

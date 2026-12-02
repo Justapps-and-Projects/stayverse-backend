@@ -1,6 +1,6 @@
+import { LoadingSpinner as ActivityIndicator } from "@stayverse/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
   Modal,

@@ -3,25 +3,19 @@
 import 'package:dio/dio.dart';
 import 'package:stayvers_agent/core/util/app/logger.dart';
 
-///[ContentTypeInterceptor] intercept call you can add user key here
-
 class ContentTypeInterceptor extends InterceptorsWrapper {
   ContentTypeInterceptor();
   final log = BrimLogger.load(ContentTypeInterceptor);
 
   @override
-  void onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
-    options.headers[Headers.contentTypeHeader] = Headers.jsonContentType;
-
-    if (options.data is FormData) {
-      options.headers[Headers.contentTypeHeader] =
-          Headers.multipartFormDataContentType;
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    // Dio must generate the multipart header (including its boundary) for
+    // FormData. Supplying a bare "multipart/form-data" header makes multer
+    // reject the upload before the apartment can be persisted.
+    if (options.data is! FormData) {
+      options.headers[Headers.contentTypeHeader] = Headers.jsonContentType;
     }
 
-    return super.onRequest(
-      options,
-      handler,
-    );
+    handler.next(options);
   }
 }

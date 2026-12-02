@@ -8,6 +8,7 @@ import {
   validateName,
   validateNin,
   validatePassword,
+  validateLoginPassword,
   validatePhoneNumber,
   validatePin,
 } from "./validators";
@@ -144,4 +145,17 @@ describe("validateAccountNumber (Flutter parity)", () => {
     expect(validateAccountNumber("123")).toBe("Enter a valid account number");
     expect(validateAccountNumber("0123456789")).toBeNull();
   });
+});
+
+describe("authentication regressions", () => {
+  it("accepts autofill whitespace and modern email domains", () => {
+    expect(validateEmail(" BruceWhitehead17@gmail.com ")).toBeNull();
+    expect(validateEmail("host@example-homes.co.uk")).toBeNull();
+  });
+  it("allows legacy passwords at login and preserves exact confirmation", () => {
+    expect(validateLoginPassword("legacy-password")).toBeNull();
+    expect(validateLoginPassword("")).toBeTruthy();
+    expect(validateConfirmPassword("Pass1234! ", "Pass1234!")).toBe("Password does not match");
+  });
+  it("rejects non-digit OTPs", () => { expect(validatePin("abcdef")).toBeTruthy(); });
 });

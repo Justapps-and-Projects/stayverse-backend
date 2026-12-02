@@ -162,6 +162,8 @@ class PickImageNotifier extends StateNotifier<Map<String, ImageFile?>> {
               name: image.name,
             ),
           };
+        } else {
+          BrimToast.showHint('Image must be 5MB or smaller.');
         }
       }
     } catch (e) {

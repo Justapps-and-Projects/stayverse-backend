@@ -1,5 +1,6 @@
+import { LoadingSpinner as ActivityIndicator } from "@stayverse/ui";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Modal, StyleSheet, View } from "react-native";
+import { Modal, StyleSheet, View } from "react-native";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import {
   StayverseWebView,

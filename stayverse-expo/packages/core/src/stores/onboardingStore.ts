@@ -1,6 +1,7 @@
+import { secureStorage } from "../storage/secureStorage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
-import { mmkvStorage, StorageKeys } from "../storage/mmkv";
+import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { isMmkvNative, mmkvStorage, StorageKeys } from "../storage/mmkv";
 
 type OnboardingState = {
   /** False until persist rehydration finishes */
@@ -32,17 +33,14 @@ export const useOnboardingStore = create<OnboardingState>()(
     }),
     {
       name: StorageKeys.onboarding,
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage((): StateStorage => isMmkvNative() ? mmkvStorage : secureStorage),
       partialize: (s) => ({
         hasSeenOnboarding: s.hasSeenOnboarding,
         hasPickedExperience: s.hasPickedExperience,
       }),
-      onRehydrateStorage: () => (state, error) => {
-        if (error) {
-          useOnboardingStore.setState({ isHydrated: true });
-          return;
-        }
-        useOnboardingStore.setState({ isHydrated: true });
+      onRehydrateStorage: () => (state) => {
+        // MMKV can hydrate synchronously, before the store binding exists.
+        state?.setHydrated(true);
       },
     },
   ),

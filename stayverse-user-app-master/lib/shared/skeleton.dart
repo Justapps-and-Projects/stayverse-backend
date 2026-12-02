@@ -73,13 +73,9 @@ class BrimSkeleton extends StatelessWidget {
         ),
       ),
       isLoading: isBusy ?? false,
-      child: IgnorePointer(
-        ignoring: isBusy ?? false,
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-          child: Scaffold(
-            resizeToAvoidBottomInset: isAuthSkeleton,
-            backgroundColor: backgroundColor,
+      child: Scaffold(
+        resizeToAvoidBottomInset: isAuthSkeleton,
+        backgroundColor: backgroundColor,
             appBar: appBar,
             body: Container(
               height: ScreenUtil().screenHeight,
@@ -96,8 +92,6 @@ class BrimSkeleton extends StatelessWidget {
             bottomNavigationBar: bottomNavigationBar,
             bottomSheet: bottomSheet,
           ),
-        ),
-      ),
     );
   }
 }

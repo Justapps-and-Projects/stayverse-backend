@@ -31,3 +31,10 @@ export const lottieEmpty = require("../lottie/empty.json");
 export const lottieApartmentEmpty = require("../lottie/apartment-empty.json");
 export const lottieChefsEmpty = require("../lottie/chefs-empty.json");
 export const lottieRidesEmpty = require("../lottie/rides-empty.json");
+
+/** Supplied StayVerse launch and loading animations. */
+export const brandSplashGif = require("../animations/splash.gif");
+export const brandSplashPoster = require("../animations/splash-poster.png");
+export const brandLoaderLargeGif = require("../animations/loader-large.gif");
+export const brandLoaderSmallGif = require("../animations/loader-small.gif");
+export const brandLoaderPoster = require("../animations/loader-poster.png");

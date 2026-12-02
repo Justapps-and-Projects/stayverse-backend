@@ -22,6 +22,7 @@ vi.mock("../../stores/authStore", () => ({
 }));
 
 import {
+  createApartmentListing,
   cancelBooking,
   fetchBookings,
   fetchNearbyListings,
@@ -176,4 +177,22 @@ describe("catalog endpoints", () => {
       true,
     );
   });
+});
+
+it("sends one optional apartment video with a manual address", async () => {
+  post.mockResolvedValue({ data: { statusCode: 201, message: "created", data: {} } });
+  await createApartmentListing({
+    apartmentName: "Test apartment", details: "Details", address: "12 Example Road, Lagos",
+    apartmentType: "Apartment", numberOfBedrooms: 1, amenities: ["Indoor Chef", "Elevator", "Swimming Pool"],
+    pricePerDay: 100, cautionFee: 0, maxGuests: 2,
+    images: [{ uri: "file:///one.jpg" }, { uri: "file:///two.jpg" }],
+    video: { uri: "file:///tour.mp4", mimeType: "video/mp4", fileName: "tour.mp4" },
+  });
+  const [url, form, options] = post.mock.calls.at(-1)!;
+  expect(url).toBe("/apartment");
+  expect(form.get("address")).toBe("12 Example Road, Lagos");
+  expect(form.has("placeId")).toBe(false);
+  expect(form.getAll("apartmentVideo")).toHaveLength(1);
+  expect(form.getAll("apartmentImages")).toHaveLength(2);
+  expect(options.timeout).toBe(180000);
 });

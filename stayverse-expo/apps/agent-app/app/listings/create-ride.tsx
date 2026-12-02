@@ -42,6 +42,8 @@ export default function CreateRideScreen() {
   const [description, setDescription] = useState("");
   const [address, setAddress] = useState("");
   const [placeId, setPlaceId] = useState<string | null>(null);
+  const [state, setState] = useState("");
+  const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const [rideType, setRideType] = useState("Sedan");
   const [passengers, setPassengers] = useState("4");
   const [price, setPrice] = useState("");
@@ -57,10 +59,11 @@ export default function CreateRideScreen() {
       name.trim().length > 0 &&
       description.trim().length > 0 &&
       address.trim().length > 0 &&
+      state.trim().length > 0 &&
       Number(price) > 0 &&
       images.length >= 2
     );
-  }, [address, description, images.length, name, price]);
+  }, [address, description, images.length, name, price, state]);
 
   const toggleFeature = (item: string) => {
     setFeatures((prev) =>
@@ -87,6 +90,9 @@ export default function CreateRideScreen() {
         rideDescription: description.trim(),
         address: address.trim(),
         placeId,
+        state: state.trim(),
+        latitude: location?.latitude,
+        longitude: location?.longitude,
         rideType,
         features,
         pricePerHour: Number(price) || 0,
@@ -133,9 +139,12 @@ export default function CreateRideScreen() {
 
         <ListingAddressField
           address={address}
-          onChange={(text, selectedPlaceId) => {
+          state={state}
+          onStateChange={setState}
+          onChange={(text, selectedPlaceId, coords) => {
             setAddress(text);
             setPlaceId(selectedPlaceId);
+            setLocation(coords ?? null);
           }}
         />
 

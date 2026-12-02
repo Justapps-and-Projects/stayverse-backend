@@ -55,31 +55,48 @@ function assertSuccess<T>(envelope: ServerResponse<T>): ServerResponse<T> {
 
 export function mapCurrentUser(raw: unknown): CurrentUser {
   const u = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const id = String(u._id ?? u.id ?? "");
-  const firstname = u.firstname != null ? String(u.firstname) : null;
-  const lastname = u.lastname != null ? String(u.lastname) : null;
+  // `/agents/me` returns the agent document with the account populated under
+  // `user`, whereas login returns the account itself. Normalize both shapes so
+  // the dashboard always has the authenticated person's name and email.
+  const account =
+    u.user && typeof u.user === "object"
+      ? (u.user as Record<string, unknown>)
+      : u;
+  const id = String(account._id ?? account.id ?? u._id ?? u.id ?? "");
+  const firstname = account.firstname != null ? String(account.firstname) : null;
+  const lastname = account.lastname != null ? String(account.lastname) : null;
   const name = [firstname, lastname].filter(Boolean).join(" ") || null;
-  const agent = u.agent && typeof u.agent === "object" ? (u.agent as Record<string, unknown>) : null;
+  const agent =
+    u.user && typeof u.user === "object"
+      ? u
+      : u.agent && typeof u.agent === "object"
+        ? (u.agent as Record<string, unknown>)
+        : null;
   const serviceType = (u.serviceType ?? agent?.serviceType) as ServiceType | undefined;
 
   return {
     id,
-    email: String(u.email ?? ""),
+    email: String(account.email ?? ""),
     name,
-    phone: u.phoneNumber != null ? String(u.phoneNumber) : null,
-    isEmailVerified: Boolean(u.isEmailVerified),
-    role: u.role != null ? String(u.role) : u.roles != null ? String(u.roles) : null,
+    phone: account.phoneNumber != null ? String(account.phoneNumber) : null,
+    isEmailVerified: Boolean(account.isEmailVerified),
+    role:
+      account.role != null
+        ? String(account.role)
+        : account.roles != null
+          ? String(account.roles)
+          : null,
     serviceType: serviceType ?? null,
     agentId: agent?._id != null || agent?.id != null ? String(agent._id ?? agent.id) : null,
-    avatarUrl: u.profilePicture != null ? String(u.profilePicture) : null,
+    avatarUrl: account.profilePicture != null ? String(account.profilePicture) : null,
     notificationsEnabled:
-      u.notificationsEnabled != null ? Boolean(u.notificationsEnabled) : null,
+      account.notificationsEnabled != null ? Boolean(account.notificationsEnabled) : null,
     balance:
-      u.balance == null
+      account.balance == null
         ? null
-        : typeof u.balance === "number"
-          ? u.balance
-          : Number(u.balance) || 0,
+        : typeof account.balance === "number"
+          ? account.balance
+          : Number(account.balance) || 0,
     kycStatus: parseKycStatus(u.kycStatus ?? agent?.kycStatus),
   };
 }
@@ -130,7 +147,7 @@ function parseLoginData(data: unknown): LoginResult {
 
 export async function login(body: LoginRequest): Promise<LoginResult> {
   const prefix = authPrefix();
-  const res = await getApiClient().post(`/${prefix}/login`, body);
+  const res = await getApiClient().post(`/${prefix}/login`, { ...body, email: body.email.trim().toLowerCase() });
   const envelope = assertSuccess(parseServerResponse(res.data));
   return parseLoginData(envelope.data);
 }
@@ -160,7 +177,7 @@ export type RegisterResult = {
 /** Flutter `CreateAccountController.createAccount` — parses otp / emailDelivered. */
 export async function register(body: RegisterRequest): Promise<RegisterResult> {
   const prefix = authPrefix();
-  const res = await getApiClient().post(`/${prefix}/register`, body);
+  const res = await getApiClient().post(`/${prefix}/register`, { ...body, email: body.email.trim().toLowerCase() });
   const envelope = assertSuccess(parseServerResponse(res.data));
   const data =
     envelope.data && typeof envelope.data === "object"
@@ -174,7 +191,7 @@ export async function register(body: RegisterRequest): Promise<RegisterResult> {
 
 export async function verifyToken(body: VerifyTokenRequest): Promise<ServerResponse> {
   const prefix = authPrefix();
-  const res = await getApiClient().post(`/${prefix}/verify-token`, body);
+  const res = await getApiClient().post(`/${prefix}/verify-token`, { ...body, email: body.email.trim().toLowerCase() });
   return assertSuccess(parseServerResponse(res.data));
 }
 
@@ -185,7 +202,7 @@ export type SendTokenResult = {
 /** Flutter `VerifyCodeController.resendToken` — may include otp in body (user). */
 export async function sendToken(email: string): Promise<SendTokenResult> {
   const prefix = authPrefix();
-  const res = await getApiClient().post(`/${prefix}/send-token`, { email });
+  const res = await getApiClient().post(`/${prefix}/send-token`, { email: email.trim().toLowerCase() });
   const envelope = assertSuccess(parseServerResponse(res.data));
   const data =
     envelope.data && typeof envelope.data === "object"
@@ -198,13 +215,13 @@ export async function sendToken(email: string): Promise<SendTokenResult> {
 
 export async function requestForgotPassword(email: string): Promise<ServerResponse> {
   const prefix = authPrefix();
-  const encoded = encodeURIComponent(email);
+  const encoded = encodeURIComponent(email.trim().toLowerCase());
   const res = await getApiClient().get(`/${prefix}/request-forgot-password/${encoded}`);
   return assertSuccess(parseServerResponse(res.data));
 }
 
 export async function forgotPassword(body: ResetPasswordRequest): Promise<ServerResponse> {
   const prefix = authPrefix();
-  const res = await getApiClient().post(`/${prefix}/forgot-password`, body);
+  const res = await getApiClient().post(`/${prefix}/forgot-password`, { ...body, email: body.email.trim().toLowerCase() });
   return assertSuccess(parseServerResponse(res.data));
 }

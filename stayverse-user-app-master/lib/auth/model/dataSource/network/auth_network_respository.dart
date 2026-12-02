@@ -3,8 +3,9 @@ import 'package:stayverse/auth/model/data/login_request.dart';
 import 'package:stayverse/auth/model/data/register_request.dart';
 import 'package:stayverse/auth/model/data/reset_password.dart';
 import 'package:stayverse/auth/model/data/verify_request.dart';
+import 'package:stayverse/core/config/dependecies.dart';
 import 'package:stayverse/core/data/server_respond.dart';
-import 'package:stayverse/core/data/typedefs.dart';
+import 'package:stayverse/core/exception/app_exceptions.dart';
 import 'package:stayverse/core/util/app/logger.dart';
 
 class _AuthPath {
@@ -23,54 +24,87 @@ class AuthNetworkRepository {
 
   final Dio dio;
 
-  Future<ServerResponse?> login(LoginRequest loginRequest) async {
-    final result = await dio.post<DynamicMap>(
-        "${dio.options.baseUrl}${_AuthPath.login}",
-        data: loginRequest.toJson());
+  ServerResponse? _parseResponse(dynamic data) {
+    if (data == null) return null;
+    if (data is Map<String, dynamic>) {
+      return ServerResponse.fromJson(data);
+    }
+    if (data is Map) {
+      return ServerResponse.fromJson(Map<String, dynamic>.from(data));
+    }
+    return null;
+  }
 
-    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+  Future<ServerResponse?> login(LoginRequest loginRequest) async {
+    syncDioBaseUrl(dio);
+    const maxAttempts = 3;
+
+    for (var attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        final result = await dio.post(
+          _AuthPath.login,
+          data: loginRequest.toJson(),
+        );
+
+        return _parseResponse(result.data);
+      } on DioException catch (e) {
+        final canRetry =
+            isRetryableNetworkError(e) && attempt < maxAttempts - 1;
+        if (!canRetry) rethrow;
+        await Future<void>.delayed(Duration(seconds: 2 * (attempt + 1)));
+      }
+    }
+
+    return null;
   }
 
   Future<ServerResponse?> createAccount(
       RegisterUserRequest signupRequest) async {
-    final result = await dio.post<DynamicMap>(
-        "${dio.options.baseUrl}${_AuthPath.register}",
-        data: signupRequest.toJson());
+    syncDioBaseUrl(dio);
+    final result = await dio.post(
+      _AuthPath.register,
+      data: signupRequest.toJson(),
+    );
 
-    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+    return _parseResponse(result.data);
   }
 
   Future<ServerResponse?> resetPassword(
       ResetPasswordRequest resetPasswordRequest) async {
-    final result = await dio.post<DynamicMap>(
-        "${dio.options.baseUrl}${_AuthPath.resetPassword}",
-        data: resetPasswordRequest.toJson());
+    syncDioBaseUrl(dio);
+    final result = await dio.post(
+      _AuthPath.resetPassword,
+      data: resetPasswordRequest.toJson(),
+    );
 
-    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+    return _parseResponse(result.data);
   }
 
   Future<ServerResponse?> sendResetToken(String email) async {
+    syncDioBaseUrl(dio);
     final encodedEmail = Uri.encodeComponent(email);
-    final result = await dio.get<DynamicMap>(
-        "${dio.options.baseUrl}${_AuthPath.sendResetToken}/$encodedEmail");
+    final result = await dio.get("${_AuthPath.sendResetToken}/$encodedEmail");
 
-    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+    return _parseResponse(result.data);
   }
 
   Future<ServerResponse?> verifyToken(VeirfyTokenRequest veirfyRequest) async {
-    final result = await dio.post<DynamicMap>(
-        "${dio.options.baseUrl}${_AuthPath.verifyToken}",
-        data: veirfyRequest.toJson());
+    syncDioBaseUrl(dio);
+    final result = await dio.post(
+      _AuthPath.verifyToken,
+      data: veirfyRequest.toJson(),
+    );
 
-    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+    return _parseResponse(result.data);
   }
 
   Future<ServerResponse?> sendToken(String email) async {
-    final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_AuthPath.sendToken}",
+    syncDioBaseUrl(dio);
+    final result = await dio.post(
+      _AuthPath.sendToken,
       data: {'email': email},
     );
 
-    return result.data == null ? null : ServerResponse.fromJson(result.data!);
+    return _parseResponse(result.data);
   }
 }

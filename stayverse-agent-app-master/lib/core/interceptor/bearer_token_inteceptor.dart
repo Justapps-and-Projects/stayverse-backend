@@ -6,23 +6,18 @@ import 'package:dio/dio.dart';
 import 'package:stayvers_agent/core/service/brimAuth/brim_auth.dart';
 import 'package:stayvers_agent/core/util/app/logger.dart';
 
-///[BearerTokenInterceptor] intercept call you can add user key here
-
 class BearerTokenInterceptor extends InterceptorsWrapper {
   BearerTokenInterceptor();
   final log = BrimLogger.load(BearerTokenInterceptor);
 
   @override
-  void onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final token = BrimAuth.token();
 
-    if (token != null) {
+    if (token != null && token.trim().isNotEmpty) {
       options.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
     }
-    return super.onRequest(
-      options,
-      handler,
-    );
+
+    handler.next(options);
   }
 }

@@ -26,7 +26,8 @@ abstract class AmenitiesRepository {
 
 class AmenitiesRepositoryImpl implements AmenitiesRepository {
   List<Amenity> _amenities = [
-    const Amenity(name: 'Pool'),
+    const Amenity(name: 'Swimming Pool'),
+    const Amenity(name: 'Lift'),
     const Amenity(name: 'Balcony'),
     const Amenity(name: 'Snooker Board'),
     const Amenity(name: 'Garage'),
@@ -51,7 +52,7 @@ class AmenitiesRepositoryImpl implements AmenitiesRepository {
     }).toList();
   }
 
-   @override
+  @override
   void resetAmenities() {
     _amenities = _amenities
         .map((amenity) => amenity.copyWith(isSelected: false))

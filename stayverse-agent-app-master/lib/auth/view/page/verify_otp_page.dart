@@ -27,6 +27,19 @@ class _VerifyCodePageState extends ConsumerState<VerifyCodePage> {
   final _formKey = GlobalKey<FormState>();
 
   @override
+  void initState() {
+    super.initState();
+    final otp = widget.codeData?.initialOtp;
+    if (otp != null && otp.length == 6) {
+      _pinController.text = otp;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _submit();
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _pinController.dispose();
     super.dispose();

@@ -20,7 +20,7 @@ class CulinarySpecialtiesSelection extends ConsumerWidget {
     final specialties = ref.watch(culinarySpecialtiesProvider);
     final selectedSpecialties = specialties.where((s) => s.isSelected).toList();
     final selectedCount = selectedSpecialties.length;
-    final isValid = selectedCount >= 3 && selectedCount <= 7;
+    final isValid = selectedCount >= 3 && selectedCount <= 5;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,7 +40,7 @@ class CulinarySpecialtiesSelection extends ConsumerWidget {
           constraints: const BoxConstraints(minHeight: 100),
           child: selectedSpecialties.isEmpty
               ? const Text(
-                  'Select 3-7 culinary specialties',
+                  'Select 3-5 culinary specialties',
                   style: TextStyle(color: Colors.black38),
                 )
               : Wrap(
@@ -86,7 +86,7 @@ class CulinarySpecialtiesSelection extends ConsumerWidget {
           children: specialties
               .where((specialty) => !specialty.isSelected)
               .map((specialty) {
-            final atMaxSelection = selectedSpecialties.length >= 7;
+            final atMaxSelection = selectedSpecialties.length >= 5;
             return ActionChip(
               label: Text(
                 specialty.name,

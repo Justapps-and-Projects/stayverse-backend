@@ -7,6 +7,18 @@ import 'package:stayvers_agent/core/data/server_error_catch.dart';
 import 'package:stayvers_agent/core/exception/app_exceptions.dart';
 import 'package:stayvers_agent/core/service/toast_service.dart';
 
+class RegisterAccountResult {
+  final bool success;
+  final String? otp;
+  final bool emailDelivered;
+
+  const RegisterAccountResult({
+    required this.success,
+    this.otp,
+    this.emailDelivered = false,
+  });
+}
+
 class CreateAccountController extends StateNotifier<CreateAccountUiState>
     with CheckForServerError {
   CreateAccountController(this._authNetworkService)
@@ -14,21 +26,38 @@ class CreateAccountController extends StateNotifier<CreateAccountUiState>
 
   final AuthNetworkService _authNetworkService;
 
-  Future<bool> createAccount(RegisterUserRequest request) async {
+  Future<RegisterAccountResult> createAccount(
+      RegisterUserRequest request) async {
     _isBusy(true);
     try {
       final serverResposne = await _authNetworkService.register(request);
 
       if (errorOccured(serverResposne)) {
-        return false;
+        return const RegisterAccountResult(success: false);
       }
 
-      BrimToast.showSuccess('Account created successfully');
+      String? otp;
+      var emailDelivered = false;
+      final data = serverResposne?.data;
+      if (data is Map) {
+        otp = data['otp']?.toString();
+        emailDelivered = data['emailDelivered'] == true;
+      }
 
-      return true;
+      BrimToast.showSuccess(
+        emailDelivered
+            ? 'Account created. Check your email for the verification code.'
+            : 'Account created. Enter the verification code to continue.',
+      );
+
+      return RegisterAccountResult(
+        success: true,
+        otp: otp,
+        emailDelivered: emailDelivered,
+      );
     } on BrimAppException catch (e) {
       BrimToast.showError(e.toString());
-      return false;
+      return const RegisterAccountResult(success: false);
     } finally {
       reset();
     }

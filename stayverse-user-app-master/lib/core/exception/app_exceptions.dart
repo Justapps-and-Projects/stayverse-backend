@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:stayverse/core/data/server_respond.dart';
 import 'package:stayverse/core/util/app/logger.dart';
@@ -18,23 +20,25 @@ class BrimAppException implements Exception {
 
   /// Handle Dio error and throw App exception
   static Future<ServerResponse?> handleError(DioException e) async {
-    // Intercept server error
+    if (e.response?.data != null && e.response!.data is Map<String, dynamic>) {
+      try {
+        return ServerResponse.fromJson(e.response!.data);
+      } catch (_) {
+        throw BrimAppException('Error occured please try again');
+      }
+    }
+
     if (e.response?.statusCode == 500) {
       throw BrimAppException(
           handleExceptionError(DioExceptionType.badResponse));
     }
 
-    // Check if the response data is not empty and is a valid map
-    if (e.response?.data != null && e.response!.data is Map<String, dynamic>) {
-      try {
-        ServerResponse response = ServerResponse.fromJson(e.response!.data);
-        return response;
-      } catch (e) {
-        throw BrimAppException('Error occured please try again');
-      }
-    }
+    logger.e(
+      'Dio error type=${e.type} message=${e.message} error=${e.error} '
+      'status=${e.response?.statusCode}',
+    );
 
-    throw BrimAppException(handleExceptionError(e.type));
+    throw BrimAppException(handleExceptionError(e.type, error: e.error));
   }
 }
 
@@ -68,7 +72,36 @@ class InvalidInputException extends BrimAppException {
   InvalidInputException([super.message]);
 }
 
-String handleExceptionError(DioExceptionType errorType) {
+bool isRetryableNetworkError(DioException e) {
+  if (e.type == DioExceptionType.connectionTimeout ||
+      e.type == DioExceptionType.receiveTimeout ||
+      e.type == DioExceptionType.sendTimeout ||
+      e.type == DioExceptionType.connectionError) {
+    return true;
+  }
+
+  if (e.type != DioExceptionType.unknown) return false;
+
+  final underlying = e.error;
+  return underlying is SocketException ||
+      underlying is HandshakeException ||
+      underlying is TlsException ||
+      underlying is HttpException;
+}
+
+String handleExceptionError(DioExceptionType errorType, {Object? error}) {
+  if (error is ArgumentError) {
+    return 'Unable to reach the server. Please restart the app and try again.';
+  }
+
+  if (error is SocketException || error is HttpException) {
+    return 'Please check your internet connection.';
+  }
+
+  if (error is HandshakeException || error is TlsException) {
+    return 'Secure connection failed. Please check your network and try again.';
+  }
+
   switch (errorType) {
     case DioExceptionType.connectionTimeout:
       return "Please check your internet connection.";
@@ -92,6 +125,9 @@ String handleExceptionError(DioExceptionType errorType) {
       return "Please check your internet connection.";
 
     case DioExceptionType.unknown:
+      if (error != null) {
+        return 'Connection failed (${error.runtimeType}). Please try again.';
+      }
       return "Oops! Something went wrong, please try again later.";
 
     default:

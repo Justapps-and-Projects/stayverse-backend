@@ -11,6 +11,7 @@ import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/data/enum/enums.dart';
 import 'package:stayverse/core/extension/extension.dart';
 import 'package:stayverse/core/util/app/validator.dart';
+import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/core/util/textField/app_text_field.dart';
 import 'package:stayverse/feature/dashboard/view/page/dashboard_page.dart';
 import 'package:stayverse/shared/app_back_button.dart';
@@ -256,13 +257,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   void _submit() async {
-    if (_formKey.currentState!.validate()) {
-      _formKey.currentState!.save();
-      await _loginWithCredentials(
-        _emailController.text.trim(),
-        _passwordController.text.trim(),
-      );
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      BrimToast.showError('Please enter a valid email and password.');
+      return;
     }
+    _formKey.currentState!.save();
+    await _loginWithCredentials(
+      _emailController.text.trim(),
+      _passwordController.text.trim(),
+    );
   }
 
   Future<void> _loginWithCredentials(String email, String password) async {

@@ -80,6 +80,28 @@ describe("api client", () => {
     expect((next as typeof config).headers.Authorization).toBe("Bearer tok-1");
   });
 
+  it("does not attach or expire a stale session during login", async () => {
+    const config = {
+      headers: {} as Record<string, unknown>,
+      method: "post",
+      url: "/users/login",
+      baseURL: "https://api.example.com",
+      data: { email: "user@example.com", password: "wrong" },
+    };
+    const next = await requestHandlers[0](config);
+    expect((next as typeof config).headers.Authorization).toBeUndefined();
+
+    const response = {
+      status: 401,
+      data: { statusCode: 401, message: "Invalid credentials" },
+      config: next,
+    };
+    await expect(
+      responseHandlers[0].onFulfilled?.(response),
+    ).rejects.toMatchObject({ message: "Invalid credentials" });
+    expect(logout).not.toHaveBeenCalled();
+  });
+
   it("strips Content-Type for FormData bodies", async () => {
     const form = new FormData();
     form.append("a", "b");

@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/auth/controller/create_account_controller.dart';
+import 'package:stayverse/auth/controller/verify_code_controller.dart';
+import 'package:stayverse/auth/model/data/login_request.dart';
 import 'package:stayverse/auth/model/data/register_request.dart';
 import 'package:stayverse/auth/model/data/verify_code_data.dart';
 import 'package:stayverse/auth/view/page/verify_otp_page.dart';
@@ -8,7 +10,9 @@ import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/extension/extension.dart';
 import 'package:stayverse/core/util/app/helper.dart';
 import 'package:stayverse/core/util/app/validator.dart';
+import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/core/util/textField/app_text_field.dart';
+import 'package:stayverse/feature/dashboard/view/page/dashboard_page.dart';
 import 'package:stayverse/feature/splashScreen/view/component/privacy_policy_sheet.dart';
 import 'package:stayverse/feature/splashScreen/view/component/terms_and_condition_sheet.dart';
 import 'package:stayverse/shared/app_back_button.dart';
@@ -246,20 +250,39 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
           password: _passwordController.text.trim(),
           lastname: _lastNameController.text.trim(),
           firstname: _firstNameController.text.trim(),
-          phoneNumber: _phoneNumberController.text.trim());
+          phoneNumber:
+              Validator.normalizeNigerianPhone(_phoneNumberController.text.trim()));
 
       closKeyPad(context);
-      final proceed = await ref
+      final result = await ref
           .read(signUpController.notifier)
           .createAccount(registerUserRequest);
 
-      if (proceed) {
+      if (result.success) {
+        final email = _emailController.text.trim();
+        final password = _passwordController.text.trim();
+        final loginRequest = LoginRequest(email: email, password: password);
+
+        if (result.otp != null && result.otp!.length == 6) {
+          final verified = await ref
+              .read(verifyCodeController.notifier)
+              .verifyToken(loginRequest: loginRequest, otp: result.otp!);
+          if (verified && mounted) {
+            $navigate.clearAllTo(DashbBoardScreenPage.route);
+            return;
+          }
+        }
+
+        if (!mounted) return;
         $navigate.toWithParameters(VerifyCodePage.route,
             args: VerificationCodeData(
-              email: _emailController.text.trim(),
-              password: _passwordController.text.trim(),
+              email: email,
+              password: password,
+              initialOtp: result.otp,
             ));
       }
+    } else {
+      BrimToast.showError('Please complete all required fields correctly.');
     }
   }
 }

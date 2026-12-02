@@ -25,11 +25,21 @@ class LoginResponse {
       );
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
-        accessToken: json["access_token"],
-        chatToken: json["chatToken"],
-        isEmailVerified: json["isEmailVerified"],
+        accessToken: json["access_token"]?.toString(),
+        chatToken: json["chatToken"]?.toString(),
+        isEmailVerified: _readBool(json["isEmailVerified"]),
         user: json["user"],
       );
+
+  static bool? _readBool(dynamic v) {
+    if (v == null) return null;
+    if (v is bool) return v;
+    if (v is num) return v != 0;
+    final s = v.toString().trim().toLowerCase();
+    if (s == 'true') return true;
+    if (s == 'false') return false;
+    return null;
+  }
 
   Map<String, dynamic> toJson() => {
         "chatToken": chatToken,

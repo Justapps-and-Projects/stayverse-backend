@@ -9,6 +9,7 @@ import 'package:stayvers_agent/core/data/enum/enums.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
 import 'package:stayvers_agent/core/util/app/helper.dart';
 import 'package:stayvers_agent/core/util/app/validator.dart';
+import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/style/app_colors.dart';
 import 'package:stayvers_agent/core/util/textField/app_text_field.dart';
 import 'package:stayvers_agent/feature/dashBoard/view/page/dashboard_page.dart';
@@ -224,35 +225,37 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   void _submit() async {
-    if (_formKey.currentState!.validate()) {
-      _formKey.currentState!.save();
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      BrimToast.showError('Please enter a valid email and password.');
+      return;
+    }
+    _formKey.currentState!.save();
 
-      final loginRequest = LoginRequest(
-        email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
-      );
-      closKeyPad(context);
-      if (!mounted) return;
+    final loginRequest = LoginRequest(
+      email: _emailController.text.trim(),
+      password: _passwordController.text.trim(),
+    );
+    closKeyPad(context);
+    if (!mounted) return;
 
-      final proceed =
-          await ref.read(loginController.notifier).login(loginRequest);
+    final proceed =
+        await ref.read(loginController.notifier).login(loginRequest);
 
-      if (!mounted) return;
+    if (!mounted) return;
 
-      switch (proceed) {
-        case LoginRoute.emailNotVerified:
-          $navigate.toWithParameters(VerifyCodePage.route,
-              args: VerificationCodeData(
-                email: _emailController.text.trim(),
-                password: _passwordController.text.trim(),
-              ));
-          break;
-        case LoginRoute.success:
-          $navigate.clearAllTo(DashBoardPage.route);
-          break;
-        case LoginRoute.failed:
-          break;
-      }
+    switch (proceed) {
+      case LoginRoute.emailNotVerified:
+        $navigate.toWithParameters(VerifyCodePage.route,
+            args: VerificationCodeData(
+              email: _emailController.text.trim(),
+              password: _passwordController.text.trim(),
+            ));
+        break;
+      case LoginRoute.success:
+        $navigate.clearAllTo(DashBoardPage.route);
+        break;
+      case LoginRoute.failed:
+        break;
     }
   }
 }

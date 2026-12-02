@@ -29,7 +29,7 @@ final createCulinarySpecialtyValidProvider = Provider<bool>((ref) {
       .where((specialty) => specialty.isSelected)
       .toList();
   final count = selectedSpecialties.length;
-  return count >= 3 && count <= 7;
+  return count >= 3 && count <= 5;
 });
 
 final editCulinarySpecialtyValidProvider = Provider<bool>((ref) {
@@ -38,7 +38,7 @@ final editCulinarySpecialtyValidProvider = Provider<bool>((ref) {
       .where((specialty) => specialty.isSelected)
       .toList();
   final count = selectedSpecialties.length;
-  return count >= 3 && count <= 7;
+  return count >= 3 && count <= 5;
 });
 
 class CulinarySpecialtiesNotifier
@@ -48,7 +48,7 @@ class CulinarySpecialtiesNotifier
   final ProviderMode mode;
 
   static const int minSpecialties = 3;
-  static const int maxSpecialties = 7;
+  static const int maxSpecialties = 5;
 
   CulinarySpecialtiesNotifier(this._repository, this.ref, this.mode)
       : super(_repository.getSpecialties());

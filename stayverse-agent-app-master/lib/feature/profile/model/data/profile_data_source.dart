@@ -7,4 +7,5 @@ abstract class ProfileDataSource<T> {
   Future<T?> getListedRides(String status);
   Future<T?> verifyKyc(String nin, MultipartFile selfie);
   Future<T?> uploadProfile(MultipartFile profilePicture);
+  Future<T?> deleteAccount(String password);
 }

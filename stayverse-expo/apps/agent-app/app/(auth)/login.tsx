@@ -1,3 +1,4 @@
+import { promptAgentGoogleIdToken, signOutAgentSocialSession } from "../../src/auth/googleSignIn";
 import { useCallback, useMemo, useState } from "react";
 import {
   Keyboard,
@@ -17,11 +18,10 @@ import {
   isApiError,
   isSocialSignInCancelled,
   promptAppleIdToken,
-  promptGoogleIdToken,
   useLoginMutation,
   useSocialLoginMutation,
   validateEmail,
-  validatePassword,
+  validateLoginPassword,
 } from "@stayverse/core";
 import {
   Button,
@@ -54,14 +54,14 @@ export default function LoginScreen() {
     [email, touched.email],
   );
   const passwordError = useMemo(
-    () => (touched.password ? validatePassword(password) : null),
+    () => (touched.password ? validateLoginPassword(password) : null),
     [password, touched.password],
   );
 
   const submit = useCallback(() => {
     Keyboard.dismiss();
     const eErr = validateEmail(email);
-    const pErr = validatePassword(password);
+    const pErr = validateLoginPassword(password);
     setTouched({ email: true, password: true });
     if (eErr || pErr) {
       showToast({
@@ -72,7 +72,7 @@ export default function LoginScreen() {
     }
 
     loginMutation.mutate(
-      { email: email.trim(), password: password.trim() },
+      { email: email.trim(), password: password },
       {
         onSuccess: () => {
           router.replace("/(tabs)" as Href);
@@ -84,7 +84,7 @@ export default function LoginScreen() {
               title: "Please verify your email",
             });
             router.push(
-              `/(auth)/verify-otp?email=${encodeURIComponent(email.trim())}&password=${encodeURIComponent(password.trim())}` as Href,
+              `/(auth)/verify-otp?email=${encodeURIComponent(email.trim())}&password=${encodeURIComponent(password)}` as Href,
             );
             return;
           }
@@ -97,13 +97,15 @@ export default function LoginScreen() {
     );
   }, [email, password, loginMutation]);
 
+  const [socialBusy, setSocialBusy] = useState(false);
   const signInWith = useCallback(
     async (provider: "google" | "apple") => {
-      if (socialLogin.isPending || loginMutation.isPending) return;
+      if (socialBusy || socialLogin.isPending || loginMutation.isPending) return;
+      setSocialBusy(true);
       try {
         const credential =
           provider === "google"
-            ? await promptGoogleIdToken()
+            ? await promptAgentGoogleIdToken()
             : await promptAppleIdToken();
         await socialLogin.mutateAsync({
           provider,
@@ -113,20 +115,23 @@ export default function LoginScreen() {
         });
         router.replace("/(tabs)" as Href);
       } catch (err) {
+        if (provider === "google") await signOutAgentSocialSession();
         if (isSocialSignInCancelled(err)) return;
         showToast({
           type: "error",
           title: isApiError(err)
             ? err.status === 404
-              ? "Google and Apple sign-in need a server update. Try again after the API is deployed."
+              ? "Social sign-in is temporarily unavailable. Please sign in with email."
               : err.message
             : err instanceof Error
               ? err.message
               : "Sign-in failed. Please try again.",
         });
+      } finally {
+        setSocialBusy(false);
       }
     },
-    [loginMutation.isPending, socialLogin],
+    [loginMutation.isPending, socialLogin, socialBusy],
   );
 
   return (
@@ -148,7 +153,7 @@ export default function LoginScreen() {
           <View style={{ height: Math.round(height * 0.05) }} />
 
           <TextField
-            placeholder="Email Address or Phone Number"
+            placeholder="Email Address"
             value={email}
             onChangeText={setEmail}
             onBlur={() => setTouched((t) => ({ ...t, email: true }))}
@@ -203,6 +208,7 @@ export default function LoginScreen() {
             label="Login"
             variant="dark"
             loading={loginMutation.isPending}
+            disabled={socialBusy || socialLogin.isPending}
             onPress={submit}
           />
 
@@ -217,6 +223,7 @@ export default function LoginScreen() {
           <View style={{ height: 25 }} />
 
           <SocialSignInButtons
+            disabled={socialBusy || socialLogin.isPending || loginMutation.isPending}
             onGooglePress={() => void signInWith("google")}
             onApplePress={() => void signInWith("apple")}
           />

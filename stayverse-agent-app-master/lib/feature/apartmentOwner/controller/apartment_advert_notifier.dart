@@ -243,7 +243,7 @@ class ApartmentAdvertNotifier extends StateNotifier<ApartmentAdvertState> {
         );
 
     // Optionally reset textFieldProvider entries if needed
-    final semanticLabels = ['No. Bathrooms', 'Min. Price', 'No. Guest'];
+    final semanticLabels = ['No. Bedrooms', 'Min. Price', 'No. Guest'];
     for (final label in semanticLabels) {
       ref.read(textFieldProvider(label).notifier).updateText('');
     }

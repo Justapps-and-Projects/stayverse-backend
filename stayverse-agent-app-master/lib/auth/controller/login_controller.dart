@@ -7,7 +7,6 @@ import 'package:stayvers_agent/core/config/dependecies.dart';
 import 'package:stayvers_agent/core/config/evn/env.dart';
 import 'package:stayvers_agent/core/data/enum/enums.dart';
 import 'package:stayvers_agent/core/data/server_error_catch.dart';
-import 'package:stayvers_agent/core/data/typedefs.dart';
 import 'package:stayvers_agent/core/event/brim_resgister.dart';
 import 'package:stayvers_agent/core/event/evenList/route_history_event.dart';
 import 'package:stayvers_agent/core/exception/app_exceptions.dart';
@@ -31,22 +30,38 @@ class LoginController extends StateNotifier<LoginUiState>
         return LoginRoute.failed;
       }
 
-      final data = LoginResponse.fromJson(serverResposne?.data as DynamicMap);
+      final payload = serverResposne?.data;
+      if (payload is! Map) {
+        BrimToast.showError('Invalid response from server.');
+        return LoginRoute.failed;
+      }
 
-      if (data.isEmailVerified != true ||
-          data.user?['isEmailVerified'] != true) {
+      final data =
+          LoginResponse.fromJson(Map<String, dynamic>.from(payload));
+
+      if (data.isEmailVerified != true) {
         BrimToast.showSuccess('Please verify your email');
         return LoginRoute.emailNotVerified;
       }
+
+      final token = data.accessToken?.trim();
+      if (token == null || token.isEmpty || data.user == null) {
+        BrimToast.showError('Login incomplete. Please try again.');
+        return LoginRoute.failed;
+      }
+
       await eventOn<RouteHistoryEvent>(
           params: {Env.screenStorageScreen: DashBoardPage.route});
-      await BrimAuth.login(data.user,
-          token: data.accessToken,
+      await BrimAuth.login(data.user!,
+          token: token,
           customTokens: {Env.chatToken: data.chatToken ?? ''});
 
       return LoginRoute.success;
     } on BrimAppException catch (e) {
       BrimToast.showError(e.toString());
+      return LoginRoute.failed;
+    } catch (_) {
+      BrimToast.showError('Login failed. Please try again.');
       return LoginRoute.failed;
     } finally {
       reset();

@@ -23,12 +23,17 @@ export function NotificationLifecycle({ showToast, navigate }: Props) {
   }, [showToast, navigate]);
 
   useEffect(() => {
+    if (!isHydrated || !isAuthenticated) return;
     let stop: (() => void) | undefined;
-    void startPushListeners().then((unsub) => {
-      stop = unsub;
-    });
+    // Push should never prevent the authenticated app from opening. Native
+    // Firebase configuration/permission issues are handled as a no-op here.
+    void startPushListeners()
+      .then((unsub) => {
+        stop = unsub;
+      })
+      .catch(() => undefined);
     return () => stop?.();
-  }, []);
+  }, [isAuthenticated, isHydrated]);
 
   useEffect(() => {
     if (!isHydrated || !isAuthenticated || !accessToken) return;

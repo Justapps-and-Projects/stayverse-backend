@@ -4,6 +4,7 @@ import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/data/enum/enums.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
 import 'package:stayvers_agent/core/extension/media_type_extension.dart';
+import 'package:stayvers_agent/core/service/brimPlace/brim_place.dart';
 import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/style/app_colors.dart';
 import 'package:stayvers_agent/core/util/textField/app_text_field.dart';
@@ -19,7 +20,7 @@ import 'package:stayvers_agent/shared/skeleton.dart';
 
 import '../../../apartmentOwner/view/component/custom_textfield.dart';
 import '../../controller/culinary_specialties_controller.dart';
-import '../component/chef_location_search.dart';
+import '../component/chef_location_input.dart';
 import '../component/cover_image.dart';
 import '../component/profile_image_widget.dart';
 import 'culinary_specialties_page.dart';
@@ -42,20 +43,89 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
   final TextEditingController _locationController = TextEditingController();
   final FocusNode _locationFocusNode = FocusNode();
   String? _selectedPlaceId;
+  bool _isSubmitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final controller in [
+      _fullNameController,
+      _bioController,
+      _aboutController,
+      _pricingController,
+      _locationController,
+    ]) {
+      controller.addListener(_onFormChanged);
+    }
+  }
+
+  void _onFormChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _onLocationSelected(String? placeId, String address) {
+    _locationController.text = address;
+    setState(() => _selectedPlaceId = placeId);
+  }
+
+  double get _parsedPricing {
+    final raw = _pricingController.text.trim().isNotEmpty
+        ? _pricingController.text
+        : ref.read(textFieldProvider('Menu & Pricing'));
+    return double.tryParse(raw.replaceAll(RegExp(r'[^0-9.]'), '')) ?? 0;
+  }
+
+  List<String> get _missingRequirements {
+    final missing = <String>[];
+    if (_fullNameController.text.trim().isEmpty) {
+      missing.add('full name');
+    }
+    if (_locationController.text.trim().isEmpty) {
+      missing.add('location');
+    }
+    if (_bioController.text.trim().isEmpty) missing.add('bio');
+    if (_aboutController.text.trim().isEmpty) missing.add('about');
+    final selectedSpecialties = ref
+        .read(createCulinarySpecialtiesProvider)
+        .where((specialty) => specialty.isSelected)
+        .length;
+    if (selectedSpecialties < 3) {
+      missing.add('at least 3 culinary specialties');
+    }
+    if (_parsedPricing <= 0) missing.add('hourly price');
+    final imageState = ref.read(createPickImageProvider);
+    if (imageState['profile'] == null) missing.add('profile picture');
+    if (imageState['cover'] == null) missing.add('cover photo');
+    return missing;
+  }
 
   @override
   void dispose() {
-    _fullNameController.dispose();
-    _bioController.dispose();
-    _aboutController.dispose();
-    _pricingController.dispose();
-    _locationController.dispose();
+    for (final controller in [
+      _fullNameController,
+      _bioController,
+      _aboutController,
+      _pricingController,
+      _locationController,
+    ]) {
+      controller.removeListener(_onFormChanged);
+      controller.dispose();
+    }
     _locationFocusNode.dispose();
     super.dispose();
   }
 
+  bool get _canSubmit {
+    if (_isSubmitting) return false;
+    return _missingRequirements.isEmpty;
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.watch(createCulinarySpecialtiesProvider);
+    ref.watch(createPickImageProvider);
+    ref.watch(textFieldProvider('Menu & Pricing'));
+
     return BrimSkeleton(
       isBusy: ref.watch(chefController).isBusy,
       appBar: AppBar(
@@ -85,6 +155,8 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
                 controller: _fullNameController,
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+                validator: (value) =>
+                    (value ?? '').trim().isEmpty ? 'Full name is required' : null,
               ),
               27.sbH,
               Column(
@@ -99,13 +171,15 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
                     ),
                   ),
                   10.sbH,
-                  ChefLocationSearch(
-                    onLocationSelected: (placeId, location) {
-                      _selectedPlaceId = placeId;
-                      _locationController.text = location;
-                    },
+                  ChefLocationInput(
                     controller: _locationController,
                     focusNode: _locationFocusNode,
+                    placeId: _selectedPlaceId,
+                    onPlaceIdChanged: (placeId) {
+                      setState(() => _selectedPlaceId = placeId);
+                    },
+                    onLocationSelected: _onLocationSelected,
+                    onModeChanged: (_) => _onFormChanged(),
                   ),
                 ],
               ),
@@ -119,6 +193,8 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
                 textInputType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
                 borderRadius: BorderRadius.circular(17),
+                validator: (value) =>
+                    (value ?? '').trim().isEmpty ? 'Bio is required' : null,
               ),
               27.sbH,
               AppTextField(
@@ -130,9 +206,11 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
                 textInputType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
                 borderRadius: BorderRadius.circular(17),
+                validator: (value) =>
+                    (value ?? '').trim().isEmpty ? 'About is required' : null,
               ),
               12.sbH,
-              const CulinarySpecialtiesSelection(mode: ProviderMode.create,),
+              const CulinarySpecialtiesSelection(mode: ProviderMode.create),
               27.sbH,
               SizedBox(
                 width: 160,
@@ -142,6 +220,7 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
                   controller: _pricingController,
                   inputFormatters: [MoneyFormatter()],
                   keyboardType: TextInputType.number,
+                  onChanged: (_) => _onFormChanged(),
                 ),
               ),
               27.sbH,
@@ -149,19 +228,28 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
               27.sbH,
               const CoverPhotoWidget(mode: ProviderMode.create),
               35.sbH,
+              if (!_canSubmit && _missingRequirements.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    'Still needed: ${_missingRequirements.join(', ')}.',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.grey8D,
+                    ),
+                  ),
+                ),
               AppBtn.from(
                 text: 'Submit',
                 expand: true,
-                textStyle: const TextStyle(
+                textStyle: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.white,
+                  color: _canSubmit ? AppColors.white : AppColors.grey8D,
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                bgColor: AppColors.black,
-                onPressed: () {
-                  _submit(context);
-                },
+                bgColor: _canSubmit ? AppColors.black : AppColors.greyF4,
+                onPressed: _canSubmit ? () => _submit(context) : null,
               ),
               17.sbH,
             ],
@@ -171,109 +259,135 @@ class _SetupProfilePageState extends ConsumerState<SetupProfilePage> {
     );
   }
 
-  void _submit(BuildContext context) async {
-    // Get selected specialties
+  Future<void> _submit(BuildContext context) async {
+    if (_isSubmitting) return;
+
+    setState(() => _isSubmitting = true);
+
+    try {
     final selectedSpecialties = ref
         .read(createCulinarySpecialtiesProvider)
         .where((specialty) => specialty.isSelected)
         .toList();
 
-    // Check if at least 3 specialties are selected
-    final isSpecialtiesValid = selectedSpecialties.length >= 3;
-
-    if (!isSpecialtiesValid) {
-      // Show toast if not enough specialties selected
+    if (selectedSpecialties.length < 3) {
       BrimToast.showHint('Please select at least 3 culinary specialties.');
       return;
     }
 
-    // Get specialty names for the request
+    if (selectedSpecialties.length > 5) {
+      BrimToast.showHint('Please select at most 5 culinary specialties.');
+      return;
+    }
+    var placeId = (_selectedPlaceId ?? '').trim();
+    final locationText = _locationController.text.trim();
+
+    if (placeId.isEmpty && locationText.isNotEmpty) {
+      final geocoded = await BrimPlace.geocodeAddress(locationText);
+      placeId = geocoded?.placeId?.trim() ?? '';
+      if (placeId.isEmpty) {
+        BrimToast.showHint(
+          'Could not find that location. Pick on the map or choose a suggestion.',
+        );
+        return;
+      }
+      setState(() => _selectedPlaceId = placeId);
+    }
+
+    if (placeId.isEmpty) {
+      BrimToast.showHint('Please enter or pick your location.');
+      return;
+    }
+
+    final imageState = ref.read(createPickImageProvider);
+    final profileImage = imageState['profile'];
+    final coverImage = imageState['cover'];
+
+    if (profileImage == null || coverImage == null) {
+      BrimToast.showHint('Please upload both a profile picture and cover photo.');
+      return;
+    }
+
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      BrimToast.showHint('Please complete all required fields.');
+      return;
+    }
+
+    _formKey.currentState!.save();
+
+    final pricingStr =
+        (_pricingController.text.trim().isNotEmpty
+                ? _pricingController.text
+                : ref.read(textFieldProvider('Menu & Pricing')))
+            .replaceAll(RegExp(r'[^0-9.]'), '');
+    final pricing = double.tryParse(pricingStr) ?? 0.0;
+    if (pricing <= 0) {
+      BrimToast.showHint('Please enter a valid hourly price.');
+      return;
+    }
+
     final specialtyNames =
         selectedSpecialties.map((specialty) => specialty.name).toList();
 
-    // Get images from the provider
-    final imageState = ref.read(createPickImageProvider);
-    final profileImage = imageState["profile"];
-    final coverImage = imageState["cover"];
+    final profileExt = profileImage.name.split('.').last;
+    final profileContentType = getContentTypeFromExtension(profileExt);
+    final profilePictureFiles = [
+      await MultipartFile.fromFile(
+        profileImage.path,
+        filename: profileImage.name,
+        contentType: profileContentType,
+      ),
+    ];
 
-    // Validate the form
-    if (_formKey.currentState!.validate()) {
-      _formKey.currentState!.save();
+    final coverExt = coverImage.name.split('.').last;
+    final coverContentType = getContentTypeFromExtension(coverExt);
+    final coverPhotoFiles = [
+      await MultipartFile.fromFile(
+        coverImage.path,
+        filename: coverImage.name,
+        contentType: coverContentType,
+      ),
+    ];
 
-      // Format pricing
-      final pricingStr =
-          _pricingController.text.replaceAll(RegExp(r'[^0-9.]'), '');
-      final pricing = double.tryParse(pricingStr) ?? 0.0;
+    final request = ChefProfileRequest(
+      fullName: _fullNameController.text.trim(),
+      placeId: placeId,
+      bio: _bioController.text.trim(),
+      about: _aboutController.text.trim(),
+      culinarySpecialties: specialtyNames,
+      pricingPerHour: pricing,
+      profilePicture: profilePictureFiles,
+      coverPhoto: coverPhotoFiles,
+    );
 
-      // Create MultipartFile list for profile picture if it exists
-      List<MultipartFile>? profilePictureFiles;
-      if (profileImage != null) {
-        final profileExt = profileImage.name.split('.').last;
-        final profileContentType = getContentTypeFromExtension(profileExt);
+    final proceed =
+        await ref.read(chefController.notifier).createChefProfile(request);
 
-        profilePictureFiles = [
-          await MultipartFile.fromFile(
-            profileImage.path,
-            filename: profileImage.name,
-            contentType: profileContentType,
-          ),
-        ];
-      }
+    if (!mounted) return;
 
-      // Create MultipartFile list for cover photo if it exists
-      List<MultipartFile>? coverPhotoFiles;
-      if (coverImage != null) {
-        final coverExt = coverImage.name.split('.').last;
-        final coverContentType = getContentTypeFromExtension(coverExt);
-
-        coverPhotoFiles = [
-          await MultipartFile.fromFile(
-            coverImage.path,
-            filename: coverImage.name,
-            contentType: coverContentType,
-          ),
-        ];
-      }
-
-      // Create the request object with all data
-      final request = ChefProfileRequest(
-        fullName: _fullNameController.text,
-        placeId: _selectedPlaceId,
-        bio: _bioController.text,
-        about: _aboutController.text,
-        culinarySpecialties: specialtyNames,
-        pricingPerHour: pricing,
-        profilePicture: profilePictureFiles,
-        coverPhoto: coverPhotoFiles,
+    if (proceed) {
+      _resetState();
+      ref.read(chefController.notifier).getChefStatus();
+      $navigate.toWithParameters(
+        ConfirmationPage.route,
+        args: ConfirmationPageArgs(
+          message: 'Your chef profile is now live on Stayverse.',
+          onContinue: () {
+            $navigate.popUntil(2);
+          },
+        ),
       );
-
-      // Submit request
-      final proceed =
-          await ref.read(chefController.notifier).createChefProfile(request);
-
-      if (proceed) {
-        _resetState();
-        ref.read(chefController.notifier).getChefStatus();
-        $navigate.toWithParameters(
-          ConfirmationPage.route,
-          args: ConfirmationPageArgs(
-            message:
-                'Your Profile is under \nVerification We’ll let you \nknow when it’s complete  ',
-            onContinue: () {
-              $navigate.popUntil(2);
-            },
-          ),
-        );
-      }
+    }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
     }
   }
 
   void _resetState() {
-    ref.read(createPickImageProvider.notifier).removeImage("profile");
-    ref.read(createPickImageProvider.notifier).removeImage("cover");
+    ref.read(createPickImageProvider.notifier).removeImage('profile');
+    ref.read(createPickImageProvider.notifier).removeImage('cover');
     ref.read(createCulinarySpecialtiesProvider.notifier).reset();
-    final semanticLabels = ['Menu & Pricing'];
-    for (final label in semanticLabels) {
+    for (final label in ['Menu & Pricing']) {
       ref.read(textFieldProvider(label).notifier).updateText('');
     }
   }

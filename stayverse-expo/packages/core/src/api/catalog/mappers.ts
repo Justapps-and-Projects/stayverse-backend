@@ -188,6 +188,8 @@ export function mapApartmentDetails(
     address: readString(raw.address),
     images: images.length ? images : summary.imageUrl ? [summary.imageUrl] : [],
     amenities: readStringList(raw.amenities),
+    videoUrl: typeof raw.videoUrl === "string" ? raw.videoUrl : undefined,
+    videoDurationSeconds: typeof raw.videoDurationSeconds === "number" ? raw.videoDurationSeconds : undefined,
     rules: readString(raw.houseRules),
     averageRating: readNumber(raw.averageRating),
     isFavourite: asBool(raw.isFavourite ?? raw.isFavorite),

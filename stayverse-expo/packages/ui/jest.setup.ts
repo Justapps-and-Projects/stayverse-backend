@@ -67,3 +67,6 @@ jest.mock("@stayverse/assets/lottie/chefs-empty.json", () => ({}), {
 jest.mock("@stayverse/assets/lottie/rides-empty.json", () => ({}), {
   virtual: true,
 });
+
+// Native image decoding is exercised in release builds, not the Jest runtime.
+jest.mock("expo-image", () => ({ Image: require("react-native").Image }));

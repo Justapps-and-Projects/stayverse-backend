@@ -51,8 +51,8 @@ vi.mock("../config/env", () => ({
   getEnv: () => ({
     APP_ENV: "development",
     APP_TARGET: "user",
-    API_BASE_URL: "https://stayverse-backend-lzlu.onrender.com",
-    SOCKET_URL: "https://stayverse-backend-lzlu.onrender.com",
+    API_BASE_URL: "https://stayverse-backend-v2.onrender.com",
+    SOCKET_URL: "https://stayverse-backend-v2.onrender.com",
   }),
 }));
 

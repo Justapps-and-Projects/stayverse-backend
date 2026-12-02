@@ -7,24 +7,26 @@ import { StayverseLoader } from "./StayverseLoader";
 export type LoadingSpinnerProps = {
   size?: "small" | "large";
   color?: string;
-  /** Use rotating S mark instead of system spinner */
+  /** Use the supplied animated brand mark instead of the system spinner */
   branded?: boolean;
+  style?: StyleProp<ViewStyle>;
 };
 
 export function LoadingSpinner({
   size = "large",
   color,
   branded = true,
+  style,
 }: LoadingSpinnerProps) {
   const colors = useThemeColors();
   const markColor = color ?? colors.primary;
   const markSize = size === "small" ? 32 : 56;
 
   if (branded) {
-    return <StayverseLoader color={markColor} size={markSize} />;
+    return <StayverseLoader color={markColor} size={markSize} style={style} />;
   }
 
-  return <ActivityIndicator size={size} color={markColor} />;
+  return <ActivityIndicator size={size} color={markColor} style={style} />;
 }
 
 export type SkeletonProps = {

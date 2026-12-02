@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Image,
   Pressable,
@@ -14,6 +14,8 @@ import {
   useListingDetailsQuery,
   useUnavailableDatesQuery,
   PlacesAutocompleteField,
+  getCurrentPosition,
+  useNearbyListingsQuery,
   type CatalogServiceType,
 } from "@stayverse/core";
 import {
@@ -80,6 +82,16 @@ export default function BookListingScreen() {
   const [totalHours, setTotalHours] = useState("1");
   const [notes, setNotes] = useState("");
   const [security, setSecurity] = useState<string[]>([]);
+  const [bookingLocation, setBookingLocation] = useState<{ latitude: number; longitude: number } | null>(null);
+  const nearbyRides = useNearbyListingsQuery("ride", bookingLocation, type === "apartment");
+  const nearbyChefs = useNearbyListingsQuery("chef", bookingLocation, type === "apartment");
+
+  useEffect(() => {
+    if (type !== "apartment") return;
+    void getCurrentPosition().then((coords) => {
+      if (coords) setBookingLocation(coords);
+    });
+  }, [type]);
 
   const listing = query.data;
   const blocked = unavailable.data ?? [];
@@ -265,6 +277,12 @@ export default function BookListingScreen() {
             </Text>
           ) : null}
           <Button label="Confirm Bookings" onPress={confirmApartment} />
+          <NearbyBookingOptions
+            rides={nearbyRides.data ?? []}
+            chefs={nearbyChefs.data ?? []}
+            loading={nearbyRides.isLoading || nearbyChefs.isLoading}
+            hasLocation={!!bookingLocation}
+          />
         </View>
       ) : (
         <View style={styles.form}>
@@ -345,6 +363,46 @@ export default function BookListingScreen() {
   );
 }
 
+function NearbyBookingOptions({
+  rides,
+  chefs,
+  loading,
+  hasLocation,
+}: {
+  rides: Array<{ id: string; title: string; subtitle?: string | null }>;
+  chefs: Array<{ id: string; title: string; subtitle?: string | null }>;
+  loading: boolean;
+  hasLocation: boolean;
+}) {
+  return (
+    <View style={styles.nearby}>
+      <Text style={styles.nearbyTitle}>Within 2 km of you</Text>
+      {!hasLocation ? <Text muted>Allow location access to see nearby rides and chefs.</Text> : null}
+      {loading ? <LoadingSpinner /> : null}
+      <NearbyListingGroup title="Rides" kind="ride" items={rides} />
+      <NearbyListingGroup title="Chefs" kind="chef" items={chefs} />
+    </View>
+  );
+}
+
+function NearbyListingGroup({ title, kind, items }: {
+  title: string;
+  kind: "ride" | "chef";
+  items: Array<{ id: string; title: string; subtitle?: string | null }>;
+}) {
+  return (
+    <View style={styles.nearbyGroup}>
+      <Text style={{ fontWeight: "700" }}>{title}</Text>
+      {items.length === 0 ? <Text muted>No {title.toLowerCase()} within 2 km.</Text> : items.map((item) => (
+        <Pressable key={item.id} style={styles.nearbyRow} onPress={() => router.push(`/listing/${kind}/${item.id}` as Href)}>
+          <Text style={{ fontWeight: "600" }}>{item.title}</Text>
+          {item.subtitle ? <Text muted>{item.subtitle}</Text> : null}
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   wrap: { flex: 1, padding: spacing.lg, gap: spacing.md },
   centered: { flex: 1, alignItems: "center", justifyContent: "center" },
@@ -365,5 +423,15 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 8,
     borderWidth: 1,
+  },
+  nearby: { gap: spacing.sm, paddingTop: spacing.md },
+  nearbyTitle: { fontSize: 16, fontWeight: "700" },
+  nearbyGroup: { gap: 6 },
+  nearbyRow: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "#D9D9D9",
+    borderRadius: 8,
+    padding: spacing.sm,
+    gap: 2,
   },
 });

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:stayvers_agent/core/config/dependecies.dart';
 import 'package:stayvers_agent/core/data/server_respond.dart';
 import 'package:stayvers_agent/core/data/typedefs.dart';
 import 'package:stayvers_agent/core/util/app/logger.dart';
@@ -19,12 +20,12 @@ class ApartmentNetworkRespository {
 
   Future<ServerResponse?> createApartment(
       CreateApartmentRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = buildApartmentFormData(request);
 
     final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_ApartmentPath.createapartment}",
+      _ApartmentPath.createapartment,
       data: formData,
-      options: Options(contentType: "multipart/form-data"),
     );
 
     return result.data == null ? null : ServerResponse.fromJson(result.data!);
@@ -32,12 +33,12 @@ class ApartmentNetworkRespository {
 
   Future<ServerResponse?> updateApartment(
       String apartmentId, CreateApartmentRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = buildApartmentFormData(request);
 
     final result = await dio.put<DynamicMap>(
-      "${dio.options.baseUrl}${_ApartmentPath.updateApartment(apartmentId)}",
+      _ApartmentPath.updateApartment(apartmentId),
       data: formData,
-      options: Options(contentType: "multipart/form-data"),
     );
 
     return result.data == null ? null : ServerResponse.fromJson(result.data!);

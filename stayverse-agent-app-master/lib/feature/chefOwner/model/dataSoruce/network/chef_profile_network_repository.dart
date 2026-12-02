@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:stayvers_agent/core/config/dependecies.dart';
 import 'package:stayvers_agent/core/data/server_respond.dart';
 import 'package:stayvers_agent/core/data/typedefs.dart';
 import 'package:stayvers_agent/core/util/app/logger.dart';
@@ -28,10 +29,11 @@ class ChefNetworkRepository {
   ChefNetworkRepository({required this.dio});
 
   Future<ServerResponse?> createChefProfile(ChefProfileRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = await buildChefProfileFormData(request);
 
     final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.createProfile}",
+      _ChefPath.createProfile,
       data: formData,
       options: Options(contentType: "multipart/form-data"),
     );
@@ -41,10 +43,11 @@ class ChefNetworkRepository {
 
 
     Future<ServerResponse?> updateChefProfile(ChefProfileRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = await buildChefProfileFormData(request);
 
     final result = await dio.put<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.createProfile}",
+      _ChefPath.createProfile,
       data: formData,
       options: Options(contentType: "multipart/form-data"),
     );
@@ -53,8 +56,9 @@ class ChefNetworkRepository {
   }
 
   Future<ServerResponse?> addExperience(ExperienceRequest expRequest) async {
+    syncDioBaseUrl(dio);
     final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.addExperience}",
+      _ChefPath.addExperience,
       data: expRequest.toJson(),
     );
 
@@ -62,8 +66,9 @@ class ChefNetworkRepository {
   }
 
   Future<ServerResponse?> addCertification(CertificationRequest certRequest) async {
+    syncDioBaseUrl(dio);
     final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.addCertification}",
+      _ChefPath.addCertification,
       data: certRequest.toJson(),
     );
 
@@ -71,16 +76,18 @@ class ChefNetworkRepository {
   }
 
    Future<ServerResponse?> getChefProfile(String chefId) async {
+    syncDioBaseUrl(dio);
     final result = await dio.get<DynamicMap>(
-        "${dio.options.baseUrl}${_ChefPath.getChefProfile(chefId)}");
+        _ChefPath.getChefProfile(chefId));
     return result.data == null ? null : ServerResponse.fromJson(result.data!);
   }
 
     Future<ServerResponse?> createFeatured(FeaturedRequest request) async {
+    syncDioBaseUrl(dio);
     final formData = await buildFeaturedFormData(request);
 
     final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.createFeatured}",
+      _ChefPath.createFeatured,
       data: formData,
       options: Options(contentType: "multipart/form-data"),
     );
@@ -89,15 +96,17 @@ class ChefNetworkRepository {
   }
 
   Future<ServerResponse?> getChefStatus() async {
+    syncDioBaseUrl(dio);
     final result = await dio.get<DynamicMap>(
-        "${dio.options.baseUrl}${_ChefPath.getChefStatus}");
+        _ChefPath.getChefStatus);
     return result.data == null ? null : ServerResponse.fromJson(result.data!);
   }
 
 
   Future<ServerResponse?> createChefProposal(String id, ChefProposalRequest request) async {
+    syncDioBaseUrl(dio);
     final result = await dio.post<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.createChefProposal(id)}",
+      _ChefPath.createChefProposal(id),
       data: request.toJson(),
     );
 
@@ -105,24 +114,27 @@ class ChefNetworkRepository {
   }
 
   Future<ServerResponse?> deleteExperience(String id) async {
+    syncDioBaseUrl(dio);
     final result = await dio.delete<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.deleteExperience(id)}",
+      _ChefPath.deleteExperience(id),
     );
 
     return result.data == null ? null : ServerResponse.fromJson(result.data!);
   }
 
   Future<ServerResponse?> deleteCertification(String id) async {
+    syncDioBaseUrl(dio);
     final result = await dio.delete<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.deleteCertification(id)}",
+      _ChefPath.deleteCertification(id),
     );
 
     return result.data == null ? null : ServerResponse.fromJson(result.data!);
   }
 
   Future<ServerResponse?> deleteFeatured(String id) async {
+    syncDioBaseUrl(dio);
     final result = await dio.delete<DynamicMap>(
-      "${dio.options.baseUrl}${_ChefPath.deleteFeatured(id)}",
+      _ChefPath.deleteFeatured(id),
     );
 
     return result.data == null ? null : ServerResponse.fromJson(result.data!);

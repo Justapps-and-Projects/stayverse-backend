@@ -30,6 +30,12 @@ const FONT_BOOT_TIMEOUT_MS = 4000;
 function RootLayout() {
   const [loaded, fontError] = useFonts(neueMontrealFonts);
   const [fontTimedOut, setFontTimedOut] = useState(false);
+  const [splashComplete, setSplashComplete] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSplashComplete(true), 1800);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setFontTimedOut(true), FONT_BOOT_TIMEOUT_MS);
@@ -37,8 +43,8 @@ function RootLayout() {
   }, []);
 
   // Never block the app forever if a font asset fails to load in release builds.
-  if (!loaded && !fontError && !fontTimedOut) {
-    return <BrandSplash />;
+  if (!splashComplete || (!loaded && !fontError && !fontTimedOut)) {
+    return <><StatusBar style="light" /><BrandSplash /></>;
   }
 
   return (

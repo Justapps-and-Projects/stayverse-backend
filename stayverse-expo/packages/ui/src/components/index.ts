@@ -17,3 +17,5 @@ export * from "./LottieEmptyState";
 export * from "./LegalSheets";
 export * from "./OnboardingCarousel";
 export * from "./OtpPinField";
+
+export * from "./InboxConversationRow";

@@ -73,4 +73,15 @@ class ProfileNetworkService extends ProfileDataSource<ServerResponse> {
       return BrimAppException.handleError(e);
     }
   }
+
+  @override
+  Future<ServerResponse?> deleteAccount(String password) async {
+    try {
+      log.i("::::====> Deleting agent account");
+      return await _profileNetworkRepository.deleteAccount(password);
+    } on DioException catch (e) {
+      log.i("Error deleting agent account: ${e.message}");
+      return BrimAppException.handleError(e);
+    }
+  }
 }

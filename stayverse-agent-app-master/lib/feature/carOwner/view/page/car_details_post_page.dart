@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
 import 'package:stayvers_agent/core/extension/media_type_extension.dart';
+import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/style/app_colors.dart';
 import 'package:stayvers_agent/feature/carOwner/controller/ride_advert_controller.dart';
 import 'package:stayvers_agent/feature/carOwner/controller/ride_amenity_post_controller.dart';
@@ -227,9 +228,14 @@ class _CarDetailsPostPageState extends ConsumerState<CarDetailsPostPage> {
 }
 
 void _submit(BuildContext context, WidgetRef ref) async {
-  // Create the request object from the form data
+  ref.read(createRideAdvertProvider.notifier).updateStateFromControllers();
   final formData = ref.read(createRideAdvertProvider);
   final controller = ref.read(rideController.notifier);
+
+  if ((formData.placeId ?? '').trim().isEmpty) {
+    BrimToast.showHint('Please select your ride location from the suggestions.');
+    return;
+  }
 
   Future<CreateRideRequest> processImagesForUpload(
       RideAdvertState formData) async {
@@ -262,8 +268,7 @@ void _submit(BuildContext context, WidgetRef ref) async {
     $navigate.toWithParameters(
       ConfirmationPage.route,
       args: ConfirmationPageArgs(
-        message:
-            'Your Post is under review, we’ll let you know when it goes live',
+        message: 'Your ride listing is now live on Stayverse.',
         onContinue: () {
           $navigate.clearAllTo(DashBoardPage.route);
         },

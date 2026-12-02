@@ -73,7 +73,7 @@ class TimePickerWidget extends ConsumerWidget {
               ),
               child: (isSelected ? time.format(context) : '').txt12(
                 fontWeight: FontWeight.w500,
-                color: isSelected ? AppColors.primaryyellow : AppColors.greyD6,
+                color: isSelected ? AppColors.black : AppColors.greyD6,
               ),
             ),
           ),

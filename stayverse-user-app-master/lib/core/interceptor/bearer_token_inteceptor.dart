@@ -13,16 +13,13 @@ class BearerTokenInterceptor extends InterceptorsWrapper {
   final log = BrimLogger.load(BearerTokenInterceptor);
 
   @override
-  void onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final token = BrimAuth.token();
 
-    if (token != null) {
+    if (token != null && token.trim().isNotEmpty) {
       options.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
     }
-    return super.onRequest(
-      options,
-      handler,
-    );
+
+    handler.next(options);
   }
 }

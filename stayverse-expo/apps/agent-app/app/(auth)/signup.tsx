@@ -120,7 +120,7 @@ export default function SignupScreen() {
     }
 
     const emailTrim = email.trim();
-    const passwordTrim = password.trim();
+    const registrationPassword = password;
 
     try {
       const result = await registerMutation.mutateAsync({
@@ -128,7 +128,7 @@ export default function SignupScreen() {
         lastname: lastName.trim(),
         email: emailTrim,
         phoneNumber: normalizeNigerianPhone(phone.trim()),
-        password: passwordTrim,
+        password: registrationPassword,
         serviceType,
       });
 
@@ -147,7 +147,7 @@ export default function SignupScreen() {
           });
           await loginMutation.mutateAsync({
             email: emailTrim,
-            password: passwordTrim,
+            password: registrationPassword,
           });
           router.replace("/(tabs)" as Href);
           return;
@@ -158,7 +158,7 @@ export default function SignupScreen() {
 
       const q = new URLSearchParams({
         email: emailTrim,
-        password: passwordTrim,
+        password: registrationPassword,
       });
       if (result.otp) q.set("initialOtp", result.otp);
       router.push(`/(auth)/verify-otp?${q.toString()}` as Href);

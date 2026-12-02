@@ -1,3 +1,4 @@
+import { VideoView, useVideoPlayer } from "expo-video";
 import { useMemo, useState } from "react";
 import {
   Dimensions,
@@ -49,6 +50,14 @@ function BodyText({ children }: { children: string }) {
   return (
     <Text style={[styles.bodyText, { color: colors.muted }]}>{children}</Text>
   );
+}
+
+function ApartmentVideo({ url }: { url: string }) {
+  const player = useVideoPlayer(url);
+  return <View style={{ marginVertical: 16 }}>
+    <SectionTitle>Apartment video</SectionTitle>
+    <VideoView player={player} style={{ width: "100%", height: 220, borderRadius: 16 }} nativeControls contentFit="contain" />
+  </View>;
 }
 
 function ImageCarousel({ images }: { images: string[] }) {
@@ -577,6 +586,7 @@ export function ListingDetailContent({ listing }: Props) {
     <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
       <View style={styles.padTop}>
         <ImageCarousel images={heroImages} />
+        {listing.videoUrl && <ApartmentVideo url={listing.videoUrl} />}
       </View>
       <ServiceDetailBody listing={listing} />
     </ScrollView>

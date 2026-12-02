@@ -58,21 +58,26 @@ function MetricCard({
   title,
   value,
   icon,
-  highlight,
+  active,
+  onPress,
 }: {
   title: string;
   value: string;
   icon: "money" | "calender" | "heart" | "message";
-  highlight?: boolean;
+  active: boolean;
+  onPress: () => void;
 }) {
   const { colors } = useTheme();
   return (
-    <View
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
       style={[
         styles.card,
         {
-          backgroundColor: highlight ? colors.primary : colors.card,
-          borderColor: colors.border,
+          backgroundColor: active ? colors.primary : colors.foreground,
+          borderColor: active ? colors.primary : colors.foreground,
         },
       ]}
     >
@@ -80,17 +85,17 @@ function MetricCard({
         <Text
           style={[
             styles.cardTitle,
-            { color: highlight ? colors.foreground : colors.muted },
+            { color: active ? colors.foreground : colors.background },
           ]}
         >
           {title}
         </Text>
-        <AppIcon name={icon} size={18} color={colors.foreground} />
+        <AppIcon name={icon} size={18} color={active ? colors.foreground : colors.background} />
       </View>
-      <Text style={[styles.cardValue, { color: colors.foreground }]}>
+      <Text style={[styles.cardValue, { color: active ? colors.foreground : colors.background }]}>
         {value}
       </Text>
-    </View>
+    </Pressable>
   );
 }
 
@@ -179,6 +184,7 @@ export function AgentOverviewScreen() {
   const [period, setPeriod] = useState<OverviewPeriod>("week");
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookingTab, setBookingTab] = useState<BookingsFilter>("pending");
+  const [activeMetric, setActiveMetric] = useState("Earnings");
 
   const bookingsQuery = useAgentBookingsQuery(bookingTab);
   const bookings = useMemo(
@@ -199,7 +205,6 @@ export function AgentOverviewScreen() {
         title: "Earnings",
         value: formatNaira(valueFor(metrics?.earnings)),
         icon: "money" as const,
-        highlight: true,
       },
       {
         title: "Bookings",
@@ -231,13 +236,12 @@ export function AgentOverviewScreen() {
     void bookingsQuery.refetch();
   };
 
+  const displayName = firstName(profileQuery.data?.name ?? user?.name) || "Agent";
+
   const listHeader = (
     <View style={styles.headerBlock}>
       <Text style={[styles.greeting, { color: colors.foreground }]}>
-        {greeting()}
-      </Text>
-      <Text style={[styles.name, { color: colors.primary }]}>
-        {firstName(user?.name)} 😊
+        {greeting()}, <Text style={[styles.name, { color: colors.primary }]}>{displayName}</Text> 😊
       </Text>
 
       <View style={styles.overviewHeader}>
@@ -286,12 +290,22 @@ export function AgentOverviewScreen() {
 
       <View style={styles.grid}>
         {cards.slice(0, 2).map((c) => (
-          <MetricCard key={c.title} {...c} />
+          <MetricCard
+            key={c.title}
+            {...c}
+            active={activeMetric === c.title}
+            onPress={() => setActiveMetric(c.title)}
+          />
         ))}
       </View>
       <View style={[styles.grid, { marginTop: 10 }]}>
         {cards.slice(2).map((c) => (
-          <MetricCard key={c.title} {...c} />
+          <MetricCard
+            key={c.title}
+            {...c}
+            active={activeMetric === c.title}
+            onPress={() => setActiveMetric(c.title)}
+          />
         ))}
       </View>
 
@@ -312,14 +326,6 @@ export function AgentOverviewScreen() {
       </View>
     </View>
   );
-
-  if (overviewQuery.isLoading && !overviewQuery.data) {
-    return (
-      <View style={[styles.centered, { backgroundColor: colors.background }]}>
-        <LoadingSpinner />
-      </View>
-    );
-  }
 
   return (
     <View style={[styles.wrap, { backgroundColor: colors.background }]}>
@@ -376,19 +382,13 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   headerBlock: { gap: spacing.sm, marginBottom: spacing.sm },
-  centered: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
   greeting: {
     fontSize: 24,
     fontWeight: "500",
   },
   name: {
     fontSize: 24,
-    fontWeight: "500",
-    marginBottom: spacing.md,
+    fontWeight: "600",
   },
   overviewHeader: {
     flexDirection: "row",

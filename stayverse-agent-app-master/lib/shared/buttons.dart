@@ -176,10 +176,12 @@ class AppBtn extends StatelessWidget {
     );
 
     Widget button = TextButton(
-      onPressed: () {
-        onPressed?.call();
-        HapticsFeedbackService.lightImpact();
-      },
+      onPressed: onPressed == null
+          ? null
+          : () {
+              onPressed!.call();
+              HapticsFeedbackService.lightImpact();
+            },
       style: style,
       child: DefaultTextStyle(
         style: DefaultTextStyle.of(context).style.copyWith(color: textColor),
