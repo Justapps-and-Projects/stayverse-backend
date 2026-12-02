@@ -1,0 +1,32 @@
+
+> stay-verse@0.0.1 test
+> jest --runInBand payments-checkout.spec.ts paystack-checkout.spec.ts
+
+FAIL src/modules/payments/service/payments-checkout.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module 'src/modules/user/schemas/user.schema' from 'modules/payments/service/payments.service.ts'
+
+    Require stack:
+      modules/payments/service/payments.service.ts
+      modules/payments/service/payments-checkout.spec.ts
+
+       8 |
+       9 | import { PaystackService } from '../service/paystack.service';
+    > 10 | import { User, UserDocument } from 'src/modules/user/schemas/user.schema';
+         | ^
+      11 | import { Agent, AgentDocument } from 'src/modules/agent/schemas/agent.schema';
+      12 | import { PaymentEscrow, PaymentEscrowDocument } from '../schema/payment-escrow.schema';
+      13 | import { PaymentTransaction, PaymentTransactionDocument } from '../schema/payment-transaction.schema';
+
+      at Resolver._throwModNotFoundError (../../../../../Users/admin/Desktop/STAYVERSE/stayverse-backend-main/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (modules/payments/service/payments.service.ts:10:1)
+      at Object.<anonymous> (modules/payments/service/payments-checkout.spec.ts:1:1)
+
+PASS src/modules/payments/service/paystack-checkout.spec.ts
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        498.408 s
+Ran all test suites matching /payments-checkout.spec.ts|paystack-checkout.spec.ts/i.

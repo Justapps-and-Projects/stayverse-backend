@@ -1,0 +1,31 @@
+[
+  {
+    "path": "/health",
+    "httpStatus": 200,
+    "seconds": 0.62,
+    "response": {
+      "statusCode": 200,
+      "message": "Request successful",
+      "data": {
+        "status": "ok",
+        "service": "stayverse-backend"
+      },
+      "error": null
+    }
+  },
+  {
+    "path": "/apartment?limit=1&page=1",
+    "httpStatus": 200,
+    "seconds": 0.94,
+    "applicationStatus": 200,
+    "hasError": false,
+    "payloadType": "dict",
+    "payloadKeys": [
+      "apartments",
+      "pagination"
+    ],
+    "arrayCounts": {
+      "apartments": 1
+    }
+  }
+]

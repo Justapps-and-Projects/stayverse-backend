@@ -1,0 +1,18 @@
+{
+  "service": "stayverse-backend-v2",
+  "serviceId": "srv-dbjheds9v7es73a44pgg",
+  "deployId": "dep-dc89edijnfac73e7pur0",
+  "deployUrl": "https://dashboard.render.com/web/srv-dbjheds9v7es73a44pgg/deploys/dep-dc89edijnfac73e7pur0",
+  "liveUrl": "https://stayverse-backend-v2.onrender.com",
+  "commit": "c7d3d0b2080f7b375ae54365ded32ed2754b0048",
+  "releaseBranch": "codex/render-checkout-fix",
+  "status": "Deploy succeeded | Live",
+  "duration": "1m 59s",
+  "liveAtObserved": "2026-12-02 23:11:58 GMT+1",
+  "trigger": "Owner manually deployed via Dashboard",
+  "verification": "Agent observed Render status and exact commit in Firefox; independent HTTP checks saved in live-api-check.json",
+  "firebaseInitialized": true,
+  "mongooseInitialized": true,
+  "mainChanged": false,
+  "livePaymentTest": "NOT EXECUTED"
+}

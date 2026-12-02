@@ -14,7 +14,7 @@ Target device reported: Samsung A03s. Android source is Flutter; Expo remains th
 
 Automated checks use synthetic local files and mocked network/payment providers. No real bookings, transfers, registrations or payment charges were performed. Evidence is in `docs/mobile/evidence/device-feedback-fixes/`. APK signature verification does not establish physical-device behavior.
 
-The checkout server changes require deployment to the Render backend before the live customer-creation blocker can change. A new APK alone cannot update the server. Existing production integration credentials and provider readiness are not proved by unit tests.
+The checkout server patch is now deployed to Render as commit `c7d3d0b2080f7b375ae54365ded32ed2754b0048`. Render Live status, exact source and independent health/listings API checks are recorded in RENDER_CHECKOUT_DEPLOYMENT.md. Live authenticated payment/provider behavior still requires owner device verification; no real transaction was performed by the agent.
 
 Automated results: User Flutter 24 tests passed; Agent Flutter 27 tests passed; both analyzers report no issues. The isolated backend checkout patch builds and passes 13 tests.
 

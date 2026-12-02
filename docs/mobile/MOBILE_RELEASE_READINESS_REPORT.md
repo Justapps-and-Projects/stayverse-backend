@@ -118,3 +118,8 @@ Google login, Agent apartment video and Indoor Chef/Elevator are implemented in 
 ## Samsung A03s feedback follow-up
 
 User1.0.45+45 / Agent1.0.54+54 are the new Android testing targets. See ANDROID_DEVICE_FEEDBACK_FIXES.md for the fixes, current build status and retest checklist. User 24 and Agent 27 tests and both analyzers pass; the isolated backend checkout patch builds and passes 13 tests. Live checkout requires server deployment. No physical-device or financial execution is inferred from these checks.
+
+
+## Checkout backend deployment verified
+
+The isolated production-based checkout patch is Live on Render at commit `c7d3d0b2080f7b375ae54365ded32ed2754b0048`. Both health and the database-backed apartment listing read return HTTP/application status 200. The 13 checkout tests pass. No live payment was made. Main remains unchanged; future redeployments must select this exact release until it is separately approved for main. See RENDER_CHECKOUT_DEPLOYMENT.md.

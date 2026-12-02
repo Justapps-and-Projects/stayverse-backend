@@ -1,0 +1,12 @@
+
+> stay-verse@0.0.1 test
+> jest --runInBand payments-checkout.spec.ts paystack-checkout.spec.ts
+
+PASS src/modules/payments/service/paystack-checkout.spec.ts (447.136 s)
+PASS src/modules/payments/service/payments-checkout.spec.ts (279.55 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        736.742 s
+Ran all test suites matching /payments-checkout.spec.ts|paystack-checkout.spec.ts/i.

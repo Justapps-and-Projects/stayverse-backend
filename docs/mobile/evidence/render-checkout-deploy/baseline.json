@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/health",
+    "error": "timeout"
+  },
+  {
+    "path": "/apartment?limit=1&page=1",
+    "httpStatus": 200,
+    "responseKeys": [
+      "statusCode",
+      "message",
+      "data",
+      "error"
+    ]
+  }
+]

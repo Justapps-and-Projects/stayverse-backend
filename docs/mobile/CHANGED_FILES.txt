@@ -9,6 +9,7 @@ docs/mobile/MOBILE_RELEASE_READINESS_REPORT.md
 docs/mobile/MOBILE_SOURCE_MAP.md
 docs/mobile/MOBILE_STABILISATION_AUDIT.md
 docs/mobile/MOBILE_TEST_MATRIX.md
+docs/mobile/RENDER_CHECKOUT_DEPLOYMENT.md
 docs/mobile/evidence/agent-eas-history.json
 docs/mobile/evidence/agent-expo-candidate-aab.json
 docs/mobile/evidence/agent-expo-candidate-apk.json
@@ -58,6 +59,12 @@ docs/mobile/evidence/flutter-feature-builds/user-apk.json
 docs/mobile/evidence/flutter-feature-builds/user-payload.json
 docs/mobile/evidence/flutter-feature-builds/user-tests.log
 docs/mobile/evidence/release-artifacts.json
+docs/mobile/evidence/render-checkout-deploy/baseline.json
+docs/mobile/evidence/render-checkout-deploy/build.log
+docs/mobile/evidence/render-checkout-deploy/live-api-check.json
+docs/mobile/evidence/render-checkout-deploy/render-deployment.json
+docs/mobile/evidence/render-checkout-deploy/tests-before-jest-path-fix.log
+docs/mobile/evidence/render-checkout-deploy/tests.log
 docs/mobile/evidence/source-review-markers.json
 docs/mobile/evidence/stayverse-agent-analysis-final.txt
 docs/mobile/evidence/stayverse-agent-analysis.txt
