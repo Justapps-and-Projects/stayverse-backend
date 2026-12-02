@@ -1,0 +1,20 @@
+
+> stay-verse@0.0.1 test
+> jest --runInBand apartment-upload.pipe.spec.ts
+
+PASS src/common/pipes/apartment-upload.pipe.spec.ts (58.029 s)
+  apartment video validation
+    ✓ rejects multiple videos before probing or uploading (48 ms)
+    ✓ accepts exactly 42 seconds (60 ms)
+    ✓ rejects duration 42.01 (4 ms)
+    ✓ rejects duration 0 (5 ms)
+    ✓ rejects duration NaN (5 ms)
+    ✓ rejects audio disguised as video (6 ms)
+    ✓ rejects unsupported types and oversized files (7 ms)
+    ✓ rejects unparseable media (6 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        58.615 s, estimated 248 s
+Ran all test suites matching /apartment-upload.pipe.spec.ts/i.

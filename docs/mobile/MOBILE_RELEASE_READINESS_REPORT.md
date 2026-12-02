@@ -109,3 +109,7 @@ Branch push succeeded. Draft [PR #1](https://github.com/Justapps-and-Projects/st
 ## H. Release decision
 
 **Flutter User Android: BLOCKED. Flutter Agent Android: BLOCKED. Expo User iOS: BLOCKED. Expo Agent iOS: BLOCKED.** Mandatory installation/authentication/business/device gates remain untested, provider health is incomplete and iOS owner signing is pending. Android candidates may be inspected in a controlled validation environment after checking their intended signing path; that does not satisfy product readiness. No app is READY FOR RELEASE.
+
+## Subsequent Flutter feature implementation
+
+Google login, Agent apartment video and Indoor Chef/Elevator are implemented in the selected Android source folders. The new feature-testing versions are User1.0.44+44 and Agent1.0.53+53. See FLUTTER_ANDROID_FEATURE_TEST_BUILDS.md for final build artifacts and checks; older artifact tables above remain historical evidence. End-to-end provider/device gates are not implied passed by this update.

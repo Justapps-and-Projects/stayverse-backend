@@ -1,0 +1,9 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.44-44.apk",
+  "scope": "Compiled string presence only; not runtime validation",
+  "checks": {
+    "googleButton": true,
+    "productionAPI": true,
+    "existingWebOAuthClient": true
+  }
+}

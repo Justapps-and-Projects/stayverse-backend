@@ -1,0 +1,18 @@
+[
+  {
+    "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.44-44.apk",
+    "scope": "Narrow bundled client .env checks; not a full security audit",
+    "forbiddenKeyNames": [],
+    "privateCredentialMarkerDetected": false,
+    "streamSecretShapedValue": false,
+    "status": "PASS"
+  },
+  {
+    "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.53-53.apk",
+    "scope": "Narrow bundled client .env checks; not a full security audit",
+    "forbiddenKeyNames": [],
+    "privateCredentialMarkerDetected": false,
+    "streamSecretShapedValue": false,
+    "status": "PASS"
+  }
+]

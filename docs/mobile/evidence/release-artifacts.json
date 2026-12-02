@@ -2,8 +2,8 @@
   "date": "2026-12-02",
   "productionReady": false,
   "sourceBranch": "fix/mobile-stabilisation-release-readiness",
-  "sourceCheckpoint": "e8eb9a97840e91046eb85495ac5ef7e4263f27c0",
-  "sourceState": "Candidates were built from dirty working trees. The checkpoint preserves mobile source, but is not the exact immutable input commit for every binary. A clean CI/store build is still required.",
+  "sourceCheckpoint": "0f3fb4f0fc07f53ecad2a1b26ca326ff2ad9985e",
+  "sourceState": "Feature source is committed. Builds used the working tree plus locally generated client settings; unrelated private/environment and other project changes remain outside the branch commits. Do not treat the Git hash alone as a complete private-input snapshot.",
   "artifacts": [
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-expo-2.0.3-51.aab",
@@ -25,7 +25,8 @@
       "playProcessing": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": false,
-      "disposition": "Historical Expo Android experiment; excluded from selected Android release"
+      "disposition": "Historical Expo Android experiment; excluded from selected Android release",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-expo-2.0.3-51.apk",
@@ -51,7 +52,8 @@
       "functionalValidation": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": false,
-      "disposition": "Historical Expo Android experiment; excluded from selected Android release"
+      "disposition": "Historical Expo Android experiment; excluded from selected Android release",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.51-51.aab",
@@ -72,7 +74,8 @@
       "playProcessing": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": true,
-      "disposition": "Selected Flutter Android candidate; feature parity incomplete"
+      "disposition": "Selected Flutter Android candidate; feature parity incomplete",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.51-51.apk",
@@ -95,7 +98,8 @@
       "functionalValidation": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": true,
-      "disposition": "Selected Flutter Android candidate; feature parity incomplete"
+      "disposition": "Selected Flutter Android candidate; feature parity incomplete",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-expo-2.0.3-51.aab",
@@ -117,7 +121,8 @@
       "playProcessing": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": false,
-      "disposition": "Historical Expo Android experiment; excluded from selected Android release"
+      "disposition": "Historical Expo Android experiment; excluded from selected Android release",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-expo-2.0.3-51.apk",
@@ -143,7 +148,8 @@
       "functionalValidation": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": false,
-      "disposition": "Historical Expo Android experiment; excluded from selected Android release"
+      "disposition": "Historical Expo Android experiment; excluded from selected Android release",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.43-43.aab",
@@ -164,7 +170,8 @@
       "playProcessing": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": true,
-      "disposition": "Selected Flutter Android candidate; feature parity incomplete"
+      "disposition": "Selected Flutter Android candidate; feature parity incomplete",
+      "isLatestTestingAPK": false
     },
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.43-43.apk",
@@ -187,7 +194,72 @@
       "functionalValidation": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": true,
-      "disposition": "Selected Flutter Android candidate; feature parity incomplete"
+      "disposition": "Selected Flutter Android candidate; feature parity incomplete",
+      "isLatestTestingAPK": false
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.44-44.apk",
+      "size": 97857205,
+      "sha256": "dc60b2854679753b0a28a420c7ae287c459ada2be6b931fea795bac8cedfbf88",
+      "package": "com.stayversepro.app",
+      "versionCode": 44,
+      "versionName": "1.0.44",
+      "certificateSHA256": "bfd67ee0cb593ab46bc4c1951d1f3f294bb9845128764989cdc6f1ae3665530d",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [],
+      "structuralStatus": "PASS",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false,
+      "selectedAndroidSource": true,
+      "isLatestTestingAPK": true,
+      "sourceDirectory": "/Users/admin/Desktop/STAYVERSE/stayverse-user-app-master",
+      "featureSourceCommits": [
+        "788b39634",
+        "f8c7b587e",
+        "0f3fb4f0f"
+      ],
+      "privateClientConfiguration": "Generated locally, excluded from Git",
+      "disposition": "Signed Flutter testing APK; live integration/device validation pending",
+      "buildEvidence": "Signed APK recovered after tool restart; native exit log unavailable; structural and compiled-payload checks PASS"
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.53-53.apk",
+      "size": 97566296,
+      "sha256": "6d7291a261dba309e7b0c1a60a8a489cc7dcfcffea7441ab6aaa9aaaf806eaa9",
+      "package": "com.stayverse.agent.app",
+      "versionCode": 53,
+      "versionName": "1.0.53",
+      "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [],
+      "structuralStatus": "PASS",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false,
+      "selectedAndroidSource": true,
+      "isLatestTestingAPK": true,
+      "sourceDirectory": "/Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master",
+      "featureSourceCommits": [
+        "788b39634",
+        "f8c7b587e",
+        "0f3fb4f0f"
+      ],
+      "privateClientConfiguration": "Generated locally, excluded from Git",
+      "disposition": "Signed Flutter testing APK; live integration/device validation pending",
+      "buildEvidence": "Native build exit0 and retained log"
     }
   ],
   "cloudBuilds": [
@@ -243,5 +315,9 @@
     "androidAgent": "stayverse-agent-app-master",
     "iosUser": "stayverse-expo/apps/user-app",
     "iosAgent": "stayverse-expo/apps/agent-app"
+  },
+  "latestTestingAPKVersions": {
+    "user": "1.0.44+44",
+    "agent": "1.0.53+53"
   }
 }

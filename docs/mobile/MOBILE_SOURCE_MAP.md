@@ -9,19 +9,18 @@ This is the user's authoritative selection as of 2 December 2026. Do not select 
 | iOS User IPA | `stayverse-expo/apps/user-app/` | production EAS iOS build from that directory |
 | iOS Agent IPA | `stayverse-expo/apps/agent-app/` | production EAS iOS build from that directory |
 
-## Android feature parity findings
+## Android feature parity update
 
-This inspection does not establish that all earlier requests are implemented in Flutter.
+Google login, Agent apartment video and the requested amenities are now implemented in the Flutter sources; see `FLUTTER_ANDROID_FEATURE_TEST_BUILDS.md` for this change's checks, artifacts and remaining live-provider gates.
 
-- Google sign-in buttons remain commented out in both Flutter login pages. User has an older Google service; Agent has no corresponding Google sign-in dependency in pubspec. A working Android token/backend exchange and centered accessible buttons still need implementation and real-device verification.
-- Agent apartment creation has image picking but no apartment-video field, upload or duration validation. One video with a maximum duration of42seconds remains to be ported and verified end to end.
-- Agent amenities currently include Swimming Pool and Lift, but not Indoor Chef or Elevator by those names. Preserve existing saved values while adding the requested choices.
-- Agent apartment state/request carries a manual address; transport/backend acceptance and stale place-ID behavior still require targeted checks and live testing in a safe environment.
-- Both Flutter apps already have GIF splash/loading components, but equivalence to the newly attached assets has not been verified. Chat layout parity has not been visually validated.
-- Startup, endpoint, release-signing, optional-initialization and earlier authentication fixes exist in Flutter and passed the documented automated checks. This does not establish complete login/onboarding/recovery/business functionality.
+- Both Flutter login screens have active centered Google buttons. Native ID tokens are exchanged at the role-specific backend endpoint, then passed through the existing session validation/persistence path. Cancellation and missing tokens fail safely.
+- Agent apartment creation supports one optional MP4/MOV, up to42seconds and50MB, with native duration/size checks, preview, replace/remove and multipart upload. Existing-listing video editing is outside this change.
+- Indoor Chef and Elevator are available alongside Swimming Pool and retained Lift data, including preview icons.
+- Manual address acceptance, the exact attached splash/loader equivalence and chat visual parity retain the earlier audit's pending runtime/visual checks; these are not silently claimed complete by the new feature tests.
+- Live Google OAuth certificate registration and video backend deployment/storage health require confirmation before end-to-end testing can pass. No mock production authentication/upload was added.
 
 ## Existing Android candidates
 
-User: Flutter1.0.43+43. Agent: Flutter1.0.51+51. These were generated from the correct Flutter folders and signed with certificates matching the respective prior Flutter APKs. They predate completion of the feature gaps above. No unchanged rebuild was performed merely to relabel them.
+Previous candidates: User Flutter1.0.43+43 and Agent Flutter1.0.51+51. Updated feature test builds are User1.0.44+44 and Agent1.0.53+53, with final status in the feature build report. These were generated from the correct Flutter folders and signed with certificates matching the respective prior Flutter APKs. The previous candidates predate these feature additions and are retained as history. The new feature builds must be used for the requested tests.
 
 Exact paths, sizes and SHA-256 are in `evidence/release-artifacts.json` and the release report. `release-artifacts/reports/ANDROID_RELEASES.md` lists only the selected Flutter outputs. Expo Android binaries remain historical experimental outputs and are not approved Android deliverables. iOS source changes must remain aligned with Android behavior through explicit implementation in each framework.

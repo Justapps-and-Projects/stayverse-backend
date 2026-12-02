@@ -1,0 +1,23 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/production_environment_test.dart
+00:00 +0: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/production_environment_test.dart: compiled production configuration uses the replacement HTTPS API
+00:00 +1: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart
+00:09 +1: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional service success is reported
+00:09 +2: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional plugin failure does not propagate into startup
+00:09 +3: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: a hung optional service releases startup at its deadline
+00:09 +4: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/widget_test.dart
+00:19 +4: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/widget_test.dart: apartment amenities include requested options while preserving Lift
+00:20 +5: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart
+00:39 +5: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: accepts 42 seconds exactly and rejects even one millisecond longer
+00:40 +6: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: rejects unsupported/empty/oversize uploads, accepts MOV and 50 MB boundary
+00:40 +7: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: replace/remove keep only one optional video without clearing photos or amenities
+00:40 +8: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: multipart adds exactly one video alongside images and manual address
+00:40 +9: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart
+01:09 +9: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: cancelled account chooser does not return credentials
+01:10 +10: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: native cancellation is silent
+01:10 +11: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: missing Google ID token cannot authenticate
+01:10 +12: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: Google token is exchanged at the role-specific backend endpoint
+01:11 +13: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: blank ID tokens are rejected before a backend call
+01:12 +14: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_picker_test.dart
+01:47 +14: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_picker_test.dart: video selection blocks the form until a cancelled chooser completes
+01:57 +15: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_picker_test.dart: chooser failure releases the form and allows another attempt
+01:58 +16: All tests passed!

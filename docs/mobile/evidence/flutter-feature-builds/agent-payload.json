@@ -1,0 +1,13 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.53-53.apk",
+  "scope": "Compiled string presence only; not runtime validation",
+  "checks": {
+    "googleButton": true,
+    "productionAPI": true,
+    "existingWebOAuthClient": true,
+    "singleVideo": true,
+    "indoorChef": true,
+    "elevator": true,
+    "pendingVideoGuard": true
+  }
+}
