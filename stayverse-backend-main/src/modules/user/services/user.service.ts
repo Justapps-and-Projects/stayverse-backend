@@ -21,6 +21,7 @@ import { FilterUsersDto } from '../dto/filter-users.dto';
 import { StreamChat } from "stream-chat";
 import { STREAM_CLIENT } from 'src/common/providers/stream.provider';
 import { DojahService } from 'src/common/providers/dojah.service';
+import { verifiedNinProfile } from 'src/common/providers/nin-verification';
 
 
 dayjs.extend(utc);
@@ -206,20 +207,12 @@ export class UserService {
   async verifyNinAndSelfie(userId: string, dto) {
     const response = await this.dojahService.verifyNinWithSelfie(dto.nin, dto.selfie);
 
-    const verifiedData = response.entity;
-    if (
-      verifiedData.nin !== dto.nin ||
-      (dto.firstName && verifiedData.first_name?.toLowerCase() !== dto.firstName.toLowerCase()) ||
-      (dto.lastName && verifiedData.last_name?.toLowerCase() !== dto.lastName.toLowerCase())
-    ) {
-      throw new BadRequestException('User input does not match NIN records');
-    }
+    const profile = verifiedNinProfile(response, dto);
     return this.userModel.findByIdAndUpdate(
       userId,
       {
         kycStatus: KycStatus.VERIFIED,
-        first_name: verifiedData.first_name,
-        last_name: verifiedData.last_name,
+        ...profile,
       },
       { new: true },
     );
