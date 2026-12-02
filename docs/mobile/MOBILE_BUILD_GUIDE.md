@@ -2,7 +2,7 @@
 
 ## Choose the actual implementation
 
-Do not mix artifacts or signing identities between Flutter and Expo. Legacy `builds/*-latest.apk` are Flutter 1.0.x files; current Expo releases are 2.0.x. Android User is `com.stayversepro.app`, Agent `com.stayverse.agent.app`; iOS User is `com.stayverse.app`, Agent `com.stayverse.agent.app`. Both can coexist because IDs differ. Confirm Play/App Store records against these identifiers before submission. Do not rename an ID to work around an upgrade error.
+Do not mix artifacts or signing identities between Flutter and Expo. Legacy `builds/*-latest.apk` are Flutter 1.0.x files; current Expo releases are 2.0.x. Android User is `com.stayversepro.app`, Agent `com.stayverse.agent.app`; iOS User is `com.stayverse.app`, Agent `com.stayverse.agent.app`. User and Agent can coexist because their IDs differ. Expo and Flutter of the same app share an ID, so their signing and upgrade path must be verified. Confirm Play/App Store records against these identifiers before submission. Do not rename an ID to work around an upgrade error.
 
 Current planned Expo release: 2.0.3, Android code 51 for both; iOS Agent 17/User 16. EAS excludes generated native folders and regenerates them from app.config using Expo CNG; keep locally generated native versions aligned when those folders are present. Run `node scripts/check-mobile-release-config.cjs` before upload. Choose the next unused store build number if another release has since been uploaded.
 

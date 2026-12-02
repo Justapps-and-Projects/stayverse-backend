@@ -1,0 +1,20 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-expo-2.0.3-51.aab",
+  "size": 110157962,
+  "sha256": "6598d80986cecf3c87fa7c3e395a0b8bfff1096dfedf7680a2508b09798a828e",
+  "zipIntegrity": true,
+  "jarSignatureVerified": true,
+  "certificateSHA256": "15333e2b91c730b3519827e5de355199981cae0733c33f79d03a3439e7bdf6fb",
+  "matchesCompanionAPKCertificate": true,
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "version": "2.0.3",
+  "build": 51,
+  "versionEvidence": "EAS metadata, source and companion APK; bundle manifest not independently decoded",
+  "playProcessing": "NOT EXECUTED",
+  "productionReady": false
+}

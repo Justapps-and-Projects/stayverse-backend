@@ -1,0 +1,24 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-expo-2.0.3-51.apk",
+  "size": 169059912,
+  "sha256": "ef410f88cf6a254d43d8a04fd42a8aac7fefb0990cd445d770c32ab7c8d03512",
+  "package": "com.stayverse.agent.app",
+  "versionCode": 51,
+  "versionName": "2.0.3",
+  "certificateSHA256": "64507e7d15564b9e96107afc748d851a642dcceb738741cffdc11cb4d33e0b95",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "unalignedLibraries": [],
+  "failures": [
+    "signing continuity could not be established"
+  ],
+  "structuralStatus": "FAIL",
+  "installation": "NOT EXECUTED",
+  "startup": "NOT EXECUTED",
+  "functionalValidation": "NOT EXECUTED",
+  "productionReady": false
+}
