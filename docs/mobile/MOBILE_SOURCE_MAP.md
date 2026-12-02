@@ -24,3 +24,6 @@ Google login, Agent apartment video and the requested amenities are now implemen
 Previous candidates: User Flutter1.0.43+43 and Agent Flutter1.0.51+51. Updated feature test builds are User1.0.44+44 and Agent1.0.53+53, with final status in the feature build report. These were generated from the correct Flutter folders and signed with certificates matching the respective prior Flutter APKs. The previous candidates predate these feature additions and are retained as history. The new feature builds must be used for the requested tests.
 
 Exact paths, sizes and SHA-256 are in `evidence/release-artifacts.json` and the release report. `release-artifacts/reports/ANDROID_RELEASES.md` lists only the selected Flutter outputs. Expo Android binaries remain historical experimental outputs and are not approved Android deliverables. iOS source changes must remain aligned with Android behavior through explicit implementation in each framework.
+
+
+Device-feedback follow-up: User1.0.45+45 and Agent1.0.54+54 address keyboard sizing, Agent photo preview/post, withdrawal feedback and User booking checkout. See ANDROID_DEVICE_FEEDBACK_FIXES.md for current validation and artifact availability. User44/Agent53 above are historical feature candidates.

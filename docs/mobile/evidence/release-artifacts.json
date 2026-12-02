@@ -2,8 +2,8 @@
   "date": "2026-12-02",
   "productionReady": false,
   "sourceBranch": "fix/mobile-stabilisation-release-readiness",
-  "sourceCheckpoint": "0f3fb4f0fc07f53ecad2a1b26ca326ff2ad9985e",
-  "sourceState": "Feature source is committed. Builds used the working tree plus locally generated client settings; unrelated private/environment and other project changes remain outside the branch commits. Do not treat the Git hash alone as a complete private-input snapshot.",
+  "sourceCheckpoint": "c9bfb440653eea90618820fa431ff222365e1e6c",
+  "sourceState": "Phone-test source fixes are committed. APKs use locally generated client settings and signing files excluded from Git; unrelated local changes remain outside the commits.",
   "artifacts": [
     {
       "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-expo-2.0.3-51.aab",
@@ -218,7 +218,7 @@
       "functionalValidation": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": true,
-      "isLatestTestingAPK": true,
+      "isLatestTestingAPK": false,
       "sourceDirectory": "/Users/admin/Desktop/STAYVERSE/stayverse-user-app-master",
       "featureSourceCommits": [
         "788b39634",
@@ -250,7 +250,7 @@
       "functionalValidation": "NOT EXECUTED",
       "productionReady": false,
       "selectedAndroidSource": true,
-      "isLatestTestingAPK": true,
+      "isLatestTestingAPK": false,
       "sourceDirectory": "/Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master",
       "featureSourceCommits": [
         "788b39634",
@@ -260,6 +260,72 @@
       "privateClientConfiguration": "Generated locally, excluded from Git",
       "disposition": "Signed Flutter testing APK; live integration/device validation pending",
       "buildEvidence": "Native build exit0 and retained log"
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.45-45.apk",
+      "size": 97939129,
+      "sha256": "e95f06dd72b5b21045dfc09ede67814e619c17f4d1f4476436aa89065635c8f1",
+      "package": "com.stayversepro.app",
+      "versionCode": 45,
+      "versionName": "1.0.45",
+      "certificateSHA256": "bfd67ee0cb593ab46bc4c1951d1f3f294bb9845128764989cdc6f1ae3665530d",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [],
+      "structuralStatus": "PASS",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false,
+      "selectedAndroidSource": true,
+      "isLatestTestingAPK": true,
+      "sourceDirectory": "/Users/admin/Desktop/STAYVERSE/stayverse-user-app-master",
+      "featureSourceCommits": [
+        "788b39634",
+        "f8c7b587e",
+        "0f3fb4f0f",
+        "c9bfb4406"
+      ],
+      "privateClientConfiguration": "Generated locally, excluded from Git",
+      "disposition": "Signed Flutter testing APK; Samsung A03s and live integration retest pending",
+      "buildEvidence": "Native build exit 0 and retained log; structural verification PASS"
+    },
+    {
+      "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.54-54.apk",
+      "size": 97582676,
+      "sha256": "2cdb018846512f65fa4adbf6a30a7f4ddde2bbf63335557f7db7f79d1d1869ff",
+      "package": "com.stayverse.agent.app",
+      "versionCode": 54,
+      "versionName": "1.0.54",
+      "certificateSHA256": "83144922dc6c589d6b72d38b95a5e50d81a1e3f01e64cf6646553483830d1ba6",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "unalignedLibraries": [],
+      "failures": [],
+      "structuralStatus": "PASS",
+      "installation": "NOT EXECUTED",
+      "startup": "NOT EXECUTED",
+      "functionalValidation": "NOT EXECUTED",
+      "productionReady": false,
+      "selectedAndroidSource": true,
+      "isLatestTestingAPK": true,
+      "sourceDirectory": "/Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master",
+      "featureSourceCommits": [
+        "788b39634",
+        "f8c7b587e",
+        "0f3fb4f0f",
+        "c9bfb4406"
+      ],
+      "privateClientConfiguration": "Generated locally, excluded from Git",
+      "disposition": "Signed Flutter testing APK; Samsung A03s and live integration retest pending",
+      "buildEvidence": "Native build exit 0 and retained log; structural verification PASS"
     }
   ],
   "cloudBuilds": [

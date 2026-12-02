@@ -1,0 +1,35 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/production_environment_test.dart
+00:00 +0: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/production_environment_test.dart: compiled production configuration uses the replacement HTTPS API
+00:00 +1: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart
+00:07 +1: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart: (setUpAll)
+00:07 +1: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart: stale verification cannot overwrite the newly selected bank account
+00:07 +2: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart: changing account input invalidates confirmation
+00:07 +3: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart: server KYC refusal is visible and never treated as a successful withdrawal
+00:07 +4: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart: confirmation sends a single request while a previous one is pending
+00:07 +5: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/withdrawal_feedback_test.dart: (tearDownAll)
+00:07 +5: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart
+00:13 +5: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart: optional service success is reported
+00:13 +6: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart: optional plugin failure does not propagate into startup
+00:13 +7: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/optional_startup_test.dart: a hung optional service releases startup at its deadline
+00:13 +8: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/login_interceptor_test.dart
+00:19 +8: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/login_interceptor_test.dart: login uses the backend contract and preserves password bytes
+00:19 +9: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/login_interceptor_test.dart: invalid credentials propagate as 401 without retrying authentication
+00:20 +10: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart
+00:24 +10: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: existing funds go straight to booking without creating another checkout
+00:24 +11: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: top-up must be verified and reflected in wallet before booking
+00:24 +12: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: failed checkout initialization cannot book
+00:24 +13: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: cancelled checkout cannot verify or book
+00:24 +14: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: failed verification cannot book
+00:24 +15: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: delayed wallet credit stops instead of charging or booking again
+00:24 +16: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: missing wallet data cannot initialize payment
+00:24 +17: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/wallet_booking_flow_test.dart: duplicate submission does not start a second checkout
+00:24 +18: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/widget_test.dart
+00:29 +18: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/google_login_test.dart
+00:34 +18: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/google_login_test.dart: cancelled account chooser does not return credentials
+00:34 +19: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/google_login_test.dart: native cancellation is silent
+00:34 +20: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/google_login_test.dart: missing Google ID token cannot authenticate
+00:34 +21: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/google_login_test.dart: Google token is exchanged at the role-specific backend endpoint
+00:34 +22: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/google_login_test.dart: blank ID tokens are rejected before a backend call
+00:34 +23: loading /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/keyboard_layout_test.dart
+00:39 +23: /Users/admin/Desktop/STAYVERSE/stayverse-user-app-master/test/keyboard_layout_test.dart: compact keyboard layout keeps fields scrollable and CTA reachable
+00:46 +24: All tests passed!

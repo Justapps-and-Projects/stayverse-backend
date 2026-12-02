@@ -1,0 +1,40 @@
+00:00 +0: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/production_environment_test.dart
+00:00 +0: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/production_environment_test.dart: compiled production configuration uses the replacement HTTPS API
+00:00 +1: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart
+00:06 +1: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart: (setUpAll)
+00:06 +1: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart: stale verification cannot overwrite the newly selected bank account
+00:06 +2: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart: changing account input invalidates confirmation
+00:06 +3: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart: server KYC refusal is visible and never treated as a successful withdrawal
+00:06 +4: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart: confirmation sends a single request while a previous one is pending
+00:06 +5: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/withdrawal_feedback_test.dart: (tearDownAll)
+00:06 +5: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart
+00:10 +5: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional service success is reported
+00:10 +6: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: optional plugin failure does not propagate into startup
+00:10 +7: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/optional_startup_test.dart: a hung optional service releases startup at its deadline
+00:10 +8: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/widget_test.dart
+00:14 +8: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/widget_test.dart: apartment amenities include requested options while preserving Lift
+00:14 +9: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart
+00:18 +9: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: accepts 42 seconds exactly and rejects even one millisecond longer
+00:18 +10: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: rejects unsupported/empty/oversize uploads, accepts MOV and 50 MB boundary
+00:18 +11: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: replace/remove keep only one optional video without clearing photos or amenities
+00:18 +12: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_test.dart: multipart adds exactly one video alongside images and manual address
+00:18 +13: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart
+00:23 +13: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: cancelled account chooser does not return credentials
+00:24 +14: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: native cancellation is silent
+00:24 +15: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: missing Google ID token cannot authenticate
+00:24 +16: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: Google token is exchanged at the role-specific backend endpoint
+00:24 +17: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/google_login_test.dart: blank ID tokens are rejected before a backend call
+00:24 +18: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/draft_photos_test.dart
+00:28 +18: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/draft_photos_test.dart: draft copies survive loss of picker cache and remain uploadable
+00:29 +19: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/draft_photos_test.dart: cleanup never deletes original gallery files
+00:29 +20: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/draft_photos_test.dart: file URI paths are normalized without losing the selected photo
+00:29 +21: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/draft_photos_test.dart: missing photos fail visibly rather than silently posting an incomplete gallery
+00:29 +22: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/draft_photos_test.dart: unsupported photos are rejected before upload
+00:29 +23: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_preview_test.dart
+00:36 +23: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_preview_test.dart: preview retains the selected gallery and Post dispatches its photos
+00:45 +24: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_picker_test.dart
+00:52 +24: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_picker_test.dart: video selection blocks the form until a cancelled chooser completes
+00:57 +25: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/apartment_video_picker_test.dart: chooser failure releases the form and allows another attempt
+00:57 +26: loading /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/keyboard_layout_test.dart
+01:03 +26: /Users/admin/Desktop/STAYVERSE/stayverse-agent-app-master/test/keyboard_layout_test.dart: compact keyboard layout keeps fields scrollable and CTA reachable
+01:13 +27: All tests passed!

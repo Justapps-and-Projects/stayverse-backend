@@ -1,0 +1,13 @@
+{
+  "version": "1.0.45+45",
+  "compiledMarkers": {
+    "Check payment status": true,
+    "Your payment is being confirmed in your wallet.": true,
+    "Withdrawal status is unknown.": true
+  },
+  "clientConfigAssets": [
+    "assets/flutter_assets/.env"
+  ],
+  "newBackendUrlPresent": true,
+  "privateCredentialMarkersAbsent": true
+}

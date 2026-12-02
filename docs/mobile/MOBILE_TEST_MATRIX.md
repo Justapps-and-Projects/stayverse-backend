@@ -275,3 +275,8 @@ Flutter User1.0.43/43 and Agent1.0.51/51 signed APK/AAB builds completed; struct
 ## Subsequent Flutter feature implementation
 
 Google login, Agent apartment video and Indoor Chef/Elevator are implemented in the selected Android source folders. The new feature-testing versions are User1.0.44+44 and Agent1.0.53+53. See FLUTTER_ANDROID_FEATURE_TEST_BUILDS.md for final build artifacts and checks; older artifact tables above remain historical evidence. End-to-end provider/device gates are not implied passed by this update.
+
+
+## Device feedback follow-up
+
+Samsung A03s reported. User 24 and Agent 27 Flutter tests pass; both analyzers are clean. Isolated backend checkout compilation and 13 tests pass. Tests cover compact keyboard viewport, stale bank lookup/withdrawal feedback, photo retention and preview/Post dispatch, and booking checkout sequencing. Physical-device and live payment/withdrawal execution remain unverified. See ANDROID_DEVICE_FEEDBACK_FIXES.md and evidence/device-feedback-fixes/.

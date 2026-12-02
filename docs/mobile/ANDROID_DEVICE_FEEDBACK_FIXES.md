@@ -26,3 +26,7 @@ Automated results: User Flutter 24 tests passed; Agent Flutter 27 tests passed; 
 4. User: choose dates on the compact screen and confirm the full CTA is visible. Check existing-balance booking and cancelled checkout. After backend deployment, use an authorised payment test to confirm checkout, server verification, wallet refresh and booking in sequence.
 
 Physical device and live financial outcomes remain to be verified by the owner.
+
+## Verified testing APKs
+
+User: `/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.45-45.apk` — 97,939,129 bytes; SHA-256 `e95f06dd72b5b21045dfc09ede67814e619c17f4d1f4476436aa89065635c8f1`. Version/package, signature continuity, ZIP, all three ABIs and 16 KB alignment pass. Compiled feature markers and the new backend URL are present. Installation and live workflows are not executed here. Agent: `/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-agent/android/stayverse-agent-flutter-1.0.54-54.apk` — 97,582,676 bytes; SHA-256 `2cdb018846512f65fa4adbf6a30a7f4ddde2bbf63335557f7db7f79d1d1869ff`. Version/package, signing continuity, ZIP, all three ABIs and 16 KB alignment pass. Compiled photo/withdrawal markers and the new backend URL are present. Both native builds exited successfully; the logs are retained.

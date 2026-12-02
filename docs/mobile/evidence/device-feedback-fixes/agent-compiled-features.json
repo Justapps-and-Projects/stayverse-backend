@@ -1,0 +1,13 @@
+{
+  "version": "1.0.54+54",
+  "compiledMarkers": {
+    "A selected photo is unavailable.": true,
+    "Unable to load these photos.": true,
+    "Withdrawal status is unknown.": true
+  },
+  "clientConfigAssets": [
+    "assets/flutter_assets/.env"
+  ],
+  "newBackendUrlPresent": true,
+  "privateCredentialMarkersAbsent": true
+}

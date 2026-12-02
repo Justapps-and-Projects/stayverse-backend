@@ -1,0 +1,21 @@
+{
+  "artifact": "/Users/admin/Desktop/STAYVERSE/release-artifacts/stayverse-user/android/stayverse-user-flutter-1.0.45-45.apk",
+  "size": 97939129,
+  "sha256": "e95f06dd72b5b21045dfc09ede67814e619c17f4d1f4476436aa89065635c8f1",
+  "package": "com.stayversepro.app",
+  "versionCode": 45,
+  "versionName": "1.0.45",
+  "certificateSHA256": "bfd67ee0cb593ab46bc4c1951d1f3f294bb9845128764989cdc6f1ae3665530d",
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "unalignedLibraries": [],
+  "failures": [],
+  "structuralStatus": "PASS",
+  "installation": "NOT EXECUTED",
+  "startup": "NOT EXECUTED",
+  "functionalValidation": "NOT EXECUTED",
+  "productionReady": false
+}
