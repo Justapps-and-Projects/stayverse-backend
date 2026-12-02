@@ -1,3 +1,4 @@
+import 'package:stayverse/shared/keyboard_form_viewport.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
@@ -51,7 +52,8 @@ class _LeaveAReviewPageState extends ConsumerState<LeaveAReviewPage> {
           ),
         ),
       ),
-      body: Column(
+      body: KeyboardFormViewport(
+          child: Column(
         children: [
           const Gap(80),
           Column(
@@ -110,7 +112,7 @@ class _LeaveAReviewPageState extends ConsumerState<LeaveAReviewPage> {
           ),
           const Gap(40),
         ],
-      ),
+      )),
     );
   }
 

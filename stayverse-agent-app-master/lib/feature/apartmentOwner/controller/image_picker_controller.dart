@@ -1,3 +1,5 @@
+import 'dart:async';
+import '../model/data/draft_photos.dart';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,8 @@ import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/view/ui_state/image_picker_ui_state.dart';
 
 import 'apartment_advert_notifier.dart';
+
+final createApartmentPhotoBusy = StateProvider<bool>((ref) => false);
 
 final createApartmentImagePicker =
     StateNotifierProvider<ImagePickerNotifier, List<ImageFile>>((ref) {
@@ -40,54 +44,58 @@ class ImagePickerNotifier extends StateNotifier<List<ImageFile>> {
 
   final ImagePicker _picker = ImagePicker();
 
+  final DraftPhotoStore _store = DraftPhotoStore();
+  bool _picking = false;
+
   Future<void> pickImages() async {
+    if (_picking || state.length >= maxImages) return;
+    _picking = true;
+    final busy = ref.read(createApartmentPhotoBusy.notifier);
+    busy.state = true;
+    final added = <ImageFile>[];
+    String? warning;
     try {
-      if (state.length >= maxImages) return;
-
-      final remainingSlots = maxImages - state.length;
-
-      // Pick multiple images from gallery
-      final List<XFile> pickedFiles = await _picker.pickMultiImage();
-
-      if (pickedFiles.isNotEmpty) {
-        final List<ImageFile> validImages = pickedFiles
-            .where((file) {
-              final ext = file.name.split('.').last.toLowerCase();
-              final validExt = ['jpg', 'png', 'jpeg', 'gif'];
-              return validExt.contains(ext);
-            })
-            .where((file) {
-              final size = File(file.path).lengthSync();
-              return size <= 5 * 1024 * 1024; // 5MB limit
-            })
-            .take(remainingSlots)
-            .map((file) {
-              final size = File(file.path).lengthSync();
-              return ImageFile(
-                path: file.path,
-                size: size,
-                name: file.name,
-              );
-            })
-            .toList();
-
-        final updatedImages = [...state, ...validImages];
-        state = updatedImages;
-
-        // Update apartment advert state (unchanged)
-        final apartmentAdvert = mode == ProviderMode.create
-            ? createApartmentAdvert
-            : editApartmentAdvert;
-
-        ref.read(apartmentAdvert.notifier).updateApartmentImages(updatedImages);
+      final picked = await _picker.pickMultiImage(
+          maxWidth: 1920, maxHeight: 1920, imageQuality: 85);
+      for (final file in picked.take(maxImages - state.length)) {
+        try {
+          added.add(await _store.save(file));
+        } on DraftPhotoException catch (error) {
+          warning = error.message;
+        }
       }
-    } catch (e) {
-      BrimToast.showError('Error picking images: $e');
+      if (!mounted) {
+        for (final image in added) {
+          await _store.remove(image);
+        }
+        return;
+      }
+      final updated = List<ImageFile>.unmodifiable([...state, ...added]);
+      state = updated;
+      final advert = mode == ProviderMode.create
+          ? createApartmentAdvert
+          : editApartmentAdvert;
+      ref.read(advert.notifier).updateApartmentImages(updated);
+      if (warning != null) BrimToast.showHint(warning);
+    } catch (_) {
+      if (mounted) {
+        BrimToast.showError(
+            'Unable to load these photos. Please select them again.');
+      }
+    } finally {
+      _picking = false;
+      if (busy.mounted) busy.state = false;
     }
   }
 
+  void _release(ImageFile image) {
+    unawaited(_store.remove(image).catchError((Object _) {}));
+  }
+
   void removeImage(int index) {
+    final removed = state[index];
     final updatedImages = List<ImageFile>.from(state)..removeAt(index);
+    _release(removed);
     state = updatedImages;
 
     // Update apartment advert state
@@ -98,7 +106,7 @@ class ImagePickerNotifier extends StateNotifier<List<ImageFile>> {
   }
 
   void setApartmentImages(List<ImageFile> images) {
-    final limitedImages = images.take(maxImages).toList();
+    final limitedImages = List<ImageFile>.unmodifiable(images.take(maxImages));
     state = limitedImages;
 
     // Also update the apartment advert state
@@ -106,6 +114,13 @@ class ImagePickerNotifier extends StateNotifier<List<ImageFile>> {
         ? createApartmentAdvert
         : editApartmentAdvert;
     ref.read(apartmentAdvert.notifier).updateApartmentImages(limitedImages);
+  }
+
+  void clearImages() {
+    for (final image in state) {
+      _release(image);
+    }
+    setApartmentImages([]);
   }
 
   bool get isValid => state.length >= minImages && state.length <= maxImages;
@@ -182,9 +197,8 @@ class PickImageNotifier extends StateNotifier<Map<String, ImageFile?>> {
     state = {"profile": null, "cover": null, "featured": null};
   }
 
-
- // For edit mode only
-   void setInitialRemoteImage(String type, String? url) {
+  // For edit mode only
+  void setInitialRemoteImage(String type, String? url) {
     if (url == null || url.isEmpty) return;
     if (mode != ProviderMode.edit) return; // only edit mode loads
 

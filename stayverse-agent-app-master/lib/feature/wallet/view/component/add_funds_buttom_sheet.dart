@@ -51,64 +51,66 @@ class _AddFundsBottomSheetState extends ConsumerState<AddFundsBottomSheet> {
       onTap: () {
         closKeyPad(context);
       },
-      child: Form(
-        key: formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
+      child: SingleChildScrollView(
+        child: Form(
+          key: formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
             ),
-          ),
-          padding: EdgeInsets.only(
-            left: 22,
-            right: 21,
-            top: 16,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
+            padding: EdgeInsets.only(
+              left: 22,
+              right: 21,
+              top: 16,
+              bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
-              ),
-              16.sbH,
+                16.sbH,
 
-              // Title
-              'Add Funds'.txt20(
-                fontWeight: FontWeight.w500,
-                color: AppColors.black,
-              ),
-              32.sbH,
+                // Title
+                'Add Funds'.txt20(
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.black,
+                ),
+                32.sbH,
 
-              AppTextField(
-                hintText: 'Amount',
-                textInputType: TextInputType.number,
-                inputFormatters: [MoneyFormatter()],
-                validator: (value) => Validator.validateMoney(value,
-                    minAllowed: 100, maxAllowed: 1000000),
-                onChanged: (value) {
-                  setState(() {
-                    amount = value;
-                  });
-                },
-              ),
-              50.sbH,
+                AppTextField(
+                  hintText: 'Amount',
+                  textInputType: TextInputType.number,
+                  inputFormatters: [MoneyFormatter()],
+                  validator: (value) => Validator.validateMoney(value,
+                      minAllowed: 100, maxAllowed: 1000000),
+                  onChanged: (value) {
+                    setState(() {
+                      amount = value;
+                    });
+                  },
+                ),
+                50.sbH,
 
-              AppBtn.from(
-                text: 'Continue',
-                expand: true,
-                bgColor: AppColors.primaryyellow,
-                onPressed: _submit,
-              ),
-            ],
+                AppBtn.from(
+                  text: 'Continue',
+                  expand: true,
+                  bgColor: AppColors.primaryyellow,
+                  onPressed: _submit,
+                ),
+              ],
+            ),
           ),
         ),
       ),

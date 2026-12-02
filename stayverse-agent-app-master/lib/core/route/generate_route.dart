@@ -1,3 +1,4 @@
+import 'package:stayvers_agent/feature/apartmentOwner/view/ui_state/apartment_advert_state.dart';
 import 'package:stayvers_agent/feature/Reviews/model/data/review_args.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/view/page/edit_apartment_advert_page.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/view/page/edited_apartment_preview_page.dart';
@@ -165,7 +166,8 @@ class RouteGenerator {
             settings: RouteSettings(name: settings.name), builder: (_) => page);
 
       case NewAdvertPreviewPage.route:
-        const page = NewAdvertPreviewPage();
+        final page = NewAdvertPreviewPage(
+            draft: settings.arguments as ApartmentAdvertState?);
         return CustomMaterialPageRoute(
             settings: RouteSettings(name: settings.name), builder: (_) => page);
 

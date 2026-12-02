@@ -54,39 +54,31 @@ export class PaymentsService {
   // FUND WALLET
   // ----------------------------
   async fundWallet(userId: string, amount: number) {
-    if (amount <= 0) throw new BadRequestException('Invalid amount');
-
-    const user = await this.userModel.findById(userId).select('+customerCode');
-    if (!user) throw new NotFoundException('User not found');
-
-    let customerCode = user.customerCode;
-    if (!customerCode) {
-      const customer = await this.paystackService.createCustomer({
-        first_name: user.firstname,
-        last_name: user.lastname,
-        email: user.email,
-        phone: user.phoneNumber,
-      });
-
-      if (!customer?.customer_code)
-        throw new BadRequestException('Failed to create Paystack customer');
-
-      customerCode = customer.customer_code;
-      user.customerCode = customerCode;
-      await user.save();
+    const kobo = Math.round(amount * 100);
+    if (!Number.isFinite(amount) || amount <= 0 || !Number.isSafeInteger(kobo) ||
+        Math.abs(amount * 100 - kobo) > 0.000001) {
+      throw new BadRequestException('Enter a valid amount with at most two decimal places');
     }
+    const user = await this.userModel.findById(userId);
+    if (!user) throw new NotFoundException('User not found');
+    const email = user.email?.trim().toLowerCase();
+    if (!email) throw new BadRequestException('Add a valid email address before making a payment');
 
+    // Paystack checkout accepts email directly. A separate customer-creation
+    // request (or a customer code from another integration) must not block it.
     const transaction = await this.paystackService.initializeTransaction({
-      email: user.email,
-      amount: amount * 100,
-      customer: customerCode,
+      email,
+      amount: kobo,
     });
+    if (!transaction?.reference || !transaction?.authorization_url) {
+      throw new BadRequestException('Payment checkout is unavailable. Please try again later');
+    }
 
     const exists = await this.txModel.findOne({ reference: transaction.reference });
     if (!exists) {
       await this.txModel.create({
         reference: transaction.reference,
-        amount,
+        amount: kobo / 100,
         type: TransactionType.CREDIT,
         status: TransactionPaymentStatus.PENDING,
         userId: new Types.ObjectId(userId),

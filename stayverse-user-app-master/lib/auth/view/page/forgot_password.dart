@@ -1,3 +1,4 @@
+import 'package:stayverse/shared/keyboard_form_viewport.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/auth/controller/forget_password_controller.dart';
 import 'package:stayverse/auth/view/page/reset_password.dart';
@@ -32,7 +33,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     return BrimSkeleton(
       isAuthSkeleton: true,
       isBusy: ref.watch(forgetPasswordController).isBusy,
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         autovalidateMode: AutovalidateMode.onUserInteraction,
         key: _formKey,
         child: Column(
@@ -82,7 +84,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 

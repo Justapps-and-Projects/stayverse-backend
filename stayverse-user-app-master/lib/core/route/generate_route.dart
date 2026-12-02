@@ -191,7 +191,9 @@ class RouteGenerator {
             settings: RouteSettings(name: settings.name), builder: (_) => page);
 
       case PayStackPage.route:
-        final page = PayStackPage(url: args as String);
+        final page = args is PaystackCheckoutArgs
+            ? PayStackPage(url: args.url, reference: args.reference)
+            : PayStackPage(url: args as String);
         return CustomMaterialPageRoute(
             settings: RouteSettings(name: settings.name), builder: (_) => page);
 

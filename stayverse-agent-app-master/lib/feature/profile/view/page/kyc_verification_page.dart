@@ -1,3 +1,4 @@
+import 'package:stayvers_agent/shared/keyboard_form_viewport.dart';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -56,7 +57,8 @@ class _KycVerificationPageState extends ConsumerState<KycVerificationPage> {
         ),
       ),
       bodyPadding: const EdgeInsets.all(16),
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
@@ -175,7 +177,7 @@ class _KycVerificationPageState extends ConsumerState<KycVerificationPage> {
             20.sbH,
           ],
         ),
-      ),
+      )),
     );
   }
 

@@ -242,7 +242,7 @@ class ApartmentAdvertNotifier extends StateNotifier<ApartmentAdvertState> {
     final apartmentTypeProvider =
         mode == ProviderMode.create ? createApartmentType : editApartmentType;
 
-    ref.read(imagesProvider.notifier).setApartmentImages([]);
+    ref.read(imagesProvider.notifier).clearImages();
     ref.read(amenitiesProvider.notifier).reset();
     ref.read(apartmentTypeProvider.notifier).reset();
     ref.read(apartmentTimePicker.notifier).setTimes(

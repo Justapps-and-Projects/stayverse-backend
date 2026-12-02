@@ -16,11 +16,11 @@ class DashBoardController extends StateNotifier<DashBoardUiState>
   ) : super(DashBoardUiState(user: BrimAuth.curentUser()));
 
   final DashNetworkService _dashboardNetworkService;
-  Future<void> refreshUser() async {
+  Future<bool> refreshUser() async {
     final currentUser = await _getUser();
-    if (currentUser != null) {
-      _syncUser(currentUser);
-    }
+    if (currentUser == null) return false;
+    await _syncUser(currentUser);
+    return true;
   }
 
   Future<CurrentUser?> _getUser() async {
@@ -66,7 +66,7 @@ class DashBoardController extends StateNotifier<DashBoardUiState>
     }
   }
 
-  void _syncUser(CurrentUser currentUser) async {
+  Future<void> _syncUser(CurrentUser currentUser) async {
     final updateUser = await BrimAuth.updateCurrentUser(currentUser);
     state = state.copyWith(user: updateUser);
   }

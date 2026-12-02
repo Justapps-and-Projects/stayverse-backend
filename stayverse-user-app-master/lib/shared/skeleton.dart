@@ -64,7 +64,7 @@ class BrimSkeleton extends StatelessWidget {
     return LoadingOverlay(
       opacity: 0,
       color: Colors.black.withOpacity(0.6),
-       progressIndicator: SizedBox(
+      progressIndicator: SizedBox(
         height: 80.h,
         width: 80.w,
         child: Gif(
@@ -74,24 +74,24 @@ class BrimSkeleton extends StatelessWidget {
       ),
       isLoading: isBusy ?? false,
       child: Scaffold(
-        resizeToAvoidBottomInset: isAuthSkeleton,
+        resizeToAvoidBottomInset: true,
         backgroundColor: backgroundColor,
-            appBar: appBar,
-            body: Container(
-              height: ScreenUtil().screenHeight,
-              width: ScreenUtil().screenWidth,
-              padding:
-                  bodyPadding ?? const EdgeInsets.symmetric(horizontal: 16),
-              child: body,
-            ),
-            floatingActionButton: floatingActionButton,
-            floatingActionButtonAnimator: floatingActionButtonAnimator,
-            floatingActionButtonLocation: floatingActionButtonLocation,
-            drawer: drawer,
-            endDrawer: endDrawer,
-            bottomNavigationBar: bottomNavigationBar,
-            bottomSheet: bottomSheet,
+        appBar: appBar,
+        body: SafeArea(
+          top: false,
+          child: Padding(
+            padding: bodyPadding ?? const EdgeInsets.symmetric(horizontal: 16),
+            child: SizedBox.expand(child: body),
           ),
+        ),
+        floatingActionButton: floatingActionButton,
+        floatingActionButtonAnimator: floatingActionButtonAnimator,
+        floatingActionButtonLocation: floatingActionButtonLocation,
+        drawer: drawer,
+        endDrawer: endDrawer,
+        bottomNavigationBar: bottomNavigationBar,
+        bottomSheet: bottomSheet,
+      ),
     );
   }
 }

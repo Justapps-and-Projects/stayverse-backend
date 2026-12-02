@@ -4,7 +4,6 @@ import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/data/enum/enums.dart';
 import 'package:stayverse/core/extension/extension.dart';
 import 'package:stayverse/core/service/financial/money_service_v2.dart';
-import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/feature/dashboard/controller/dashboard_controller.dart';
 import 'package:stayverse/feature/messaging/controller/proposal_controller.dart';
 import 'package:stayverse/feature/messaging/model/data/proposal.dart';
@@ -283,23 +282,28 @@ class ChatItem extends ConsumerWidget {
         await ref.read(walletController.notifier).fundWallet(fundAmount);
 
     if (response?.data?.authorizationUrl == null) {
-      BrimToast.showError('Please try payment again');
       CustomizedLoadingOverlay.hide();
       return;
     }
     CustomizedLoadingOverlay.hide();
 
     final result = await $navigate.toWithParameters(PayStackPage.route,
-        args: response?.data?.authorizationUrl ?? '');
+        args: PaystackCheckoutArgs(
+            url: response?.data?.authorizationUrl ?? '',
+            reference: response?.data?.reference ?? ''));
 
     if (result == true) {
       if (context.mounted) {
         CustomizedLoadingOverlay.show(
             context: context, message: 'Verifying payment...');
       }
-      await ref
+      final verified = await ref
           .read(walletController.notifier)
           .verifyPayment(response?.data?.reference ?? '');
+      if (!verified) {
+        CustomizedLoadingOverlay.hide();
+        return;
+      }
 
       await Future.wait([
         ref.read(dashboadController.notifier).refreshUser(),

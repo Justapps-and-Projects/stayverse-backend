@@ -30,7 +30,8 @@ class ApartmentAdvert extends ConsumerWidget {
     final apartmentTypeState = ref.watch(createApartmentType);
     final notifier = ref.read(createApartmentAdvert.notifier);
     return BrimSkeleton(
-      isBusy: ref.watch(createApartmentVideoBusy),
+      isBusy: ref.watch(createApartmentVideoBusy) ||
+          ref.watch(createApartmentPhotoBusy),
       appBar: AppBar(
         surfaceTintColor: AppColors.white,
       ),
@@ -212,8 +213,10 @@ class ApartmentAdvert extends ConsumerWidget {
 }
 
 void _submit(WidgetRef ref) {
-  if (ref.read(createApartmentVideoBusy)) {
-    BrimToast.showHint('Please wait until the video has been checked.');
+  if (ref.read(createApartmentVideoBusy) ||
+      ref.read(createApartmentPhotoBusy)) {
+    BrimToast.showHint(
+        'Please wait until the selected media has been checked.');
     return;
   }
   final notifier = ref.read(createApartmentAdvert.notifier);
@@ -260,5 +263,10 @@ void _submit(WidgetRef ref) {
     return;
   }
 
-  $navigate.to(NewAdvertPreviewPage.route);
+  notifier.updateStateFromControllers();
+  notifier.updateApartmentImages(List.unmodifiable(selectedImages));
+  notifier.updateAmenities(
+      List.unmodifiable(selectedAmenities.map((item) => item.name)));
+  $navigate.toWithParameters(NewAdvertPreviewPage.route,
+      args: ref.read(createApartmentAdvert));
 }

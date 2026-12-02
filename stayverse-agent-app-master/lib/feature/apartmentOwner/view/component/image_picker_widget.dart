@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/data/enum/enums.dart';
@@ -153,9 +151,13 @@ class ImagePickerWidget extends ConsumerWidget {
                                   width: 160,
                                 )
                               : Image.file(
-                                  File(images[index].path),
+                                  images[index].localFile,
                                   fit: BoxFit.cover,
                                   width: 160,
+                                  cacheWidth: 480,
+                                  errorBuilder: (_, __, ___) => const Center(
+                                      child: Text(
+                                          'Photo unavailable. Please select it again.')),
                                 ),
                         ),
                       ),
@@ -166,7 +168,7 @@ class ImagePickerWidget extends ConsumerWidget {
             ),
           ),
         4.sbH,
-        'Supported formats are .jpg, .gif and .png (Max 5MB)'.txt10(
+        'JPG, PNG or WebP photos (maximum 5 MB each)'.txt10(
           fontWeight: FontWeight.w500,
           color: AppColors.grey8D,
         ),

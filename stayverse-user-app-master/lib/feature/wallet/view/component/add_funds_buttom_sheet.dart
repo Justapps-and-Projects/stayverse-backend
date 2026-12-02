@@ -50,63 +50,65 @@ class _AddFundsBottomSheetState extends ConsumerState<AddFundsBottomSheet> {
       onTap: () {
         closKeyPad(context);
       },
-      child: Form(
-        key: formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        child: Container(
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
+      child: SingleChildScrollView(
+        child: Form(
+          key: formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
             ),
-          ),
-          padding: EdgeInsets.only(
-            left: 22,
-            right: 21,
-            top: 16,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
+            padding: EdgeInsets.only(
+              left: 22,
+              right: 21,
+              top: 16,
+              bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
-              ),
-              const Gap(16),
-              Text(
-                'Add Funds',
-                style: $styles.text.body.copyWith(
-                  color: $styles.colors.black,
-                  fontSize: 20,
+                const Gap(16),
+                Text(
+                  'Add Funds',
+                  style: $styles.text.body.copyWith(
+                    color: $styles.colors.black,
+                    fontSize: 20,
+                  ),
                 ),
-              ),
-              const Gap(32),
-              AppTextField(
-                hintText: 'Amount',
-                textInputType: TextInputType.number,
-                inputFormatters: [MoneyFormatter()],
-                validator: (value) => Validator.validateMoney(value,
-                    minAllowed: 100, maxAllowed: 1000000),
-                onChanged: (value) {
-                  setState(() {
-                    amount = value;
-                  });
-                },
-              ),
-              const Gap(50),
-              AppBtn.from(
-                text: 'Continue',
-                expand: true,
-                bgColor: context.themeColors.primaryAccent,
-                onPressed: _submit,
-              ),
-            ],
+                const Gap(32),
+                AppTextField(
+                  hintText: 'Amount',
+                  textInputType: TextInputType.number,
+                  inputFormatters: [MoneyFormatter()],
+                  validator: (value) => Validator.validateMoney(value,
+                      minAllowed: 100, maxAllowed: 1000000),
+                  onChanged: (value) {
+                    setState(() {
+                      amount = value;
+                    });
+                  },
+                ),
+                const Gap(50),
+                AppBtn.from(
+                  text: 'Continue',
+                  expand: true,
+                  bgColor: context.themeColors.primaryAccent,
+                  onPressed: _submit,
+                ),
+              ],
+            ),
           ),
         ),
       ),

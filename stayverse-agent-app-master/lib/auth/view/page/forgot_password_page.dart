@@ -1,3 +1,4 @@
+import 'package:stayvers_agent/shared/keyboard_form_viewport.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/auth/view/page/reset_password_page.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
@@ -28,7 +29,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     return BrimSkeleton(
       isBusy: ref.watch(forgetPasswordController).isBusy,
       isAuthSkeleton: true,
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         autovalidateMode: AutovalidateMode.onUserInteraction,
         key: _formKey,
         child: Column(
@@ -78,7 +80,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -87,7 +89,8 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       _formKey.currentState!.save();
       closKeyPad(context);
       final proceed = await ref
-          .read(forgetPasswordController.notifier).sendResetToken(_forgetPasswordController.text.trim());
+          .read(forgetPasswordController.notifier)
+          .sendResetToken(_forgetPasswordController.text.trim());
       if (proceed) {
         $navigate.replaceWithParameters(ResetPasswordPage.route,
             args: _forgetPasswordController.text.trim());

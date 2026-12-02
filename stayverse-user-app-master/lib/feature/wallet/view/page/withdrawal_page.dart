@@ -20,7 +20,6 @@ import 'package:stayverse/feature/wallet/view/page/withdrawal_successful_page.da
 import 'package:stayverse/shared/buttons.dart';
 import 'package:stayverse/shared/skeleton.dart';
 
-
 class WithdrawPage extends ConsumerStatefulWidget {
   static const route = '/WithdrawPage';
   const WithdrawPage({super.key});
@@ -63,7 +62,8 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
           onPressed: () {
             $navigate.back();
           },
-          child: Icon(Icons.arrow_back, size: 24.sp, color: $styles.colors.black),
+          child:
+              Icon(Icons.arrow_back, size: 24.sp, color: $styles.colors.black),
         ),
       ),
       body: Form(
@@ -72,94 +72,99 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
         child: Column(
           children: [
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Gap(30),
-                  AppBtn.basic(
-                    onPressed: () {
-                      BankSelectionBottomSheet.show(context, (bank) {
-                        ref
-                            .read(withdrawalController.notifier)
-                            .selectBank(bank);
-                        _verifyAccountName(
-                          _accountNumber.text.toString().trim(),
-                        );
-                      });
-                    },
-                    semanticLabel: 'banks',
-                    child: SelectedBank(
-                      data: ref.watch(withdrawalController
-                          .select((value) => value.selectedBank)),
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Gap(30),
+                    AppBtn.basic(
+                      onPressed: () {
+                        BankSelectionBottomSheet.show(context, (bank) {
+                          ref
+                              .read(withdrawalController.notifier)
+                              .selectBank(bank);
+                          _verifyAccountName(
+                            _accountNumber.text.toString().trim(),
+                          );
+                        });
+                      },
+                      semanticLabel: 'banks',
+                      child: SelectedBank(
+                        data: ref.watch(withdrawalController
+                            .select((value) => value.selectedBank)),
+                      ),
                     ),
-                  ),
-                  const Gap(20),
-                  AppTextField(
-                      hintText: 'Account Number',
+                    const Gap(20),
+                    AppTextField(
+                        hintText: 'Account Number',
+                        textInputType: TextInputType.number,
+                        controller: _accountNumber,
+                        inputFormatters: [LengthLimitingTextInputFormatter(10)],
+                        validator: (value) =>
+                            Validator.validateAccountNumber(value),
+                        onChanged: (number) {
+                          _verifyAccountName(number);
+                        }),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 500),
+                      child: ref.watch(withdrawalController
+                              .select((value) => value.isFetchingName))
+                          ? LinearProgressIndicator(
+                              borderRadius: BorderRadius.circular(100),
+                              minHeight: 2,
+                              valueColor: AlwaysStoppedAnimation(
+                                  context.themeColors.primaryAccent),
+                            ).paddingOnly(top: 10)
+                          : isEmpty(ref.watch(withdrawalController
+                                  .select((value) => value.accountName ?? '')))
+                              ? const SizedBox()
+                              : Align(
+                                      alignment: Alignment.centerRight,
+                                      child: Text(
+                                          ref.watch(withdrawalController.select(
+                                              (value) =>
+                                                  value.accountName ?? '')),
+                                          textAlign: TextAlign.center,
+                                          style: $styles.text.bodySmall
+                                              .copyWith(
+                                                  fontWeight: FontWeight.w500,
+                                                  decoration:
+                                                      TextDecoration.underline,
+                                                  color: $styles.colors.black,
+                                                  fontSize: 14.sp)))
+                                  .paddingOnly(top: 10),
+                    ),
+                    const Gap(20),
+                    AppTextField(
+                      hintText: 'Enter Amount',
                       textInputType: TextInputType.number,
-                      controller: _accountNumber,
-                      inputFormatters: [LengthLimitingTextInputFormatter(10)],
-                      validator: (value) =>
-                          Validator.validateAccountNumber(value),
-                      onChanged: (number) {
-                        _verifyAccountName(number);
-                      }),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 500),
-                    child: ref.watch(withdrawalController
-                            .select((value) => value.isFetchingName))
-                        ? LinearProgressIndicator(
-                            borderRadius: BorderRadius.circular(100),
-                            minHeight: 2,
-                            valueColor: AlwaysStoppedAnimation(
-                                context.themeColors.primaryAccent),
-                          ).paddingOnly(top: 10)
-                        : isEmpty(ref.watch(withdrawalController
-                                .select((value) => value.accountName ?? '')))
-                            ? const SizedBox()
-                            : Align(
-                                    alignment: Alignment.centerRight,
-                                    child: Text(
-                                        ref.watch(withdrawalController.select(
-                                            (value) =>
-                                                value.accountName ?? '')),
-                                        textAlign: TextAlign.center,
-                                        style: $styles.text.bodySmall.copyWith(
-                                            fontWeight: FontWeight.w500,
-                                            decoration:
-                                                TextDecoration.underline,
-                                            color: $styles.colors.black,
-                                            fontSize: 14.sp)))
-                                .paddingOnly(top: 10),
-                  ),
-                  const Gap(20),
-                  AppTextField(
-                    hintText: 'Enter Amount',
-                    textInputType: TextInputType.number,
-                    controller: _amount,
-                    textInputAction: TextInputAction.next,
-                    inputFormatters: [MoneyFormatter()],
-                    validator: (value) => Validator.validateMoney(
-                      value,
-                      maxAllowed: 1000000,
-                      minAllowed: 1000,
-                    ),
-                    prefixWidget: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          '₦',
-                          style: $styles.text.body.copyWith(
-                            color: $styles.colors.black.withOpacity(0.6),
-                            fontWeight: FontWeight.w600,
+                      controller: _amount,
+                      textInputAction: TextInputAction.next,
+                      inputFormatters: [MoneyFormatter()],
+                      validator: (value) => Validator.validateMoney(
+                        value,
+                        maxAllowed: 1000000,
+                        minAllowed: 1000,
+                      ),
+                      prefixWidget: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '₦',
+                            style: $styles.text.body.copyWith(
+                              color: $styles.colors.black.withOpacity(0.6),
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const Gap(16),
-                ],
+                    const Gap(16),
+                  ],
+                ),
               ),
             ),
             AppBtn.from(
@@ -183,6 +188,7 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
   }
 
   _verifyAccountName(String? accountNumber, {bool showWarning = false}) {
+    ref.read(withdrawalController.notifier).clearAccountVerification();
     if (isEmpty(accountNumber)) {
       return;
     }
@@ -205,6 +211,12 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
   }
 
   void _submit() {
+    if (ref.read(withdrawalController).isBusy) return;
+    if (ref.read(withdrawalController).isFetchingName) {
+      BrimToast.showHint('Please wait for bank account verification.');
+      return;
+    }
+    FocusScope.of(context).unfocus();
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       final selectedBank =
@@ -230,6 +242,7 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
   }
 
   void _processWithWithdrawal(String? password) async {
+    if (!mounted || password == null || password.isEmpty) return;
     final selectedBank =
         ref.read(withdrawalController.select((value) => value.selectedBank));
     final accountName =
@@ -245,8 +258,9 @@ class _WithdrawPageState extends ConsumerState<WithdrawPage> {
           amount: amount,
           accountNumber: accountNumber,
           bankCode: selectedBank?.code,
-          password: password!,
+          password: password,
         ));
+    if (!mounted) return;
     if (process) {
       ref.read(dashboadController.notifier).refreshUser();
       ref.read(walletController.notifier).getTransactionHistory();

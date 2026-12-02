@@ -4,6 +4,7 @@ import 'package:stayverse/core/data/server_error_catch.dart';
 import 'package:stayverse/core/data/typedefs.dart';
 import 'package:stayverse/core/exception/app_exceptions.dart';
 import 'package:stayverse/core/util/app/logger.dart';
+import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/feature/wallet/model/data/fund_wallet_response.dart';
 import 'package:stayverse/feature/wallet/model/data/transaction_history_response.dart';
 import 'package:stayverse/feature/wallet/model/dataSource/wallet_network_service.dart';
@@ -28,22 +29,19 @@ class WalletController extends StateNotifier<WalletUiState>
       }
       return FundWalletResponse.fromJson(serverResponse?.payload as DynamicMap);
     } on BrimAppException catch (e) {
-      log.e("Error Fund Wallet: ${e.toString()}");
+      BrimToast.showError(e.toString());
       return null;
     }
   }
 
-  Future<void> verifyPayment(String reference) async {
+  Future<bool> verifyPayment(String reference) async {
+    if (reference.trim().isEmpty) return false;
     try {
-      final serverResponse =
-          await _walletNetworkService.verifyTransaction(reference);
-      if (errorOccured(serverResponse, showToast: true)) {
-        return;
-      }
-      return;
-    } on BrimAppException catch (e) {
-      log.e("Error Fund Wallet: ${e.toString()}");
-      return;
+      final response = await _walletNetworkService.verifyTransaction(reference);
+      return !errorOccured(response, showToast: true);
+    } on BrimAppException catch (error) {
+      BrimToast.showError(error.toString());
+      return false;
     }
   }
 

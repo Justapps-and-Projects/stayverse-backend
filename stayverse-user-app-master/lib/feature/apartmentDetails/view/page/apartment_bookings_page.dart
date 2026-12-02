@@ -74,6 +74,15 @@ class _ApartmentBookingsPagePageState
           ),
         ),
       ),
+      bottomNavigationBar: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: AppBtn.from(
+                text: 'Confirm Bookings',
+                expand: true,
+                onPressed: () => _submit(apartment)),
+          )),
       backgroundColor: Colors.white,
       bodyPadding: EdgeInsets.zero,
       body: SingleChildScrollView(
@@ -250,18 +259,6 @@ class _ApartmentBookingsPagePageState
                 ],
               ),
               const Gap(10),
-              AppBtn.from(
-                text: 'Confirm Bookings',
-                expand: true,
-                textStyle: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black,
-                ),
-                onPressed: () {
-                  _submit(apartment);
-                },
-              ),
               const Gap(20),
             ],
           ),

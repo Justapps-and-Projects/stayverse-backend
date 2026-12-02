@@ -1,3 +1,4 @@
+import 'package:stayverse/shared/keyboard_form_viewport.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/util/app/validator.dart';
 import 'package:stayverse/core/util/textField/app_text_field.dart';
@@ -38,7 +39,8 @@ class _AddFundsPageState extends State<AddFundsPage> {
           ),
         ),
       ),
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
@@ -93,7 +95,7 @@ class _AddFundsPageState extends State<AddFundsPage> {
             const Gap(40),
           ],
         ),
-      ),
+      )),
     );
   }
 

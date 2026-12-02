@@ -1,10 +1,8 @@
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/extension/extension.dart';
 import 'package:stayverse/core/extension/widget_extension.dart';
 import 'package:stayverse/core/service/financial/money_service_v2.dart';
-import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/feature/dashboard/controller/dashboard_controller.dart';
 import 'package:stayverse/feature/wallet/controller/wallet_controller.dart';
 import 'package:stayverse/feature/wallet/model/data/transaction_history_response.dart';
@@ -220,15 +218,17 @@ class _WalletPageState extends ConsumerState<WalletPage> {
         await ref.read(walletController.notifier).fundWallet(amountDouble);
     CustomizedLoadingOverlay.hide();
     if (response?.data?.authorizationUrl == null) {
-      BrimToast.showError('Please try payment again');
       return;
     }
     await $navigate.toWithParameters(PayStackPage.route,
-        args: response?.data?.authorizationUrl ?? '');
+        args: PaystackCheckoutArgs(
+            url: response?.data?.authorizationUrl ?? '',
+            reference: response?.data?.reference ?? ''));
 
-    await ref
+    final verified = await ref
         .read(walletController.notifier)
         .verifyPayment(response?.data?.reference ?? '');
+    if (!verified) return;
     Future.wait([
       ref.read(dashboadController.notifier).refreshUser(),
       ref.read(walletController.notifier).getTransactionHistory(),

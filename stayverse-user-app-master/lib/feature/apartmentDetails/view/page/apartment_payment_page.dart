@@ -1,9 +1,9 @@
+import '../../service/wallet_booking_flow.dart';
 // File: apartment_payment_page.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/data/enum/enums.dart';
 import 'package:stayverse/core/extension/extension.dart';
-import 'package:stayverse/core/service/financial/money_service_v2.dart';
 import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/core/util/image/app_assets.dart';
 import 'package:stayverse/feature/apartmentDetails/controller/booking_payment_controller.dart';
@@ -16,7 +16,6 @@ import 'package:stayverse/feature/wallet/controller/wallet_controller.dart';
 import 'package:stayverse/feature/wallet/view/page/paystack_page.dart';
 import 'package:stayverse/shared/app_back_button.dart';
 import 'package:stayverse/shared/buttons.dart';
-import 'package:stayverse/shared/cutomizeLoading/customized_loading_overlay.dart';
 import 'package:stayverse/shared/skeleton.dart';
 
 import 'booking_confrimed.dart';
@@ -33,11 +32,13 @@ class ApartmentPaymentPage extends ConsumerStatefulWidget {
 }
 
 class _ApartmentPaymentPageState extends ConsumerState<ApartmentPaymentPage> {
+  bool _submitting = false;
   @override
   Widget build(BuildContext context) {
     final bookingData = widget.bookingData;
 
     return BrimSkeleton(
+      isBusy: _submitting,
       backgroundColor: Colors.white,
       bodyPadding: EdgeInsets.zero,
       appBar: AppBar(
@@ -107,9 +108,8 @@ class _ApartmentPaymentPageState extends ConsumerState<ApartmentPaymentPage> {
                         fontWeight: FontWeight.w500,
                         color: Colors.black,
                       ),
-                      onPressed: () {
-                        _submit(bookingData);
-                      },
+                      onPressed:
+                          _submitting ? null : () => _submit(bookingData),
                     ),
                     const Gap(20),
                   ],
@@ -122,77 +122,64 @@ class _ApartmentPaymentPageState extends ConsumerState<ApartmentPaymentPage> {
     );
   }
 
-  void _submit(BookingData? bookingData) async {
-    if (bookingData == null) return;
-
-    final balance = ref.read(dashboadController).user?.balance;
-
-    if (!MoneyServiceV2.isBalanceEnough(
-        balance: balance!, amount: bookingData.totalPrice)) {
-      final amountRequired = bookingData.totalPrice - balance;
-      _processPayment(amountRequired, bookingData);
-      return;
-    }
-    _processBooking(bookingData);
-  }
-
-  void _processPayment(double fundAmount, BookingData bookingData) async {
-    CustomizedLoadingOverlay.show(
-        context: context, message: 'Processing payment...');
-
-    final response =
-        await ref.read(walletController.notifier).fundWallet(fundAmount);
-
-    if (response?.data?.authorizationUrl == null) {
-      BrimToast.showError('Please try payment again');
-      CustomizedLoadingOverlay.hide();
-      return;
-    }
-    CustomizedLoadingOverlay.hide();
-
-    final result = await $navigate.toWithParameters(PayStackPage.route,
-        args: response?.data?.authorizationUrl ?? '');
-
-    if (result == true) {
-      if (mounted) {
-        CustomizedLoadingOverlay.show(
-            context: context, message: 'Verifying payment...');
-      }
-      await ref
-          .read(walletController.notifier)
-          .verifyPayment(response?.data?.reference ?? '');
-
-      await Future.wait([
-        ref.read(dashboadController.notifier).refreshUser(),
-        ref.read(walletController.notifier).getTransactionHistory(),
-      ]);
-      CustomizedLoadingOverlay.hide();
-
-      _processBooking(bookingData);
-    }
-  }
-
-  void _processBooking(BookingData bookingData) async {
-    CustomizedLoadingOverlay.show(
-      context: context,
-      message: 'Booking Apartment',
-    );
-    final proceed = await ref
-        .read(bookingPaymenrController.notifier)
-        .bookService(BookingRequest(
-          serviceType: ServiceType.apartment,
-          apartmentId: bookingData.apartment?.id ?? '',
-          startDate: bookingData.dateRange.start,
-          endDate: bookingData.dateRange.end,
-          totalAmout: bookingData.totalPrice,
-        ));
-    CustomizedLoadingOverlay.hide();
-
-    if (proceed) {
-      $navigate.replaceWithParameters(
-        ApartmentBookingConfrim.route,
-        args: bookingData,
+  Future<void> _submit(BookingData? data) async {
+    if (_submitting || data == null) return;
+    FocusScope.of(context).unfocus();
+    setState(() => _submitting = true);
+    try {
+      final flow = WalletBookingFlow(
+        balance: () async {
+          final refreshed =
+              await ref.read(dashboadController.notifier).refreshUser();
+          if (!refreshed) return null;
+          return mounted ? ref.read(dashboadController).user?.balance : null;
+        },
+        initialize: (amount) async {
+          final response =
+              await ref.read(walletController.notifier).fundWallet(amount);
+          final url = response?.data?.authorizationUrl;
+          final reference = response?.data?.reference;
+          if (url == null ||
+              url.isEmpty ||
+              reference == null ||
+              reference.isEmpty) {
+            return null;
+          }
+          return CheckoutSession(url: url, reference: reference);
+        },
+        checkout: (session) async {
+          if (!mounted) return false;
+          return await $navigate.toWithParameters(PayStackPage.route,
+                  args: PaystackCheckoutArgs(
+                      url: session.url, reference: session.reference)) ==
+              true;
+        },
+        verify: (reference) =>
+            ref.read(walletController.notifier).verifyPayment(reference),
+        book: () async {
+          if (!mounted) return false;
+          return ref.read(bookingPaymenrController.notifier).bookService(
+              BookingRequest(
+                  serviceType: ServiceType.apartment,
+                  apartmentId: data.apartment?.id ?? '',
+                  startDate: data.dateRange.start,
+                  endDate: data.dateRange.end,
+                  totalAmout: data.totalPrice));
+        },
       );
+      final success = await flow.run(data.totalPrice);
+      if (success && mounted) {
+        await ref.read(walletController.notifier).getTransactionHistory();
+        $navigate.replaceWithParameters(ApartmentBookingConfrim.route,
+            args: data);
+      }
+    } on StateError catch (error) {
+      BrimToast.showError(error.message.toString());
+    } catch (_) {
+      BrimToast.showError(
+          'Unable to complete this booking. Please check your wallet and try again.');
+    } finally {
+      if (mounted) setState(() => _submitting = false);
     }
   }
 }

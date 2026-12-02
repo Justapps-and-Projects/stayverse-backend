@@ -2,13 +2,21 @@ import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/shared/skeleton.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+class PaystackCheckoutArgs {
+  const PaystackCheckoutArgs({required this.url, required this.reference});
+  final String url;
+  final String reference;
+}
+
 class PayStackPage extends StatefulWidget {
   final String url;
+  final String? reference;
   static const route = '/PayStackPage';
 
   const PayStackPage({
     super.key,
     required this.url,
+    this.reference,
   });
 
   @override
@@ -31,7 +39,16 @@ class _PayStackPage extends State<PayStackPage> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (NavigationRequest request) {
-            if (request.url.startsWith('https://stayverse.com')) {
+            final uri = Uri.tryParse(request.url);
+            final trusted = uri?.scheme == 'https' &&
+                ['stayverse.com', 'www.stayverse.com'].contains(uri?.host);
+            final returnedReference = uri?.queryParameters['reference'] ??
+                uri?.queryParameters['trxref'];
+            if (trusted &&
+                (request.url.contains('/cancel') ||
+                    (returnedReference != null &&
+                        (widget.reference == null ||
+                            returnedReference == widget.reference)))) {
               $navigate.backWithParameters(
                   args: request.url.contains('/cancel') ? false : true);
               return NavigationDecision.prevent;
@@ -61,6 +78,15 @@ class _PayStackPage extends State<PayStackPage> {
           ),
         ),
       ),
+      bottomNavigationBar: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextButton(
+              onPressed: () => $navigate.backWithParameters(args: true),
+              child: const Text('Check payment status'),
+            ),
+          )),
       body: WebViewWidget(controller: _controller),
       isBusy: false,
     );

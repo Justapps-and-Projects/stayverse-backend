@@ -31,10 +31,10 @@ class BankSelectionBottomSheet extends ConsumerStatefulWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (BuildContext context) {
-        return BankSelectionBottomSheet(
-          onChooseBank: (value) {
-            onChooseBank(value);
-          },
+        return Padding(
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          child: BankSelectionBottomSheet(onChooseBank: onChooseBank),
         );
       },
     );

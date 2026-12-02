@@ -1,3 +1,4 @@
+import 'package:stayvers_agent/shared/keyboard_form_viewport.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
@@ -23,14 +24,14 @@ class AddFundsPage extends ConsumerWidget {
           ),
         ),
         bodyPadding: const EdgeInsets.only(left: 22, right: 21),
-        body: Column(
+        body: KeyboardFormViewport(
+            child: Column(
           children: [
             50.sbH,
             AppTextField(
               hintText: 'Amount',
               textInputType: TextInputType.number,
               inputFormatters: [MoneyFormatter()],
-              
               onChanged: (value) {},
             ),
             const Spacer(),
@@ -49,7 +50,7 @@ class AddFundsPage extends ConsumerWidget {
             ),
             24.sbH,
           ],
-        ));
+        )));
   }
 }
 

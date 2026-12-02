@@ -53,16 +53,25 @@ export class PaystackService {
     }
   }
 
+  private validCallbackUrl(): string | undefined {
+    const value = this.config.get<string>('paystack.callbackUrl')?.trim();
+    if (!value) return undefined;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? value : undefined;
+    } catch { return undefined; }
+  }
+
   async initializeTransaction(data: {
     email: string;
     amount: number | string;
-    customer: string;
+    customer?: string;
   }): Promise<any> {
     try {
       const payload = {
         ...data,
         amount: typeof data.amount === 'number' ? (data.amount).toString() : data.amount,
-        callback_url: this.config.get<string>('paystack.callbackUrl'),
+        ...(this.validCallbackUrl() ? { callback_url: this.validCallbackUrl() } : {}),
       };
 
       const response = await this.paystack.transaction.initialize(payload);

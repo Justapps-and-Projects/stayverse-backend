@@ -1,3 +1,4 @@
+import 'package:stayvers_agent/shared/keyboard_form_viewport.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/util/app/validator.dart';
@@ -23,7 +24,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
-    @override
+  @override
   void dispose() {
     _currentPasswordController.dispose();
     _newPasswordController.dispose();
@@ -51,7 +52,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
           ),
         ),
       ),
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
@@ -63,7 +65,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
               controller: _currentPasswordController,
               validator: (value) => Validator.validatePassword(value),
               textInputAction: TextInputAction.next,
-              textInputType: TextInputType.visiblePassword,  
+              textInputType: TextInputType.visiblePassword,
             ),
             const Gap(15),
             AppTextField(
@@ -77,7 +79,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
             AppTextField(
               hintText: 'Confirm Password',
               controller: _confirmPasswordController,
-              validator: (value) =>  Validator.validateConfirmPassword(
+              validator: (value) => Validator.validateConfirmPassword(
                   value, _newPasswordController.text),
               textInputAction: TextInputAction.done,
               textInputType: TextInputType.visiblePassword,
@@ -96,15 +98,15 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
             const Gap(40),
           ],
         ),
-      ),
+      )),
     );
   }
 
-  void _submit() async{
+  void _submit() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
-      
-       final proceed = await ref.read(profileController.notifier).updatePassword(
+
+      final proceed = await ref.read(profileController.notifier).updatePassword(
             UpdatePasswordRequest(
               oldPassword: _currentPasswordController.text,
               newPassword: _newPasswordController.text,

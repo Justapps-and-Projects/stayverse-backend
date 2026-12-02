@@ -1,17 +1,15 @@
+import '../../model/data/draft_photos.dart';
+import '../ui_state/apartment_advert_state.dart';
 import '../component/apartment_video_picker.dart';
-import 'dart:io';
 
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/extension/extension.dart';
-import 'package:stayvers_agent/core/extension/media_type_extension.dart';
 import 'package:stayvers_agent/core/service/date_time_service.dart';
 import 'package:stayvers_agent/core/service/toast_service.dart';
 import 'package:stayvers_agent/core/util/style/app_colors.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/controller/preview_amenities_controller.dart';
-import 'package:stayvers_agent/feature/apartmentOwner/view/ui_state/image_picker_ui_state.dart';
 import 'package:stayvers_agent/feature/dashboard/view/page/dashboard_page.dart';
 import 'package:stayvers_agent/feature/discover/view/component/confirmation_page.dart';
 import 'package:stayvers_agent/shared/app_back_button.dart';
@@ -27,7 +25,8 @@ import '../component/preview_amenity_widget.dart';
 
 class NewAdvertPreviewPage extends ConsumerStatefulWidget {
   static const route = '/NewAdvertPreviewPage';
-  const NewAdvertPreviewPage({super.key});
+  const NewAdvertPreviewPage({super.key, this.draft});
+  final ApartmentAdvertState? draft;
 
   @override
   ConsumerState<NewAdvertPreviewPage> createState() =>
@@ -50,7 +49,8 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
   @override
   Widget build(BuildContext context) {
     final allAmenities = ref.watch(amenityProvider);
-    final formData = ref.watch(createApartmentAdvert);
+    final ApartmentAdvertState formData =
+        widget.draft ?? ref.watch(createApartmentAdvert);
     final formattedPrice = formData.pricePerDay != null &&
             formData.pricePerDay! > 0
         ? 'N${formData.pricePerDay!.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}k'
@@ -83,12 +83,16 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
                       return ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: formData.apartmentImages != null &&
-                                File(formData.apartmentImages![index].path)
+                                formData.apartmentImages![index].localFile
                                     .existsSync()
                             ? Image.file(
-                                File(formData.apartmentImages![index].path),
+                                formData.apartmentImages![index].localFile,
                                 fit: BoxFit.cover,
-                                width: 160,
+                                width: double.infinity,
+                                cacheWidth: 1200,
+                                errorBuilder: (_, __, ___) => const Center(
+                                    child: Text(
+                                        'Photo unavailable. Go back and select it again.')),
                               )
                             : const Center(
                                 child: Text(
@@ -104,7 +108,9 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
                     bottom: 13,
                     child: SmoothPageIndicator(
                       controller: _pageController,
-                      count: formData.apartmentImages?.length ?? 0,
+                      count: (formData.apartmentImages?.length ?? 0)
+                          .clamp(1, 12)
+                          .toInt(),
                       effect: WormEffect(
                         dotHeight: 6,
                         dotWidth: 6,
@@ -284,7 +290,8 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
     if (_isSubmitting) return;
 
     ref.read(createApartmentAdvert.notifier).updateStateFromControllers();
-    final formData = ref.read(createApartmentAdvert);
+    final ApartmentAdvertState formData =
+        widget.draft ?? ref.read(createApartmentAdvert);
 
     if ((formData.location ?? '').trim().isEmpty) {
       BrimToast.showHint('Please enter an apartment location.');
@@ -294,26 +301,8 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
     setState(() => _isSubmitting = true);
     try {
       final request = formData.toCreateApartmentRequest();
-      final processedImages = <MultipartFile>[];
-
-      for (final image in formData.apartmentImages ?? <ImageFile>[]) {
-        final imageFile = File(image.path);
-        if (!imageFile.existsSync()) continue;
-
-        final extension = image.name.split('.').last.toLowerCase();
-        processedImages.add(
-          await MultipartFile.fromFile(
-            image.path,
-            filename: image.name,
-            contentType: getContentTypeFromExtension(extension),
-          ),
-        );
-      }
-
-      if (processedImages.length < 2) {
-        BrimToast.showHint('Please add at least two valid apartment images.');
-        return;
-      }
+      final processedImages =
+          await prepareApartmentPhotos(formData.apartmentImages ?? []);
 
       final proceed = await ref
           .read(apartmentController.notifier)
@@ -329,6 +318,8 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
           onContinue: () => $navigate.clearAllTo(DashBoardPage.route),
         ),
       );
+    } on DraftPhotoException catch (error) {
+      BrimToast.showError(error.message);
     } catch (_) {
       BrimToast.showError(
         'Unable to post this apartment. Please check your connection and try again.',

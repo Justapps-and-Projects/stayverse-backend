@@ -1,3 +1,4 @@
+import 'package:stayverse/shared/keyboard_form_viewport.dart';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +14,6 @@ import 'package:stayverse/shared/app_icons.dart';
 import 'package:stayverse/shared/buttons.dart';
 import 'package:stayverse/shared/selfieCamera/component/selfieView/seflie_dailog.dart';
 import 'package:stayverse/shared/skeleton.dart';
-
 
 class KycVerificationPage extends ConsumerStatefulWidget {
   const KycVerificationPage({super.key});
@@ -56,7 +56,8 @@ class _KycVerificationPageState extends ConsumerState<KycVerificationPage> {
         ),
       ),
       bodyPadding: const EdgeInsets.all(16),
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
@@ -206,7 +207,7 @@ class _KycVerificationPageState extends ConsumerState<KycVerificationPage> {
             const Gap(20),
           ],
         ),
-      ),
+      )),
     );
   }
 

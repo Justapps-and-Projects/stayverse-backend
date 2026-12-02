@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.53+53
+version: 1.0.54+54
 
 environment:
   sdk: ^3.5.4
@@ -30,6 +30,7 @@ dependencies:
 
   device_info_plus: ^11.1.1
   image_picker: ^1.1.2
+  path_provider: ^2.1.5
   google_sign_in: ^6.3.0
   video_player: ^2.10.0
   flutter_displaymode: ^0.6.0

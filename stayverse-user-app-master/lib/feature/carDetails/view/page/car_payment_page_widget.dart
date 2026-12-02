@@ -3,7 +3,6 @@ import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/data/enum/enums.dart';
 import 'package:stayverse/core/extension/extension.dart';
 import 'package:stayverse/core/service/financial/money_service_v2.dart';
-import 'package:stayverse/core/service/toast_service.dart';
 import 'package:stayverse/core/util/image/app_assets.dart';
 import 'package:stayverse/feature/apartmentDetails/model/data/booking_request.dart';
 import 'package:stayverse/feature/apartmentDetails/view/component/amount_section.dart';
@@ -124,7 +123,7 @@ class _RidePaymentPageState extends ConsumerState<CarPaymentPage> {
     if (bookingData == null) return;
 
     final balance = ref.read(dashboadController).user?.balance;
-    
+
     if (!MoneyServiceV2.isBalanceEnough(
         balance: balance!, amount: bookingData.totalPrice)) {
       final amountRequired = bookingData.totalPrice - balance;
@@ -142,23 +141,28 @@ class _RidePaymentPageState extends ConsumerState<CarPaymentPage> {
         await ref.read(walletController.notifier).fundWallet(fundAmount);
 
     if (response?.data?.authorizationUrl == null) {
-      BrimToast.showError('Please try payment again');
       CustomizedLoadingOverlay.hide();
       return;
     }
     CustomizedLoadingOverlay.hide();
 
     final result = await $navigate.toWithParameters(PayStackPage.route,
-        args: response?.data?.authorizationUrl ?? '');
+        args: PaystackCheckoutArgs(
+            url: response?.data?.authorizationUrl ?? '',
+            reference: response?.data?.reference ?? ''));
 
     if (result == true) {
       if (mounted) {
         CustomizedLoadingOverlay.show(
             context: context, message: 'Verifying payment...');
       }
-      await ref
+      final verified = await ref
           .read(walletController.notifier)
           .verifyPayment(response?.data?.reference ?? '');
+      if (!verified) {
+        CustomizedLoadingOverlay.hide();
+        return;
+      }
 
       await Future.wait([
         ref.read(dashboadController.notifier).refreshUser(),

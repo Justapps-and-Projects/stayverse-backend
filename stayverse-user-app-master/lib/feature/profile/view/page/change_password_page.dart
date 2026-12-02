@@ -1,3 +1,4 @@
+import 'package:stayverse/shared/keyboard_form_viewport.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/core/commonLibs/common_libs.dart';
 import 'package:stayverse/core/util/app/validator.dart';
@@ -51,7 +52,8 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
           ),
         ),
       ),
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
@@ -96,7 +98,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
             const Gap(40),
           ],
         ),
-      ),
+      )),
     );
   }
 

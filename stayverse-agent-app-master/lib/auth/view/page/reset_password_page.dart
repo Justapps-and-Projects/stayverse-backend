@@ -1,3 +1,4 @@
+import 'package:stayvers_agent/shared/keyboard_form_viewport.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/util/app/helper.dart';
@@ -39,7 +40,8 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
     return BrimSkeleton(
       isAuthSkeleton: true,
       isBusy: ref.watch(resetPasswordControllerProvider).isBusy,
-      body: Form(
+      body: KeyboardFormViewport(
+          child: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
@@ -108,7 +110,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 
