@@ -11,6 +11,9 @@ import 'package:stayvers_agent/feature/apartmentOwner/view/ui_state/time_picker_
 
 import '../view/ui_state/image_picker_ui_state.dart';
 
+// Shared with the form so Next cannot omit a video still being checked.
+final createApartmentVideoBusy = StateProvider<bool>((ref) => false);
+
 class ApartmentAdvertNotifier extends StateNotifier<ApartmentAdvertState> {
   final Ref ref;
   final ProviderMode mode;

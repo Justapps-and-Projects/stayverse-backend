@@ -30,6 +30,7 @@ class ApartmentAdvert extends ConsumerWidget {
     final apartmentTypeState = ref.watch(createApartmentType);
     final notifier = ref.read(createApartmentAdvert.notifier);
     return BrimSkeleton(
+      isBusy: ref.watch(createApartmentVideoBusy),
       appBar: AppBar(
         surfaceTintColor: AppColors.white,
       ),
@@ -211,6 +212,10 @@ class ApartmentAdvert extends ConsumerWidget {
 }
 
 void _submit(WidgetRef ref) {
+  if (ref.read(createApartmentVideoBusy)) {
+    BrimToast.showHint('Please wait until the video has been checked.');
+    return;
+  }
   final notifier = ref.read(createApartmentAdvert.notifier);
   final timeState = ref.read(createApartmentTimePicker);
   final selectedAmenities = ref

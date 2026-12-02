@@ -8,7 +8,8 @@ import '../../controller/apartment_advert_notifier.dart';
 import '../../model/data/apartment_video.dart';
 
 class ApartmentVideoPicker extends ConsumerStatefulWidget {
-  const ApartmentVideoPicker({super.key});
+  const ApartmentVideoPicker({super.key, this.chooseVideo});
+  final Future<XFile?> Function()? chooseVideo;
   @override
   ConsumerState<ApartmentVideoPicker> createState() =>
       _ApartmentVideoPickerState();
@@ -20,13 +21,16 @@ class _ApartmentVideoPickerState extends ConsumerState<ApartmentVideoPicker> {
 
   Future<void> _pick() async {
     if (_busy) return;
+    final busyController = ref.read(createApartmentVideoBusy.notifier);
+    busyController.state = true;
     setState(() {
       _busy = true;
       _error = null;
     });
     VideoPlayerController? probe;
     try {
-      final file = await ImagePicker().pickVideo(source: ImageSource.gallery);
+      final file = await (widget.chooseVideo ??
+          () => ImagePicker().pickVideo(source: ImageSource.gallery))();
       if (file == null) return;
       final bytes = await File(file.path).length();
       final extension = file.name.split('.').last.toLowerCase();
@@ -58,8 +62,16 @@ class _ApartmentVideoPickerState extends ConsumerState<ApartmentVideoPicker> {
             'Unable to open this video. Please choose another MP4 or MOV.');
       }
     } finally {
-      await probe?.dispose();
-      if (mounted) setState(() => _busy = false);
+      try {
+        if (probe != null) {
+          await probe.dispose().timeout(const Duration(seconds: 2));
+        }
+      } catch (_) {
+        // A failed native cleanup must not leave the form blocked.
+      } finally {
+        if (busyController.mounted) busyController.state = false;
+        if (mounted) setState(() => _busy = false);
+      }
     }
   }
 
@@ -165,7 +177,7 @@ class _ApartmentVideoPreviewState extends State<ApartmentVideoPreview>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    unawaited(_controller.dispose());
+    unawaited(_controller.dispose().catchError((Object _) {}));
     super.dispose();
   }
 
@@ -188,14 +200,18 @@ class _ApartmentVideoPreviewState extends State<ApartmentVideoPreview>
                           ? Icons.pause
                           : Icons.play_arrow),
                       onPressed: () async {
-                        if (_controller.value.isPlaying) {
-                          await _controller.pause();
-                        } else {
-                          if (_controller.value.position >=
-                              _controller.value.duration) {
-                            await _controller.seekTo(Duration.zero);
+                        try {
+                          if (_controller.value.isPlaying) {
+                            await _controller.pause();
+                          } else {
+                            if (_controller.value.position >=
+                                _controller.value.duration) {
+                              await _controller.seekTo(Duration.zero);
+                            }
+                            await _controller.play();
                           }
-                          await _controller.play();
+                        } catch (_) {
+                          if (mounted) setState(() => _failed = true);
                         }
                         if (mounted) setState(() {});
                       },
