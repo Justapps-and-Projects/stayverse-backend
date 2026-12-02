@@ -1,3 +1,5 @@
+import 'package:stayverse/core/service/socialAuth/google_login_service.dart';
+import 'package:stayverse/core/data/server_respond.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/auth/model/data/login_request.dart';
 import 'package:stayverse/auth/model/data/login_response.dart';
@@ -21,10 +23,22 @@ class LoginController extends StateNotifier<LoginUiState>
 
   final AuthNetworkService _authNetworkService;
 
-  Future<LoginRoute> login(LoginRequest request) async {
+  Future<LoginRoute> login(LoginRequest request) =>
+      _authenticate(() => _authNetworkService.login(request));
+
+  Future<LoginRoute> loginWithGoogle() => _authenticate(() async {
+        final token = await GoogleLoginService.instance.getIdToken();
+        if (token == null) return null;
+        return _authNetworkService.socialLogin(token);
+      }, allowCancellation: true);
+
+  Future<LoginRoute> _authenticate(Future<ServerResponse?> Function() request,
+      {bool allowCancellation = false}) async {
+    if (state.isBusy) return LoginRoute.failed;
     _isBusy(true);
     try {
-      final serverResposne = await _authNetworkService.login(request);
+      final serverResposne = await request();
+      if (serverResposne == null && allowCancellation) return LoginRoute.failed;
 
       if (errorOccured(serverResposne)) {
         return LoginRoute.failed;
@@ -52,15 +66,16 @@ class LoginController extends StateNotifier<LoginUiState>
       await eventOn<RouteHistoryEvent>(
           params: {Env.screenStorageScreen: DashbBoardScreenPage.route});
 
-      await BrimAuth.login(data.user!.toJson(),
-          token: token,
-          customTokens: {
-            Env.chatToken: data.chatToken ?? '',
-          });
+      await BrimAuth.login(data.user!.toJson(), token: token, customTokens: {
+        Env.chatToken: data.chatToken ?? '',
+      });
 
       return LoginRoute.success;
     } on BrimAppException catch (e) {
       BrimToast.showError(e.toString());
+      return LoginRoute.failed;
+    } on StateError catch (error) {
+      BrimToast.showError(error.message.toString());
       return LoginRoute.failed;
     } catch (_) {
       BrimToast.showError('Login failed. Please try again.');

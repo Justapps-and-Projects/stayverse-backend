@@ -28,6 +28,8 @@ class AmenitiesRepositoryImpl implements AmenitiesRepository {
   List<Amenity> _amenities = [
     const Amenity(name: 'Swimming Pool'),
     const Amenity(name: 'Lift'),
+    const Amenity(name: 'Elevator'),
+    const Amenity(name: 'Indoor Chef'),
     const Amenity(name: 'Balcony'),
     const Amenity(name: 'Snooker Board'),
     const Amenity(name: 'Garage'),

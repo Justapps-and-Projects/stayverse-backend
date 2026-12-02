@@ -1,8 +1,10 @@
+import '../../model/data/apartment_video.dart';
 import 'package:stayvers_agent/feature/apartmentOwner/model/data/create_apartment_request.dart';
 
 import 'image_picker_ui_state.dart';
 
 class ApartmentAdvertState {
+  final ApartmentVideo? apartmentVideo;
   final String? apartmentName;
   final String? details;
   final String? location;
@@ -19,6 +21,7 @@ class ApartmentAdvertState {
   final String? checkOut;
 
   ApartmentAdvertState({
+    this.apartmentVideo,
     this.apartmentName = '',
     this.details = '',
     this.location = '',
@@ -36,6 +39,8 @@ class ApartmentAdvertState {
   });
 
   ApartmentAdvertState copyWith({
+    ApartmentVideo? apartmentVideo,
+    bool clearVideo = false,
     String? apartmentName,
     String? details,
     String? location,
@@ -52,6 +57,7 @@ class ApartmentAdvertState {
     String? checkOut,
   }) {
     return ApartmentAdvertState(
+      apartmentVideo: clearVideo ? null : apartmentVideo ?? this.apartmentVideo,
       apartmentName: apartmentName ?? this.apartmentName,
       details: details ?? this.details,
       location: location ?? this.location,
@@ -71,14 +77,14 @@ class ApartmentAdvertState {
 
   // Convert to CreateApartmentRequest
   CreateApartmentRequest toCreateApartmentRequest() {
-
     return CreateApartmentRequest(
+      apartmentVideo: apartmentVideo,
       apartmentName: apartmentName,
       details: details,
       address: location,
       placeId: selectedPlaceId,
       apartmentType: apartmentType,
-      numberOfBedrooms: numberOfBathrooms, 
+      numberOfBedrooms: numberOfBathrooms,
       amenities: amenities,
       pricePerDay: pricePerDay,
       cautionFee: cautionFee,

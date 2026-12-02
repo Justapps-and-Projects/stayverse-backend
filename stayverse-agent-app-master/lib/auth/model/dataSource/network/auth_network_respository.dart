@@ -35,6 +35,16 @@ class AuthNetworkRepository {
     return null;
   }
 
+  Future<ServerResponse?> socialLogin(String idToken) async {
+    if (idToken.trim().isEmpty) {
+      throw ArgumentError('A Google ID token is required');
+    }
+    syncDioBaseUrl(dio);
+    final result = await dio.post('/agents/auth/social',
+        data: {'provider': 'google', 'idToken': idToken});
+    return _parseResponse(result.data);
+  }
+
   Future<ServerResponse?> login(LoginRequest loginRequest) async {
     syncDioBaseUrl(dio);
     const maxAttempts = 3;

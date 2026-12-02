@@ -1,3 +1,4 @@
+import '../model/data/apartment_video.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/data/enum/enums.dart';
@@ -95,6 +96,10 @@ class ApartmentAdvertNotifier extends StateNotifier<ApartmentAdvertState> {
 
   void updateApartmentImages(List<ImageFile> images) {
     state = state.copyWith(apartmentImages: images);
+  }
+
+  void setApartmentVideo(ApartmentVideo? video) {
+    state = state.copyWith(apartmentVideo: video, clearVideo: video == null);
   }
 
   void updateAmenities(List<String> amenities) {

@@ -1,3 +1,4 @@
+import 'package:stayverse/shared/google_sign_in_button.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayverse/auth/controller/login_controller.dart';
@@ -164,63 +165,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ),
               const Gap(25),
-              // AppBtn(
-              //   semanticLabel: '',
-              //   onPressed: () {
-              //     ThirdPartySignInService.instance.signInWithGoogle();
-              //   },
-              //   bgColor: Colors.transparent,
-              //   border: BorderSide(color: Colors.grey.shade300),
-              //   expand: true,
-              //   padding: const EdgeInsets.symmetric(vertical: 18),
-              //   child: Row(
-              //     mainAxisAlignment: MainAxisAlignment.center,
-              //     children: [
-              //       SvgPicture.asset(AppAsset.googleLogo),
-              //       const Gap(8),
-              //       const Text(
-              //         'Sign in with Google',
-              //         style: TextStyle(
-              //           fontSize: 13,
-              //           fontWeight: FontWeight.w500,
-              //           color: Colors.black,
-              //         ),
-              //       ),
-              //     ],
-              //   ),
-              // ),
-              // const Gap(14),
-              // AppBtn(
-              //   semanticLabel: '',
-              //   onPressed: () {
-              //     if (Platform.isIOS) {
-              //       ThirdPartySignInService.instance.signInWithApple();
-              //     } else {
-              //       BrimToast.showSuccess(
-              //           'Apple Sign In is not available on this platform');
-              //     }
-              //   },
-              //   bgColor: Colors.transparent,
-              //   border: BorderSide(color: Colors.grey.shade300),
-              //   expand: true,
-              //   padding: const EdgeInsets.symmetric(vertical: 18),
-              //   child: Row(
-              //     mainAxisAlignment: MainAxisAlignment.center,
-              //     children: [
-              //       SvgPicture.asset(AppAsset.appleLogo),
-              //       const Gap(8),
-              //       const Text(
-              //         'Sign in with Apple',
-              //         style: TextStyle(
-              //           fontSize: 13,
-              //           fontWeight: FontWeight.w500,
-              //           color: Colors.black,
-              //         ),
-              //       ),
-              //     ],
-              //   ),
-              // ),
-              //const Gap(20),
+              GoogleSignInButton(
+                onPressed: ref.watch(loginController).isBusy
+                    ? null
+                    : _signInWithGoogle,
+              ),
+              const Gap(25),
               Center(
                 child: Text.rich(
                   TextSpan(
@@ -254,6 +204,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _signInWithGoogle() async {
+    FocusScope.of(context).unfocus();
+    final result = await ref.read(loginController.notifier).loginWithGoogle();
+    if (!mounted) return;
+    if (result == LoginRoute.success) {
+      $navigate.clearAllTo(DashbBoardScreenPage.route);
+    }
   }
 
   void _submit() async {

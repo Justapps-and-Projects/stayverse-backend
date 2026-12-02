@@ -21,7 +21,7 @@ class ApartmentNetworkRespository {
   Future<ServerResponse?> createApartment(
       CreateApartmentRequest request) async {
     syncDioBaseUrl(dio);
-    final formData = buildApartmentFormData(request);
+    final formData = await buildApartmentFormData(request);
 
     final result = await dio.post<DynamicMap>(
       _ApartmentPath.createapartment,
@@ -34,7 +34,7 @@ class ApartmentNetworkRespository {
   Future<ServerResponse?> updateApartment(
       String apartmentId, CreateApartmentRequest request) async {
     syncDioBaseUrl(dio);
-    final formData = buildApartmentFormData(request);
+    final formData = await buildApartmentFormData(request);
 
     final result = await dio.put<DynamicMap>(
       _ApartmentPath.updateApartment(apartmentId),

@@ -91,6 +91,7 @@ enum AppIcons {
   call,
   balcony,
   pool,
+  elevator,
   garage,
   gym,
   security,

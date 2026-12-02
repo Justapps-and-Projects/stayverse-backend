@@ -16,6 +16,14 @@ class AuthNetworkService extends AuthDataSource<ServerResponse> {
 
   AuthNetworkService(this._authRepository);
 
+  Future<ServerResponse?> socialLogin(String idToken) async {
+    try {
+      return await _authRepository.socialLogin(idToken);
+    } on DioException catch (error) {
+      return BrimAppException.handleError(error);
+    }
+  }
+
   @override
   Future<ServerResponse?> login(LoginRequest request) async {
     try {

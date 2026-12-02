@@ -1,6 +1,8 @@
+import 'apartment_video.dart';
 import 'package:dio/dio.dart' as dio;
 
 class CreateApartmentRequest {
+  final ApartmentVideo? apartmentVideo;
   final String? apartmentName;
   final String? details;
   final String? address;
@@ -17,6 +19,7 @@ class CreateApartmentRequest {
   final List<dynamic>? apartmentImages;
 
   CreateApartmentRequest({
+    this.apartmentVideo,
     this.apartmentName,
     this.details,
     this.address,
@@ -34,6 +37,7 @@ class CreateApartmentRequest {
   });
 
   CreateApartmentRequest copyWith({
+    ApartmentVideo? apartmentVideo,
     String? apartmentName,
     String? details,
     String? address,
@@ -50,6 +54,7 @@ class CreateApartmentRequest {
     List<dynamic>? apartmentImages,
   }) =>
       CreateApartmentRequest(
+        apartmentVideo: apartmentVideo ?? this.apartmentVideo,
         apartmentName: apartmentName ?? this.apartmentName,
         details: details ?? this.details,
         address: address ?? this.address,
@@ -110,16 +115,19 @@ class CreateApartmentRequest {
       };
 }
 
-
-dio.FormData buildApartmentFormData(CreateApartmentRequest request) {
+Future<dio.FormData> buildApartmentFormData(
+    CreateApartmentRequest request) async {
   final formData = dio.FormData();
-  
+
   _addTextFields(formData, request);
   _addAmenities(formData, request.amenities);
   _addImageFiles(formData, request.apartmentImages);
- 
+  if (request.apartmentVideo != null) {
+    formData.files.add(MapEntry(
+        'apartmentVideo', await request.apartmentVideo!.toMultipartFile()));
+  }
+
   return formData;
-  
 }
 
 void _addTextFields(dio.FormData formData, CreateApartmentRequest request) {
@@ -137,7 +145,7 @@ void _addTextFields(dio.FormData formData, CreateApartmentRequest request) {
     'checkIn': request.checkIn,
     'checkOut': request.checkOut,
   };
-  
+
   // Add all non-null fields to form data
   fields.forEach((key, value) {
     if (value != null) {
@@ -148,7 +156,7 @@ void _addTextFields(dio.FormData formData, CreateApartmentRequest request) {
 
 void _addAmenities(dio.FormData formData, List<String>? amenities) {
   if (amenities == null || amenities.isEmpty) return;
-  
+
   for (int i = 0; i < amenities.length; i++) {
     formData.fields.add(MapEntry('amenities[$i]', amenities[i]));
   }
@@ -156,7 +164,7 @@ void _addAmenities(dio.FormData formData, List<String>? amenities) {
 
 void _addImageFiles(dio.FormData formData, List<dynamic>? images) {
   if (images == null || images.isEmpty) return;
-  
+
   for (final image in images) {
     if (image is dio.MultipartFile) {
       formData.files.add(MapEntry('apartmentImages', image));

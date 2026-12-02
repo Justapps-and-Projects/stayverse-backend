@@ -1,3 +1,4 @@
+import '../component/apartment_video_picker.dart';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -116,6 +117,10 @@ class _NewAdvertPreviewPageState extends ConsumerState<NewAdvertPreviewPage> {
               ),
             ),
             12.sbH,
+            if (formData.apartmentVideo != null)
+              ApartmentVideoPreview(
+                  key: ValueKey(formData.apartmentVideo!.path),
+                  video: formData.apartmentVideo!),
             (formData.apartmentName?.isNotEmpty == true
                     ? formData.apartmentName
                     : 'N/A')!

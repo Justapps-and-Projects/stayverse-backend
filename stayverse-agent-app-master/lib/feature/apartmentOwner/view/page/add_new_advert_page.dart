@@ -1,3 +1,4 @@
+import '../component/apartment_video_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stayvers_agent/core/commonLibs/common_libs.dart';
 import 'package:stayvers_agent/core/data/dropdown_data.dart';
@@ -109,6 +110,8 @@ class ApartmentAdvert extends ConsumerWidget {
             const ImagePickerWidget(
               mode: ProviderMode.create,
             ),
+            27.sbH,
+            const ApartmentVideoPicker(),
             27.sbH,
             const AmenitiesSelection(
               mode: ProviderMode.create,
