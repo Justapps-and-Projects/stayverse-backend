@@ -1,5 +1,13 @@
 # Mobile test matrix — 2 December 2026
 
+## Authoritative platform sources — user correction, 2 December 2026
+
+- Android User APK/AAB: `stayverse-user-app-master/` (Flutter).
+- Android Agent APK/AAB: `stayverse-agent-app-master/` (Flutter).
+- iOS User/Agent IPA: `stayverse-expo/apps/user-app/` and `stayverse-expo/apps/agent-app/` (Expo).
+
+All Android feature work must land in the Flutter folders. Changes in Expo do not automatically reach Flutter. Expo Android artifacts are retained as historical experimental evidence and are excluded from the selected Android release. Earlier references to Flutter as legacy or Expo as the primary Android release are superseded by this explicit selection. Android feature parity is incomplete; see `MOBILE_SOURCE_MAP.md`. Existing APKs must not be described as containing every requested update.
+
 ## Status rules
 
 PASS means the named check actually ran successfully; it does not imply adjacent gates passed. FAIL is an observed failed check. BLOCKED requires external access/hardware/environment. NOT EXECUTED means no execution evidence. Automated mocks are not live endpoint tests. Current source changes are not retroactively part of historical APKs.

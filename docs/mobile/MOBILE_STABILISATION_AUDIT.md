@@ -1,5 +1,13 @@
 # Mobile stabilisation audit — 1 December 2026
 
+## Authoritative platform sources — user correction, 2 December 2026
+
+- Android User APK/AAB: `stayverse-user-app-master/` (Flutter).
+- Android Agent APK/AAB: `stayverse-agent-app-master/` (Flutter).
+- iOS User/Agent IPA: `stayverse-expo/apps/user-app/` and `stayverse-expo/apps/agent-app/` (Expo).
+
+All Android feature work must land in the Flutter folders. Changes in Expo do not automatically reach Flutter. Expo Android artifacts are retained as historical experimental evidence and are excluded from the selected Android release. Earlier references to Flutter as legacy or Expo as the primary Android release are superseded by this explicit selection. Android feature parity is incomplete; see `MOBILE_SOURCE_MAP.md`. Existing APKs must not be described as containing every requested update.
+
 ## Scope and source state
 
 Branch: `fix/mobile-stabilisation-release-readiness`, created from `58370f513`. The repository already contained extensive tracked and untracked edits across mobile, backend, admin and website code. Existing work was preserved. No database writes, financial transactions, credential rotation, backend deployment or public app publication were performed during this exercise.

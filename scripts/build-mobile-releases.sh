@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Flutter release builds only. Expo builds use the app-specific EAS profiles.
+# Canonical Android release builds: Flutter only. iOS IPAs use Expo EAS.
 set -euo pipefail
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="${1:-both}"
 PLATFORM="${2:-android}"
-case "$APP" in user|agent|both) ;; *) echo 'Usage: build-mobile-releases.sh user|agent|both android|ios' >&2; exit 2;; esac
-case "$PLATFORM" in android|ios) ;; *) echo 'Platform must be android or ios' >&2; exit 2;; esac
-if [[ "$PLATFORM" == ios ]]; then
-  xcodebuild -version >/dev/null # Full Xcode is mandatory; never fall back to unsigned/debug output.
+case "$APP" in user|agent|both) ;; *) echo 'Usage: build-mobile-releases.sh user|agent|both android' >&2; exit 2;; esac
+if [[ "$PLATFORM" != android ]]; then
+  echo 'This release entry point builds Android from Flutter only. Build iOS IPAs with the production EAS profile in stayverse-expo/apps/{user,agent}-app.' >&2
+  exit 2
 fi
 build_app() {
   local app="$1"
@@ -21,19 +21,11 @@ build_app() {
     flutter pub get --enforce-lockfile
     flutter analyze --no-pub
     flutter test --no-pub
-    if [[ "$PLATFORM" == android ]]; then
-      test -f android/key.properties || { echo 'Missing release signing configuration' >&2; exit 1; }
-      flutter build apk --release --no-pub # Universal: no --split-per-abi or arm64-only flags.
-      flutter build appbundle --release --no-pub
-      cp build/app/outputs/flutter-apk/app-release.apk "$out/stayverse-${app}-release.apk"
-      cp build/app/outputs/bundle/release/app-release.aab "$out/stayverse-${app}-release.aab"
-    else
-      flutter build ipa --release --no-pub --export-method app-store
-      shopt -s nullglob
-      local ipas=(build/ios/ipa/*.ipa)
-      [[ ${#ipas[@]} -eq 1 ]] || { echo 'Expected exactly one signed IPA' >&2; exit 1; }
-      cp "${ipas[0]}" "$out/stayverse-${app}-release.ipa"
-    fi
+    test -f android/key.properties || { echo 'Missing release signing configuration' >&2; exit 1; }
+    flutter build apk --release --no-pub # Universal: no --split-per-abi or arm64-only flags.
+    flutter build appbundle --release --no-pub
+    cp build/app/outputs/flutter-apk/app-release.apk "$out/stayverse-${app}-release.apk"
+    cp build/app/outputs/bundle/release/app-release.aab "$out/stayverse-${app}-release.aab"
   )
   python3 - "$ROOT" "$out" <<'PY'
 import hashlib,json,subprocess,sys

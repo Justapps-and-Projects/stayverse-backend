@@ -1,10 +1,18 @@
 # Mobile release readiness report — 2 December 2026
 
+## Authoritative platform sources — user correction, 2 December 2026
+
+- Android User APK/AAB: `stayverse-user-app-master/` (Flutter).
+- Android Agent APK/AAB: `stayverse-agent-app-master/` (Flutter).
+- iOS User/Agent IPA: `stayverse-expo/apps/user-app/` and `stayverse-expo/apps/agent-app/` (Expo).
+
+All Android feature work must land in the Flutter folders. Changes in Expo do not automatically reach Flutter. Expo Android artifacts are retained as historical experimental evidence and are excluded from the selected Android release. Earlier references to Flutter as legacy or Expo as the primary Android release are superseded by this explicit selection. Android feature parity is incomplete; see `MOBILE_SOURCE_MAP.md`. Existing APKs must not be described as containing every requested update.
+
 ## A. Root causes and limits
 
-**All four current Expo variants remain BLOCKED for public release.** Automated checks and signed Android candidates are available; successful installation, authentication and business workflows on supported devices have not been established. No public release, production merge or backend deployment was performed.
+**All four selected mobile variants remain BLOCKED for public release.** Automated checks and signed Android candidates are available; successful installation, authentication and business workflows on supported devices have not been established. No public release, production merge or backend deployment was performed.
 
-The user identified both/unsure for Expo versus Flutter. Expo is the current 2.0.x release; Flutter is the legacy 1.0.x implementation. Their artifacts are labelled separately.
+The user identified both/unsure for Expo versus Flutter. The final source selection is Flutter for Android and Expo for iOS. Earlier Expo Android artifacts are historical experimental outputs; their signing mismatch does not block the selected Flutter Android upgrade path.
 
 | Variant | Confirmed finding | What remains unproven |
 | --- | --- | --- |
@@ -31,11 +39,11 @@ Key files: `stayverse-{user,agent}-app-master/lib/main.dart`, their `lib/core` s
 
 PASS applies only to the named gate. Mocked tests do not establish device authentication.
 
-| Gate | Expo User Android | Expo Agent Android | Expo User iOS | Expo Agent iOS |
+| Gate | Flutter User Android | Flutter Agent Android | Expo User iOS | Expo Agent iOS |
 | --- | --- | --- | --- | --- |
-| JS/TS checks | PASS | PASS | PASS, JS only | PASS, JS only |
+| Static/unit checks | PASS, Dart | PASS, Dart | PASS, JS only | PASS, JS only |
 | Current compilation | APK and AAB PASS | APK and AAB PASS | Corrected build BLOCKED | Corrected build BLOCKED |
-| Release signing | Valid APK; legacy continuity FAIL | Valid APK; legacy continuity FAIL | Superseded IPA valid signature, incomplete entitlements | Corrected profile not validated |
+| Release signing | PASS; matches historical Flutter certificate | PASS; matches historical Flutter certificate | Superseded IPA valid signature, incomplete entitlements | Corrected profile not validated |
 | Installation | NOT EXECUTED on current candidate | NOT EXECUTED | BLOCKED: owner/device/TestFlight | BLOCKED: owner/device/TestFlight |
 | Startup | NOT EXECUTED on current candidate | NOT EXECUTED | NOT EXECUTED | NOT EXECUTED |
 | Registration/login/recovery | BLOCKED | BLOCKED | BLOCKED | BLOCKED |
@@ -43,11 +51,11 @@ PASS applies only to the named gate. Mocked tests do not establish device authen
 | Backend | Read-only health/catalog PASS; storage 503 | Same | Same | Same |
 | Core workflows | NOT EXECUTED on devices | NOT EXECUTED | NOT EXECUTED | NOT EXECUTED |
 | Performance | NOT MEASURED | NOT MEASURED | NOT MEASURED | NOT MEASURED |
-| Security | Partial static/structural checks; signer gate failed | Partial checks | Superseded binary quarantined | Corrected candidate absent |
+| Security | Partial static/structural checks; feature gaps remain | Partial static/structural checks; feature gaps remain | Superseded binary quarantined | Corrected candidate absent |
 | Distribution | BLOCKED | BLOCKED | BLOCKED | BLOCKED |
 | Final | **BLOCKED** | **BLOCKED** | **BLOCKED** | **BLOCKED** |
 
-Legacy Flutter User/Agent: analysis, unit checks and signed universal APK/AAB compilation PASS. Certificates match each historical APK. Current installations, upgrades, launch and business flows remain unexecuted. Legacy iOS builds were not produced here; full Xcode/profile/device access is missing. Both legacy implementations remain BLOCKED for public release.
+Selected Flutter Android User/Agent: analysis, unit checks and signed universal APK/AAB compilation PASS. Certificates match each historical APK. Current installations, upgrades, launch and business flows remain unexecuted. Flutter iOS is not a selected release target. Both selected Android apps remain BLOCKED for public release pending feature parity and device verification.
 
 ## D. Artifacts
 
@@ -84,7 +92,7 @@ Logs, sanitized metadata, config results and screenshot are under `docs/mobile/e
 ## F. Remaining blockers and precise next actions
 
 1. **Apple owner authentication:** complete Apple 2FA personally in the signing terminal for the confirmed owner account. If expired, reopen EAS credentials. Preserve existing certificates/Apple Sign-In, enable push on the existing App IDs and regenerate only incomplete profiles. Build User 16/Agent 17, inspect final entitlements, then upload to matching App Store Connect records, wait for processing and test TestFlight installs. Local Flutter archives require full Xcode 26+/supported macOS.
-2. **Android identity:** compare Expo and legacy signing identities with the official Play App Signing/upload certificates. Establish the authorised update path, then test previous→new installs without deleting production data. EAS upload-key differences may be valid for Play re-signing, but cannot prove direct APK compatibility.
+2. **Android source and feature parity:** complete the missing Flutter features in the two selected folders before another release build; see MOBILE_SOURCE_MAP.md. Both Flutter candidate certificates match their historical APKs. Confirm official Play identities and test previous→new installs without deleting production data. Expo Android artifacts are excluded from this release; their certificate mismatch is historical evidence only.
 3. **Devices:** use a supported ARM64 Android phone and iPhone/TestFlight tester, plus reliable emulator coverage. Record clean/upgrade/coexistence installs, visible startup and process survival, crash logs and every mandatory matrix scenario. The unstable host emulator is insufficient evidence.
 4. **Test environment:** only production is available. Establish an isolated backend/database and authorised test inbox before write-flow QA. Do not use fake production accounts or real payment/identity transactions as substitutes.
 5. **Providers:** repair storage 503 securely in Render and verify controlled upload/read/delete. Restore deferred email, Paystack and Dojah with sandbox tests. Validate modern Dojah firstname/surname/masked-NIN versus the consumer's legacy response contract before enabling KYC; never relax identity checks speculatively. Existing backend provider fallback/logging paths outside this focused patch need security review before deployment.
@@ -100,4 +108,4 @@ Branch push succeeded. Draft [PR #1](https://github.com/Justapps-and-Projects/st
 
 ## H. Release decision
 
-**Expo User Android: BLOCKED. Expo Agent Android: BLOCKED. Expo User iOS: BLOCKED. Expo Agent iOS: BLOCKED.** Mandatory installation/authentication/business/device gates remain untested, provider health is incomplete and iOS owner signing is pending. Android candidates may be inspected in a controlled validation environment after checking their intended signing path; that does not satisfy product readiness. No app is READY FOR RELEASE.
+**Flutter User Android: BLOCKED. Flutter Agent Android: BLOCKED. Expo User iOS: BLOCKED. Expo Agent iOS: BLOCKED.** Mandatory installation/authentication/business/device gates remain untested, provider health is incomplete and iOS owner signing is pending. Android candidates may be inspected in a controlled validation environment after checking their intended signing path; that does not satisfy product readiness. No app is READY FOR RELEASE.

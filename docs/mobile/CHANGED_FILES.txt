@@ -4,6 +4,7 @@
 docs/mobile/CHANGED_FILES.txt
 docs/mobile/MOBILE_BUILD_GUIDE.md
 docs/mobile/MOBILE_RELEASE_READINESS_REPORT.md
+docs/mobile/MOBILE_SOURCE_MAP.md
 docs/mobile/MOBILE_STABILISATION_AUDIT.md
 docs/mobile/MOBILE_TEST_MATRIX.md
 docs/mobile/evidence/agent-eas-history.json

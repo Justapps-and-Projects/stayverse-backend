@@ -1,10 +1,18 @@
 # Mobile build guide
 
+## Authoritative platform sources — user correction, 2 December 2026
+
+- Android User APK/AAB: `stayverse-user-app-master/` (Flutter).
+- Android Agent APK/AAB: `stayverse-agent-app-master/` (Flutter).
+- iOS User/Agent IPA: `stayverse-expo/apps/user-app/` and `stayverse-expo/apps/agent-app/` (Expo).
+
+All Android feature work must land in the Flutter folders. Changes in Expo do not automatically reach Flutter. Expo Android artifacts are retained as historical experimental evidence and are excluded from the selected Android release. Earlier references to Flutter as legacy or Expo as the primary Android release are superseded by this explicit selection. Android feature parity is incomplete; see `MOBILE_SOURCE_MAP.md`. Existing APKs must not be described as containing every requested update.
+
 ## Choose the actual implementation
 
-Do not mix artifacts or signing identities between Flutter and Expo. Legacy `builds/*-latest.apk` are Flutter 1.0.x files; current Expo releases are 2.0.x. Android User is `com.stayversepro.app`, Agent `com.stayverse.agent.app`; iOS User is `com.stayverse.app`, Agent `com.stayverse.agent.app`. User and Agent can coexist because their IDs differ. Expo and Flutter of the same app share an ID, so their signing and upgrade path must be verified. Confirm Play/App Store records against these identifiers before submission. Do not rename an ID to work around an upgrade error.
+Do not mix artifacts or signing identities between Flutter and Expo. Flutter Android candidates are 1.0.x; Expo iOS releases are 2.0.x. Older `builds/*-latest.apk` must not be confused with the corrected versioned Flutter candidates. Android User is `com.stayversepro.app`, Agent `com.stayverse.agent.app`; iOS User is `com.stayverse.app`, Agent `com.stayverse.agent.app`. User and Agent can coexist because their IDs differ. Expo and Flutter of the same app share an ID, so their signing and upgrade path must be verified. Confirm Play/App Store records against these identifiers before submission. Do not rename an ID to work around an upgrade error.
 
-Current planned Expo release: 2.0.3, Android code 51 for both; iOS Agent 17/User 16. EAS excludes generated native folders and regenerates them from app.config using Expo CNG; keep locally generated native versions aligned when those folders are present. Run `node scripts/check-mobile-release-config.cjs` before upload. Choose the next unused store build number if another release has since been uploaded.
+Current Android Flutter candidates: User 1.0.43+43 and Agent 1.0.51+51. Planned Expo iOS release: 2.0.3, Agent 17/User 16. Expo Android code 51 is historical evidence, not the selected Android release. EAS excludes generated native folders and regenerates them from app.config using Expo CNG; keep locally generated native versions aligned when those folders are present. Run `node scripts/check-mobile-release-config.cjs` before upload. Choose the next unused store build number if another release has since been uploaded.
 
 ## Tools
 
@@ -56,12 +64,7 @@ There is no supplied `integration_test` harness covering device workflows. Addin
 
 Preserve the existing production/upload signing keys. Keep `android/key.properties` and keystores out of Git. Flutter release no longer falls back to the debug key. EAS must inject the already-approved remote credentials; a native Gradle template's debug key is unsuitable for local distribution. Do not generate replacement keys silently.
 
-Expo, independently from each app directory:
-
-```sh
-npm exec --yes --package=eas-cli@27.5.0 -- eas build --platform android --profile production-apk
-npm exec --yes --package=eas-cli@27.5.0 -- eas build --platform android --profile production
-```
+Android releases are built exclusively from the Flutter directories below. Expo Android build commands are intentionally excluded from this release workflow.
 
 Flutter, from the repository root:
 
@@ -70,7 +73,7 @@ bash scripts/build-mobile-releases.sh user android
 bash scripts/build-mobile-releases.sh agent android
 ```
 
-The script makes a universal release APK and release AAB, copies them to `release-artifacts/stayverse-{user,agent}/android/` and records source state/checksums. It does not auto-install or publish. A dirty-tree build must retain its exact source snapshot; a commit hash alone is insufficient provenance.
+The Android-only script makes a universal release APK and release AAB, copies them to `release-artifacts/stayverse-{user,agent}/android/` and records source state/checksums. It does not auto-install or publish. A dirty-tree build must retain its exact source snapshot; a commit hash alone is insufficient provenance.
 
 Verify a resulting APK using the approved signing certificate SHA-256 and upgrade floor:
 
@@ -104,12 +107,7 @@ Expo from each app directory:
 eas build --platform ios --profile production
 ```
 
-Flutter on a suitable Mac:
-
-```sh
-bash scripts/build-mobile-releases.sh user ios
-bash scripts/build-mobile-releases.sh agent ios
-```
+Do not use the Flutter release entry point for iOS. The selected iOS IPA sources are the Expo apps; their production EAS profiles retain the existing Apple identities.
 
 Apple Developer account was confirmed as Lawrenceobazee@gmail.com in prior work. If its session expires, the owner must complete authentication/2FA. Keep Sign in with Apple and production APNs push entitlements enabled. The inspected User 15 candidate lacks APNs and is superseded; regenerate profiles after owner 2FA before building User 16/Agent 17. Regenerate a profile only if it is missing required entitlements; do not revoke certificates indiscriminately. Inspect final profile expiry/team/bundle ID, distribution certificate, Apple sign-in and push entitlements. App Store IPAs do not install by arbitrary sideload; use TestFlight after App Store Connect processing. Simulator archives are separate artifacts and cannot be used as distribution IPAs.
 
