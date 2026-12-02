@@ -72,4 +72,4 @@ jobs:
           cache-dependency-path: stayverse-backend-main/package-lock.json
       - run: npm ci
       - run: npm run build
-      - run: npm test -- --runInBand nin-verification.spec.ts dojah.service.spec.ts otp.service.spec.ts
+      - run: npm test -- --runInBand nin-verification.spec.ts dojah.service.spec.ts otp.service.spec.ts apartment-upload.pipe.spec.ts
